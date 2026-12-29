@@ -2,6 +2,10 @@
   "name": "wa11y-ai",
   "private": true,
   "version": "0.0.0",
+  "author": {
+    "name": "Claudia Kich",
+    "url": "https://www.claudiakich.com"
+  },
   "license": "MIT",
   "type": "module",
   "scripts": {
