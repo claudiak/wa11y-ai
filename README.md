@@ -4,7 +4,7 @@
 
 An open source, accessibility-first design system for people and AI tools. In the design kit, every component comes with notes for keyboard, screen reader and contrast, so accessibility is part of the design from the start.
 
-[Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
+[See the components in Storybook](https://claudiak.github.io/wa11y-ai/) · [Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
 
 ## Current state
 
@@ -14,7 +14,7 @@ wA11y is a beta, and its parts are at different stages.
 | --- | --- |
 | Figma design kit | Beta |
 | React components and CSS | In progress. Not ready to use in a product yet |
-| Storybook | Shows every component built so far, in light and dark mode |
+| [Storybook](https://claudiak.github.io/wa11y-ai/) | Online. Shows every component built so far, in light and dark mode |
 | Claude skills | Being drafted |
 
 **What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks, and the keyboard was tested in Chromium with scripts.
@@ -38,7 +38,9 @@ wA11y is a beta, and its parts are at different stages.
 - Five recipes: form errors, sign in, delete something safely, load content, and search and filter a list
 - Page templates for desktop and mobile that you can play
 
-## Run Storybook
+## Run Storybook on your computer
+
+You can also [open it online](https://claudiak.github.io/wa11y-ai/), with nothing to install.
 
 You need [Node.js](https://nodejs.org) 22.12 or later.
 
