@@ -1,0 +1,70 @@
+.wa11y-text-field {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  width: 100%;
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-text-field > label {
+  justify-self: start;
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  overflow-wrap: anywhere;
+}
+
+/* "(required)" and "(read only)" */
+.wa11y-field-hint {
+  color: var(--wa11y-text-secondary);
+  font-weight: 400;
+}
+
+.wa11y-text-field input {
+  width: 100%;
+  min-height: var(--wa11y-field-min-height);
+  margin: 0;
+  padding: var(--wa11y-spacing-12);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-field-radius);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+  font-family: var(--wa11y-font-family-body);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+}
+
+.wa11y-text-field input::placeholder {
+  color: var(--wa11y-text-secondary);
+  opacity: 1;
+}
+
+.wa11y-text-field-control {
+  position: relative;
+}
+
+.wa11y-text-field-control > svg {
+  position: absolute;
+  inset-block-start: calc(50% - var(--wa11y-icon-24) / 2);
+  inset-inline-start: var(--wa11y-spacing-12);
+  color: var(--wa11y-text-secondary);
+  pointer-events: none;
+}
+
+.wa11y-text-field-control > svg + input {
+  padding-inline-start: calc(var(--wa11y-spacing-12) + var(--wa11y-icon-24) + var(--wa11y-spacing-8));
+}
+
+@media (hover: hover) {
+  .wa11y-text-field input:hover:not([readonly], [aria-invalid='true']) {
+    border-color: var(--wa11y-text-primary);
+    background: var(--wa11y-surface-subtle);
+  }
+}
+
+.wa11y-text-field input[readonly] {
+  background: var(--wa11y-surface-subtle);
+}
+
+.wa11y-text-field input[aria-invalid='true'] {
+  border: var(--wa11y-border-strong) solid var(--wa11y-destructive-text);
+}

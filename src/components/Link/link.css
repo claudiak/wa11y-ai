@@ -1,0 +1,37 @@
+/* Without React: <a class="wa11y-link" data-type="standalone" href="/guide">Read the guide</a> */
+.wa11y-link {
+  border-radius: var(--wa11y-radius-4);
+  color: var(--wa11y-profile-text);
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-link[data-type='standalone'] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-4);
+  max-width: 100%;
+  min-height: var(--wa11y-target-minimum);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-link > svg {
+  flex: none;
+  vertical-align: text-bottom;
+}
+
+.wa11y-link:not([data-type='standalone']) > svg {
+  margin-inline-start: var(--wa11y-spacing-4);
+}
+
+@media (hover: hover) {
+  .wa11y-link:hover {
+    background: var(--wa11y-profile-subtle);
+  }
+}
+
+.wa11y-link:active {
+  background: var(--wa11y-profile-subtle-pressed);
+}

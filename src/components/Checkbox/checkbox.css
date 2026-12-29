@@ -1,0 +1,99 @@
+/* Without React: <label class="wa11y-checkbox"><input type="checkbox" /><span>Email me updates</span></label> */
+.wa11y-checkbox {
+  --_solid: var(--wa11y-neutral-solid);
+  --_solid-hover: var(--wa11y-neutral-solid-hover);
+  --_edge: var(--wa11y-text-primary);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  min-width: var(--wa11y-target-minimum);
+  max-width: 100%;
+  min-height: var(--wa11y-target-minimum);
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wa11y-checkbox[data-status='error'] {
+  --_solid: var(--wa11y-destructive-text);
+  --_solid-hover: var(--wa11y-destructive-text);
+  --_edge: var(--wa11y-destructive-text);
+}
+
+.wa11y-checkbox[data-status='success'] {
+  --_solid: var(--wa11y-success-text);
+  --_solid-hover: var(--wa11y-success-text);
+  --_edge: var(--wa11y-success-text);
+}
+
+.wa11y-checkbox > input {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: var(--wa11y-checkbox-box-size);
+  height: var(--wa11y-checkbox-box-size);
+  margin: 0;
+  border: var(--wa11y-border-strong) solid var(--_edge);
+  border-radius: var(--wa11y-checkbox-radius);
+  background: var(--wa11y-surface-default);
+  cursor: inherit;
+}
+
+.wa11y-checkbox > input:is(:checked, :indeterminate) {
+  background: var(--_solid);
+}
+
+@media (hover: hover) {
+  .wa11y-checkbox:hover > input {
+    background: var(--wa11y-neutral-subtle);
+  }
+
+  .wa11y-checkbox:hover > input:is(:checked, :indeterminate) {
+    background: var(--_solid-hover);
+  }
+}
+
+/* The check mark, or a line when mixed. */
+.wa11y-checkbox > input:is(:checked, :indeterminate)::before {
+  content: '';
+  width: var(--wa11y-icon-20);
+  height: var(--wa11y-icon-20);
+  background: var(--wa11y-surface-default);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12L3.41 13.41L9 19L21 7L19.59 5.59L9 16.17Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.wa11y-checkbox > input:indeterminate::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 13H5V11H19V13Z'/%3E%3C/svg%3E");
+}
+
+.wa11y-checkbox[data-readonly] {
+  cursor: default;
+}
+
+.wa11y-checkbox[data-readonly] > input,
+.wa11y-checkbox[data-readonly]:hover > input:is(input, :checked, :indeterminate) {
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  background: var(--wa11y-surface-subtle);
+}
+
+.wa11y-checkbox[data-readonly] > input:is(:checked, :indeterminate)::before {
+  background: var(--wa11y-text-primary);
+}
+
+.wa11y-checkbox > .wa11y-field-hint {
+  flex: none;
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+/* High contrast modes remove backgrounds, so the mark needs a system color. */
+@media (forced-colors: active) {
+  .wa11y-checkbox > input:is(:checked, :indeterminate)::before {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+}

@@ -1,0 +1,22 @@
+/* Text under a field. Errors and successes also have an icon, so color is never the only sign. */
+.wa11y-field-message {
+  display: flex;
+  gap: var(--wa11y-spacing-4);
+  margin: 0;
+  color: var(--wa11y-text-secondary);
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-field-message[data-status='error'] {
+  color: var(--wa11y-destructive-text);
+}
+
+.wa11y-field-message[data-status='success'] {
+  color: var(--wa11y-success-text);
+}
+
+.wa11y-field-message > svg {
+  flex: none;
+}
