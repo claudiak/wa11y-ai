@@ -32,6 +32,17 @@ export const Initials = meta.story({
   },
 })
 
+/** The illustrated people from the UI Kit in Figma. */
+export const People = meta.story({
+  render: () => (
+    <div style={row}>
+      {Object.entries(photos).map(([name, photo]) => (
+        <Avatar key={name} name={name[0].toUpperCase() + name.slice(1)} photo={photo} size={64} />
+      ))}
+    </div>
+  ),
+})
+
 /** When there is no name yet. */
 export const IconOnly = meta.story({ name: 'Icon', args: { name: undefined } })
 

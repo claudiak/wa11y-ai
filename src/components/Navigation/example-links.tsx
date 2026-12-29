@@ -1,0 +1,62 @@
+/** Shared by the stories. */
+import { photos } from '../Avatar/example-photo'
+import { AvatarListing } from '../Avatar/AvatarListing'
+import { IconButton } from '../IconButton/IconButton'
+import { AccountButton } from './AccountButton'
+import type { FloatingMenuLink } from './FloatingMenu'
+import { LogoLink } from './LogoLink'
+import { Sidebar, type SidebarProps } from './Sidebar'
+
+export const mainLinks: FloatingMenuLink[] = [
+  { label: 'Home', href: '#home', icon: 'home', current: true },
+  { label: 'About', href: '#about', icon: 'info' },
+  { label: 'Services', href: '#services', icon: 'apps' },
+  { label: 'Contact', href: '#contact', icon: 'mail' },
+]
+
+export const sidebarItems: SidebarProps['items'] = [
+  { label: 'Home', href: '#space', icon: 'home', current: true },
+  { label: 'Analytics', href: '#analytics', icon: 'analytics' },
+  {
+    label: 'Recordings',
+    icon: 'microphone',
+    items: [
+      { label: 'Business', href: '#business' },
+      { label: 'School', href: '#school' },
+      { label: 'Friends', href: '#friends' },
+      { label: 'Family', href: '#family' },
+    ],
+  },
+  { label: 'Favorites', href: '#favorites', icon: 'favorite' },
+  { label: 'Files', href: '#files', icon: 'folder' },
+  { label: 'Notifications', href: '#notifications', icon: 'notifications' },
+  { label: 'Calendar', href: '#calendar', icon: 'calendar' },
+]
+
+/** A stand-in until the Logo is built. */
+export const logo = (
+  <LogoLink aria-label="wA11y home" href="#home">
+    <span className="wa11y-h4" style={{ fontWeight: 700 }}>wA11y</span>
+  </LogoLink>
+)
+
+export const tools = (
+  <>
+    <IconButton icon="notifications" type="ghost" tooltipPosition="bottom" aria-label="Notifications, 3 new" />
+    <AccountButton
+      name="Ada Holm"
+      photo={photos.ada}
+      items={[
+        { label: 'Settings', onSelect: () => {} },
+        { label: 'Sign out', onSelect: () => {} },
+      ]}
+    />
+  </>
+)
+
+export const mobileMenu = (
+  <>
+    <Sidebar items={sidebarItems} canResize={false} />
+    <AvatarListing name="Ada Holm" photo={photos.ada} description="Your account" size={32} href="#account" />
+  </>
+)

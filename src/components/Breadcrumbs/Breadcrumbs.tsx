@@ -1,6 +1,6 @@
 import type { MouseEventHandler } from 'react'
 import { Icon } from '../Icon/Icon'
-import { usePhone } from '../usePhone'
+import { usePhone } from '../useMedia'
 
 export interface BreadcrumbItem {
   label: string

@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from 'react'
 import { IconButton } from '../IconButton/IconButton'
-import { usePhone } from '../usePhone'
+import { usePhone } from '../useMedia'
 
 export interface DialogProps {
   /** Names the dialog. Say what is being decided, such as "Delete this file?". */

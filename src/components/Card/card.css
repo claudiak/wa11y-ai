@@ -1,0 +1,138 @@
+.wa11y-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa11y-spacing-12);
+  min-width: 0;
+  padding: var(--wa11y-spacing-16);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+  border-radius: var(--wa11y-radius-12);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-card :is(p, h2, h3, h4, h5, h6),
+.wa11y-card-horizontal :is(p, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+.wa11y-card > img {
+  width: 100%;
+  aspect-ratio: 286 / 166;
+  object-fit: cover;
+}
+
+.wa11y-card-note {
+  color: var(--wa11y-text-secondary);
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+.wa11y-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wa11y-spacing-8);
+}
+
+.wa11y-card-text {
+  display: grid;
+  gap: var(--wa11y-spacing-4);
+}
+
+.wa11y-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wa11y-spacing-8);
+}
+
+/* Link card: only the title is a link, and its area covers the whole card. */
+.wa11y-card[data-type='link'] {
+  position: relative;
+  border-color: var(--wa11y-border-control);
+}
+
+.wa11y-card[data-type='link'] :is(h2, h3, h4, h5, h6) > a {
+  color: var(--wa11y-profile-text);
+  text-decoration: underline;
+}
+
+.wa11y-card[data-type='link'] :is(h2, h3, h4, h5, h6) > a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--wa11y-radius-12) - var(--wa11y-border-default));
+  content: '';
+}
+
+.wa11y-card[data-type='link'] a:focus-visible {
+  outline: none;
+}
+
+.wa11y-card[data-type='link']:has(a:focus-visible) {
+  outline: var(--wa11y-focus-width) solid var(--wa11y-focus-ring);
+  outline-offset: var(--wa11y-focus-offset);
+}
+
+@media (hover: hover) {
+  .wa11y-card[data-type='link']:hover {
+    background: var(--wa11y-profile-subtle);
+  }
+}
+
+/* Secondary text turns darker, so it stays easy to read on the pressed color. */
+.wa11y-card[data-type='link']:active {
+  --wa11y-text-secondary: var(--wa11y-text-primary);
+
+  background: var(--wa11y-profile-subtle-pressed);
+}
+
+/* Card Horizontal */
+.wa11y-card-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  min-width: 0;
+  padding: var(--wa11y-spacing-8);
+  padding-inline-start: var(--wa11y-spacing-12);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+  border-radius: var(--wa11y-radius-12);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-card-horizontal > img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--wa11y-radius-8);
+  object-fit: cover;
+}
+
+.wa11y-card-horizontal > svg {
+  flex: none;
+  color: var(--wa11y-profile-text);
+}
+
+.wa11y-card-horizontal-text {
+  flex: 1 1 7rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-card-horizontal-text > p {
+  color: var(--wa11y-text-secondary);
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+/* With no room for one line, the buttons move below the text. */
+.wa11y-card-horizontal-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  max-width: 100%;
+  margin-inline-start: auto;
+}

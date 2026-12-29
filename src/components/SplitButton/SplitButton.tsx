@@ -1,9 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent } from 'react'
 import { useLoading } from '../Button/useLoading'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/icon-paths'
 import { Menu } from '../Menu/Menu'
 import { MenuItem } from '../Menu/MenuItem'
+import { useMenuButton } from '../Menu/useMenuButton'
 
 export interface SplitButtonItem {
   label: string
@@ -43,54 +43,19 @@ export function SplitButton({
   loading = false,
   resultMessage,
 }: SplitButtonProps) {
-  const [open, setOpen] = useState<'first' | 'last' | null>(null)
-  const rootRef = useRef<HTMLDivElement>(null)
-  const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const id = useId()
+  const menu = useMenuButton()
   const { announcement, buttonProps } = useLoading({
     loading,
     resultMessage,
     onClick: () => {
-      setOpen(null)
+      menu.close()
       onClick()
     },
   })
   const firstIcon = loading ? 'spinner' : leadingIcon
 
-  function closeAndReturnFocus() {
-    setOpen(null)
-    menuButtonRef.current?.focus()
-  }
-
-  // Keep the menu on screen.
-  useLayoutEffect(() => {
-    const root = rootRef.current
-    const menu = root?.querySelector<HTMLElement>('[role="menu"]')
-    if (!open || !root || !menu) return
-    const page = document.documentElement
-    const button = root.getBoundingClientRect()
-    const box = menu.getBoundingClientRect()
-    const overflowsSide = box.right > page.clientWidth || box.left < 0
-    const roomBelow = page.clientHeight - button.bottom
-    if (overflowsSide) menu.dataset.align = 'end'
-    if (box.bottom > page.clientHeight && button.top > roomBelow) menu.dataset.side = 'top'
-  }, [open])
-
-  useEffect(() => {
-    if (!open) return
-    const closeOutside = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(null)
-    }
-    document.addEventListener('pointerdown', closeOutside)
-    return () => document.removeEventListener('pointerdown', closeOutside)
-  }, [open])
-
-  function closeWhenFocusLeaves(event: FocusEvent) {
-    if (event.relatedTarget && !rootRef.current?.contains(event.relatedTarget)) setOpen(null)
-  }
-
   return (
-    <div ref={rootRef} className="wa11y-split-button" onBlur={closeWhenFocusLeaves}>
+    <div {...menu.rootProps} className="wa11y-split-button wa11y-menu-anchor">
       <button
         {...buttonProps}
         type="button"
@@ -102,43 +67,22 @@ export function SplitButton({
         <span>{label}</span>
       </button>
       <button
-        ref={menuButtonRef}
-        id={`${id}-button`}
-        type="button"
+        {...menu.buttonProps}
         className="wa11y-button wa11y-icon-button"
         data-status={status}
         data-type={type}
         aria-label={menuLabel}
-        aria-haspopup="menu"
-        aria-expanded={open !== null}
-        aria-controls={open ? `${id}-menu` : undefined}
-        onClick={() => setOpen(open ? null : 'first')}
-        onKeyDown={(event) => {
-          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-            event.preventDefault()
-            setOpen(event.key === 'ArrowDown' ? 'first' : 'last')
-          }
-        }}
       >
         <Icon name="expand-more" />
       </button>
-      {open && (
-        <Menu
-          id={`${id}-menu`}
-          aria-labelledby={`${id}-button`}
-          initialFocus={open}
-          onEscape={closeAndReturnFocus}
-          onKeyDown={(event) => {
-            // Let the browser move focus first, then close.
-            if (event.key === 'Tab') setTimeout(() => setOpen(null))
-          }}
-        >
+      {menu.isOpen && (
+        <Menu {...menu.menuProps}>
           {items.map(({ label: itemLabel, onSelect, ...item }) => (
             <MenuItem
               key={itemLabel}
               {...item}
               onClick={() => {
-                closeAndReturnFocus()
+                menu.closeAndReturnFocus()
                 onSelect()
               }}
             >

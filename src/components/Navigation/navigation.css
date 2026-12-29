@@ -1,0 +1,349 @@
+:is(.wa11y-header-links, .wa11y-sidebar ul, .wa11y-floating-menu > ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The lines and links touch the edge of their menu, so the ring sits inside. */
+:is(.wa11y-header-item, .wa11y-sidebar-item, .wa11y-floating-menu-item):focus-visible {
+  outline-offset: calc(-1 * var(--wa11y-focus-width));
+}
+
+/* Skip Link: hidden until it has focus. */
+.wa11y-skip-link {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: var(--wa11y-spacing-12);
+  inset-inline-start: var(--wa11y-spacing-12);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--wa11y-target-minimum);
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-16);
+  border-radius: var(--wa11y-radius-4);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-profile-text);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  text-decoration: underline;
+}
+
+.wa11y-skip-link:not(:focus, :active) {
+  clip-path: inset(50%);
+}
+
+/* Header */
+.wa11y-header {
+  background: var(--wa11y-profile-subtle);
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wa11y-spacing-8) var(--wa11y-spacing-16);
+  min-height: 68px;
+  padding: var(--wa11y-spacing-12) var(--wa11y-spacing-24);
+}
+
+.wa11y-header[data-view='mobile'] > .wa11y-header-bar {
+  padding-inline: var(--wa11y-spacing-16);
+}
+
+.wa11y-header-links,
+.wa11y-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wa11y-spacing-4);
+}
+
+.wa11y-logo-link {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--wa11y-target-minimum);
+  min-height: var(--wa11y-target-minimum);
+  padding-inline: var(--wa11y-spacing-4);
+  border-radius: var(--wa11y-radius-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.wa11y-header-item {
+  display: flex;
+  align-items: center;
+  min-width: var(--wa11y-target-minimum);
+  min-height: var(--wa11y-target-minimum);
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  border-radius: var(--wa11y-radius-4);
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  text-decoration: none;
+}
+
+/* The bars are borders, because high contrast modes remove backgrounds. */
+.wa11y-header-item[aria-current],
+.wa11y-sidebar-item[aria-current],
+.wa11y-floating-menu-item[aria-current] {
+  position: relative;
+}
+
+.wa11y-header-item[aria-current]::after {
+  position: absolute;
+  inset-block-end: var(--wa11y-tab-indicator);
+  inset-inline: var(--wa11y-spacing-12);
+  border-block-end: var(--wa11y-tab-indicator) solid var(--wa11y-profile-text);
+  content: '';
+}
+
+.wa11y-account-button {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-4);
+  min-height: var(--wa11y-target-minimum);
+  margin: 0;
+  padding: 0 var(--wa11y-spacing-8);
+  border: 0;
+  border-radius: var(--wa11y-radius-full);
+  background: transparent;
+  color: var(--wa11y-text-primary);
+  cursor: pointer;
+}
+
+.wa11y-account-button > svg {
+  flex: none;
+}
+
+.wa11y-account-button[aria-expanded='true'] > svg {
+  rotate: 180deg;
+}
+
+/* The header already has the usual hover color, so its controls turn lighter. */
+.wa11y-header-bar .wa11y-button[data-type='ghost'] {
+  --_background-hover: var(--wa11y-surface-default);
+}
+
+@media (hover: hover) {
+  .wa11y-skip-link:hover {
+    background: var(--wa11y-profile-subtle);
+  }
+
+  :is(.wa11y-logo-link, .wa11y-header-item, .wa11y-account-button):hover {
+    background: var(--wa11y-surface-default);
+  }
+}
+
+:is(.wa11y-skip-link, .wa11y-logo-link, .wa11y-header-item, .wa11y-account-button):active {
+  background: var(--wa11y-profile-subtle-pressed);
+}
+
+.wa11y-header-menu:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--wa11y-spacing-8);
+  padding: 0 var(--wa11y-spacing-16) var(--wa11y-spacing-16);
+}
+
+/* Sidebar */
+.wa11y-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa11y-spacing-8);
+  width: 17.5rem;
+  max-width: 100%;
+  height: fit-content;
+  padding: var(--wa11y-spacing-8);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-sidebar[data-view='narrow'] {
+  width: fit-content;
+}
+
+.wa11y-header-menu > .wa11y-sidebar {
+  width: 100%;
+}
+
+.wa11y-sidebar ul,
+.wa11y-sidebar li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa11y-spacing-4);
+}
+
+.wa11y-sidebar-size {
+  display: flex;
+  padding-block-start: var(--wa11y-spacing-8);
+  border-block-start: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+}
+
+.wa11y-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  width: 100%;
+  min-width: var(--wa11y-target-minimum);
+  min-height: var(--wa11y-target-minimum);
+  margin: 0;
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  border: 0;
+  border-radius: var(--wa11y-radius-4);
+  background: transparent;
+  color: var(--wa11y-text-primary);
+  font-family: var(--wa11y-font-family-body);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  text-align: start;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wa11y-sidebar-item[data-level='2'] {
+  padding-inline-start: var(--wa11y-spacing-48);
+}
+
+.wa11y-sidebar[data-view='narrow'] .wa11y-sidebar-item {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.wa11y-sidebar-item > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.wa11y-sidebar-item > svg {
+  flex: none;
+}
+
+.wa11y-sidebar-item[aria-current] {
+  background: var(--wa11y-profile-subtle);
+  color: var(--wa11y-profile-text);
+  font-weight: 600;
+}
+
+.wa11y-sidebar-item[aria-current]::before {
+  position: absolute;
+  inset-block: var(--wa11y-spacing-8);
+  inset-inline-start: 0;
+  border-inline-start: 4px solid var(--wa11y-profile-text);
+  border-start-end-radius: var(--wa11y-radius-4);
+  border-end-end-radius: var(--wa11y-radius-4);
+  content: '';
+}
+
+@media (hover: hover) {
+  .wa11y-sidebar-item:hover {
+    background: var(--wa11y-neutral-subtle);
+  }
+}
+
+.wa11y-sidebar-item:active {
+  background: var(--wa11y-profile-subtle-pressed);
+}
+
+/* Floating Menu */
+.wa11y-floating-menu {
+  box-sizing: border-box;
+  width: min(30rem, 100% - 2 * var(--wa11y-spacing-16));
+  margin: var(--wa11y-spacing-16) auto;
+  padding: var(--wa11y-spacing-4);
+  border-radius: var(--wa11y-radius-16);
+  background: var(--wa11y-floating-menu-background);
+  box-shadow: var(--wa11y-elevation-3);
+}
+
+.wa11y-floating-menu > ul {
+  display: flex;
+}
+
+.wa11y-floating-menu li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.wa11y-floating-menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wa11y-spacing-2);
+  min-height: 56px;
+  padding-block: var(--wa11y-spacing-4);
+  border-radius: var(--wa11y-radius-12);
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+  text-align: center;
+  text-decoration: none;
+}
+
+.wa11y-floating-menu-item > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-floating-menu-item > svg {
+  flex: none;
+}
+
+.wa11y-floating-menu-item[aria-current] {
+  background: var(--wa11y-profile-subtle);
+  color: var(--wa11y-profile-text);
+  font-weight: 600;
+}
+
+.wa11y-floating-menu-item[aria-current]::before {
+  position: absolute;
+  inset-block-start: 0;
+  width: 32px;
+  border-block-start: 3px solid var(--wa11y-profile-text);
+  border-end-start-radius: var(--wa11y-radius-4);
+  border-end-end-radius: var(--wa11y-radius-4);
+  content: '';
+}
+
+@media (hover: hover) {
+  .wa11y-floating-menu-item:hover {
+    background: var(--wa11y-floating-menu-item-hover);
+  }
+}
+
+.wa11y-floating-menu-item:active {
+  background: var(--wa11y-profile-subtle-pressed);
+}
+
+/*
+  It floats only when the screen is tall enough. At 400% zoom it would cover too much,
+  so it stays at the end of the page. The free space keeps it from covering the end of
+  the page, or the item in focus.
+*/
+@media (height >= 400px) {
+  .wa11y-floating-menu {
+    position: fixed;
+    z-index: 2;
+    inset-block-end: var(--wa11y-spacing-16);
+    inset-inline: var(--wa11y-spacing-16);
+    margin-block: 0;
+  }
+
+  html:has(.wa11y-floating-menu) {
+    padding-block-end: 96px;
+    scroll-padding-block-end: 96px;
+  }
+}
+
+@media (forced-colors: active) {
+  .wa11y-floating-menu {
+    border: var(--wa11y-border-default) solid CanvasText;
+  }
+}
