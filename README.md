@@ -1,4 +1,4 @@
-![Red cover for wA11y UI Kit, version 3.0.0 beta. The tagline reads: Accessibility-first. Token-based. Universal by design. On the right are sample components, including a focused email field, buttons, radio buttons, a dark mode switch, a progress bar and a four-step progress tracker. Created by Claudia Kich.](docs/images/wa11y-ui-kit-cover.png)
+![Red cover for wA11y UI Kit, version 3.0.0 beta. The tagline reads: Accessibility-first. Token-based. Universal by design. Below are the MIT license, a note to like the file in Figma, a link to GitHub, and Created by Claudia Kich. On the right are sample components, including a focused email field, buttons, radio buttons, a dark mode switch, a progress bar and a four-step progress tracker.](docs/images/wa11y-ui-kit-cover.webp)
 
 # wA11y UI Kit 3.0 BETA
 
