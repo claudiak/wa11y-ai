@@ -1,0 +1,8 @@
+/* Never mirror the picture: that also turns the logo on the scarf around. Use facing. */
+.wa11y-ai-helper {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}

@@ -1,0 +1,149 @@
+.wa11y-prompt-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wa11y-spacing-12);
+  width: 100%;
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-prompt-field-box {
+  border: var(--wa11y-border-strong) solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-radius-12);
+  background: var(--wa11y-surface-default);
+  cursor: text;
+}
+
+@media (hover: hover) {
+  .wa11y-prompt-field-box:hover:not([data-error], :focus-within) {
+    border-color: var(--wa11y-text-primary);
+    background: var(--wa11y-surface-subtle);
+  }
+}
+
+.wa11y-prompt-field-box[data-error] {
+  border-color: var(--wa11y-destructive-text);
+}
+
+/* The ring goes around the whole box, like the border. */
+.wa11y-prompt-field-box:has(textarea:focus-visible) {
+  outline: var(--wa11y-focus-width) solid var(--wa11y-focus-ring);
+  outline-offset: var(--wa11y-focus-offset);
+}
+
+.wa11y-prompt-field-words {
+  display: grid;
+  gap: var(--wa11y-spacing-4);
+  padding: var(--wa11y-spacing-16) 20px var(--wa11y-spacing-8);
+}
+
+.wa11y-prompt-field-words > label {
+  justify-self: start;
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  overflow-wrap: anywhere;
+}
+
+/* The hidden copy and the field share one cell, so the field is as tall as its text. */
+.wa11y-prompt-field-grow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 10.5rem;
+  overflow: hidden;
+  font-size: var(--wa11y-font-size-body-lg);
+  line-height: var(--wa11y-line-height-body-lg);
+}
+
+.wa11y-prompt-field-grow::after {
+  visibility: hidden;
+  content: attr(data-text) ' ';
+}
+
+.wa11y-prompt-field-grow::after,
+.wa11y-prompt-field-grow > textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  max-height: 10.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-prompt-field-grow > textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  resize: none;
+}
+
+.wa11y-prompt-field-grow > textarea::placeholder {
+  color: var(--wa11y-text-secondary);
+  opacity: 1;
+}
+
+.wa11y-prompt-field-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wa11y-spacing-8);
+  margin: 0;
+  padding: 0 20px var(--wa11y-spacing-8);
+  list-style: none;
+}
+
+.wa11y-prompt-field-files > li {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-4);
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--wa11y-target-minimum);
+  padding-inline-start: var(--wa11y-spacing-12);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-subtle);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  cursor: auto;
+}
+
+.wa11y-prompt-field-files > li > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-prompt-field-listening {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-8);
+  margin: 0;
+  padding: 0 20px var(--wa11y-spacing-8);
+  color: var(--wa11y-profile-text);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-prompt-field-listening > svg {
+  flex: none;
+}
+
+.wa11y-prompt-field-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-8);
+  padding: 0 var(--wa11y-spacing-8) var(--wa11y-spacing-8);
+}
+
+.wa11y-prompt-field-end {
+  display: flex;
+  gap: var(--wa11y-spacing-4);
+  margin-inline-start: auto;
+}

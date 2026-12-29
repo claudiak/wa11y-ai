@@ -1,0 +1,58 @@
+.wa11y-ai-suggestion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wa11y-spacing-12);
+  padding: 20px;
+  background: var(--wa11y-ai-note);
+  color: var(--wa11y-ai-on-note);
+  overflow-wrap: break-word;
+}
+
+.wa11y-ai-suggestion p {
+  margin: 0;
+}
+
+.wa11y-ai-suggestion-title {
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-ai-suggestion-text {
+  font-size: var(--wa11y-font-size-h3);
+  font-weight: 700;
+  line-height: var(--wa11y-line-height-h3);
+}
+
+/* Red is hard to read on this background. The word "Error" says it. */
+.wa11y-ai-suggestion .wa11y-ai-status {
+  color: inherit;
+}
+
+.wa11y-ai-suggestion-used {
+  display: flex;
+  gap: var(--wa11y-spacing-8);
+}
+
+.wa11y-ai-suggestion-used > svg {
+  flex: none;
+  color: var(--wa11y-success-text);
+}
+
+.wa11y-ai-suggestion-help {
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+.wa11y-ai-suggestion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wa11y-spacing-12);
+}
+
+/* High contrast modes remove backgrounds, so the note needs an outline. */
+@media (forced-colors: active) {
+  .wa11y-ai-suggestion {
+    border: 1px solid CanvasText;
+  }
+}

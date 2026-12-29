@@ -8,12 +8,10 @@ An open source, accessibility-first design system for people and AI tools. In th
 
 ## Current state
 
-The Figma kit is one step ahead of the code: its new AI components aren't built in React yet.
-
 | Part | Status |
 | --- | --- |
 | Figma design kit | Version 3.1.0. New: components for screens where people work with AI |
-| React components and CSS | Version 3.0.0 |
+| React components and CSS | Version 3.1.0. New: the AI components |
 | [Storybook](https://storybook.wa11y.io/) | Online. Shows the components, recipes and page templates, in light and dark mode |
 | [AI skills](#use-with-ai) | Version 3.0.0. Tried on small examples only |
 
@@ -28,7 +26,8 @@ The Figma kit is one step ahead of the code: its new AI components aren't built 
 - **Page parts:** Logo, Header, Sidebar, Floating Menu, Footer and Page Layout
 - **Buttons:** Button, Icon Button, Menu and Split Button
 - **Forms:** Checkbox, Dropdown, Error Summary, File Upload, Radio, Requirements, Switch, Text Area and Text Field
-- **Recipes:** form errors, sign in, delete something safely, load content, and search and filter a list
+- **AI:** AI Helper (Ally), AI Status, AI Label, Chat Message, Prompt Field and AI Suggestion. Adding files and voice are ready as a design: your app does the upload and turns speech into text
+- **Recipes:** form errors, sign in, delete something safely, load content, search and filter a list, and ask an AI
 - **Templates:** a full page for each user profile, for desktop and mobile
 
 ## What's inside the design kit
@@ -36,7 +35,7 @@ The Figma kit is one step ahead of the code: its new AI components aren't built 
 - More than 30 components, with an example to copy on each page
 - Light and dark mode, working with four user profiles
 - Design tokens for color, type, space, corners and focus
-- Six AI components, only in Figma for now: AI Helper, AI Status, AI Label, Chat Message, Prompt Field and AI Suggestion
+- Six AI components: AI Helper, AI Status, AI Label, Chat Message, Prompt Field and AI Suggestion
 - Five recipes: form errors, sign in, delete something safely, load content, and search and filter a list
 - Page templates for desktop and mobile that you can play
 

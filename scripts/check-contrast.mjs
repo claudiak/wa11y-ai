@@ -53,6 +53,11 @@ for (const theme of ['light', 'dark']) {
   for (const role of roles.slice(0, 4)) {
     check(`${role}/text`, 'neutral/subtle-pressed', 3)
   }
+  // AI Suggestion, and a message from a person in ChatMessage.
+  check('ai/on-note', 'ai/note', 4.5)
+  check('focus/ring', 'ai/note', 3)
+  check('success/text', 'ai/note', 3)
+  for (const role of roles.slice(0, 4)) check('destructive/text', `${role}/subtle`, 4.5)
   for (const surface of ['default', 'raised', 'subtle', 'accent']) {
     check('text/primary', `surface/${surface}`, 4.5)
     check('text/secondary', `surface/${surface}`, 4.5)

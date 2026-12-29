@@ -259,6 +259,8 @@
   --wa11y-skeleton-fill: var(--wa11y-neutral-200);
   --wa11y-floating-menu-background: var(--wa11y-neutral-0);
   --wa11y-floating-menu-item-hover: var(--wa11y-neutral-50);
+  --wa11y-ai-note: var(--wa11y-brand-golden-lime);
+  --wa11y-ai-on-note: var(--wa11y-neutral-900);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -337,6 +339,8 @@
     --wa11y-skeleton-fill: var(--wa11y-neutral-700);
     --wa11y-floating-menu-background: var(--wa11y-neutral-800);
     --wa11y-floating-menu-item-hover: var(--wa11y-neutral-700);
+    --wa11y-ai-note: var(--wa11y-olive-800);
+    --wa11y-ai-on-note: var(--wa11y-neutral-50);
   }
 }
 
@@ -415,6 +419,8 @@
   --wa11y-skeleton-fill: var(--wa11y-neutral-700);
   --wa11y-floating-menu-background: var(--wa11y-neutral-800);
   --wa11y-floating-menu-item-hover: var(--wa11y-neutral-700);
+  --wa11y-ai-note: var(--wa11y-olive-800);
+  --wa11y-ai-on-note: var(--wa11y-neutral-50);
 }
 
 /* User Profile: Public unless data-profile says otherwise. */

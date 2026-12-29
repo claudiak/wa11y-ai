@@ -394,6 +394,18 @@
       "$description": "Background of a Floating Menu Item on hover"
     }
   },
+  "ai": {
+    "note": {
+      "$type": "color",
+      "$value": "{brand.golden-lime}",
+      "$description": "Background of a note or suggestion from the AI"
+    },
+    "on-note": {
+      "$type": "color",
+      "$value": "{neutral.900}",
+      "$description": "Text on ai/note"
+    }
+  },
   "logo": {
     "show-default": {
       "$type": "boolean",

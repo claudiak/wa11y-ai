@@ -1,0 +1,136 @@
+.wa11y-chat-message {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  justify-items: start;
+  box-sizing: border-box;
+  max-width: 42.5rem;
+  padding-block: var(--wa11y-spacing-8);
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-body-lg);
+  line-height: var(--wa11y-line-height-body-lg);
+}
+
+/* The bubble fits its text, up to 75% of the chat. In a narrow chat it can use almost all of it. */
+.wa11y-chat-message[data-from='you'] {
+  gap: var(--wa11y-spacing-4);
+  width: fit-content;
+  max-width: max(75%, min(100%, 17.25rem));
+  margin-inline-start: auto;
+  padding: var(--wa11y-spacing-16) 20px;
+  border-radius: 20px;
+  border-end-end-radius: 0;
+  background: var(--wa11y-profile-subtle);
+  color: var(--wa11y-profile-text);
+}
+
+.wa11y-chat-message > * {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.wa11y-chat-message > :is(h2, h3, h4, h5, h6),
+.wa11y-chat-message-error {
+  color: inherit;
+  font-family: var(--wa11y-font-family-body);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-chat-message[data-from='ai'] > .wa11y-chat-message-text {
+  font-size: var(--wa11y-font-size-h4);
+  font-weight: 700;
+  line-height: var(--wa11y-line-height-h4);
+}
+
+:is(.wa11y-chat-message-text, .wa11y-chat-message-details) > :first-child {
+  margin-block-start: 0;
+}
+
+:is(.wa11y-chat-message-text, .wa11y-chat-message-details) > :last-child {
+  margin-block-end: 0;
+}
+
+/* Lines that people add with Shift and Enter stay. */
+.wa11y-chat-message[data-from='you'] > .wa11y-chat-message-text {
+  white-space: pre-wrap;
+}
+
+.wa11y-chat-message > .wa11y-chat-message-error {
+  margin-block-start: var(--wa11y-spacing-4);
+  color: var(--wa11y-destructive-text);
+}
+
+.wa11y-chat-message-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--wa11y-spacing-12);
+  padding-block-start: var(--wa11y-spacing-4);
+}
+
+/* High contrast modes remove backgrounds, so the bubble needs an outline. */
+@media (forced-colors: active) {
+  .wa11y-chat-message[data-from='you'] {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Chat Footer: Ally stands behind the field, and the field covers the legs. */
+.wa11y-chat-footer {
+  z-index: 1;
+  /* In a column that fills the screen, it goes to the bottom of a short chat too. */
+  margin-block-start: auto;
+  container-type: inline-size;
+  background: var(--wa11y-surface-default);
+}
+
+/* Stays at the bottom only when there is room, so it never covers most of the page. */
+.wa11y-chat-footer[data-room='big'],
+.wa11y-chat-footer[data-room='small'] {
+  position: sticky;
+  inset-block-end: 0;
+}
+
+/* Keeps an item with focus above the footer. */
+:root:has(.wa11y-chat-footer:is([data-room='big'], [data-room='small'])) {
+  scroll-padding-block-end: 18rem;
+}
+
+.wa11y-chat-footer-top {
+  position: relative;
+  padding-block: var(--wa11y-spacing-12);
+}
+
+.wa11y-chat-footer-big,
+.wa11y-chat-footer[data-room='none'] .wa11y-chat-footer-small {
+  display: none;
+}
+
+/* Has its own background, so nothing of Ally shows inside the field. */
+.wa11y-chat-footer-field {
+  position: relative;
+  background: var(--wa11y-surface-default);
+}
+
+@container (width >= 22rem) {
+  .wa11y-chat-footer[data-room='big'] .wa11y-chat-footer-top {
+    display: flex;
+    align-items: end;
+    box-sizing: border-box;
+    min-height: 5.5rem;
+    padding-inline-start: 9rem;
+  }
+
+  .wa11y-chat-footer[data-room='big'] .wa11y-chat-footer-big {
+    position: absolute;
+    inset-block-end: -3.6rem;
+    inset-inline-start: 0;
+    display: block;
+  }
+
+  .wa11y-chat-footer[data-room='big'] .wa11y-chat-footer-small {
+    display: none;
+  }
+}

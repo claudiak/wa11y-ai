@@ -21,6 +21,12 @@
 @import url('../components/Switch/switch.css');
 @import url('../components/Requirements/requirements.css');
 @import url('../components/Alert/alert.css');
+@import url('../components/AiHelper/ai-helper.css');
+@import url('../components/AiLabel/ai-label.css');
+@import url('../components/AiStatus/ai-status.css');
+@import url('../components/AiSuggestion/ai-suggestion.css');
+@import url('../components/ChatMessage/chat-message.css');
+@import url('../components/PromptField/prompt-field.css');
 @import url('../components/Tooltip/tooltip.css');
 @import url('../components/Spinner/spinner.css');
 @import url('../components/Avatar/avatar.css');

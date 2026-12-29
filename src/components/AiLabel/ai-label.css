@@ -1,0 +1,30 @@
+/* Without React: <span class="wa11y-ai-label"><span>AI</span> <span>generated</span></span> */
+
+/* A solid background of its own, so people can read it over any picture. */
+.wa11y-ai-label {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  max-width: 100%;
+  padding: 2px;
+  border: var(--wa11y-border-default) solid var(--wa11y-text-primary);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+.wa11y-ai-label > span {
+  min-width: 0;
+  padding: 2px var(--wa11y-spacing-8);
+}
+
+.wa11y-ai-label > span:first-child {
+  flex: none;
+  padding-inline: var(--wa11y-spacing-4);
+  border-radius: var(--wa11y-radius-4);
+  background: var(--wa11y-neutral-solid);
+  color: var(--wa11y-neutral-on-solid);
+}
