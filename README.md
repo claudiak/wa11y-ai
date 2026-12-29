@@ -24,7 +24,8 @@ wA11y is a beta, and its parts are at different stages.
 ## Built in code so far
 
 - **Foundations:** colors, typography, layout and icons
-- **Components:** Alert, Avatar, Badge, Breadcrumbs, Dialog, Link, Spinner and Tooltip
+- **Components:** Accordion, Alert, Avatar, Badge, Breadcrumbs, Card, Chip, Dialog, Link, Pagination, Progress Bar, Skeleton, Spinner, Stepper, Table, Tabs and Tooltip
+- **Page parts:** Logo, Header, Sidebar, Floating Menu, Footer and Page Layout
 - **Buttons:** Button, Icon Button, Menu and Split Button
 - **Forms:** Checkbox, Dropdown, Error Summary, File Upload, Radio, Requirements, Switch, Text Area and Text Field
 - **Recipes:** form errors

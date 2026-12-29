@@ -72,7 +72,15 @@ export {
   type SplitButtonItem,
   type SplitButtonProps,
 } from './components/SplitButton/SplitButton'
+export { Stepper, type StepperProps, type StepperStep } from './components/Stepper/Stepper'
 export { Switch, type SwitchProps } from './components/Switch/Switch'
+export {
+  Table,
+  type TableColumn,
+  type TableProps,
+  type TableSort,
+} from './components/Table/Table'
+export { Tabs, type TabItem, type TabsProps } from './components/Tabs/Tabs'
 export { TextArea, type TextAreaProps } from './components/TextArea/TextArea'
 export { TextField, type TextFieldProps } from './components/TextField/TextField'
 export { Tooltip, type TooltipProps } from './components/Tooltip/Tooltip'

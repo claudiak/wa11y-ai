@@ -1,0 +1,203 @@
+.wa11y-stepper > ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa11y-stepper li {
+  --_line: var(--wa11y-border-control);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--wa11y-spacing-8);
+  min-width: 0;
+}
+
+.wa11y-stepper li[data-status='complete'] {
+  --_line: var(--wa11y-profile-text);
+}
+
+/* The number or icon, and the line to the next step. */
+.wa11y-step-marker {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-8);
+  padding-inline-end: var(--wa11y-spacing-8);
+}
+
+.wa11y-step-marker > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--wa11y-step-marker-size);
+  height: var(--wa11y-step-marker-size);
+  border: 1px solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-radius-full);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-secondary);
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+.wa11y-stepper li:not(:last-child) > .wa11y-step-marker::after {
+  flex: 1;
+  border-block-start: 2px solid var(--_line);
+  content: '';
+}
+
+.wa11y-stepper li[data-status='complete'] > .wa11y-step-marker > span {
+  border: 2px solid var(--wa11y-profile-solid);
+  background: var(--wa11y-profile-solid);
+  color: var(--wa11y-profile-on-solid);
+}
+
+.wa11y-stepper li[data-status='current'] > .wa11y-step-marker > span {
+  border: 2px solid var(--wa11y-profile-text);
+  color: var(--wa11y-profile-text);
+}
+
+.wa11y-stepper li[data-status='error'] > .wa11y-step-marker > span {
+  border: 2px solid var(--wa11y-destructive-text);
+  color: var(--wa11y-destructive-text);
+}
+
+.wa11y-step-text {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--wa11y-target-minimum);
+  padding: var(--wa11y-spacing-4);
+  border-radius: var(--wa11y-radius-4);
+  color: var(--wa11y-text-secondary);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-step-label {
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+}
+
+.wa11y-step-status,
+.wa11y-stepper-small {
+  color: var(--wa11y-text-secondary);
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+li[data-status='current'] .wa11y-step-label {
+  color: var(--wa11y-text-primary);
+  font-weight: 600;
+}
+
+a.wa11y-step-text .wa11y-step-label {
+  color: var(--wa11y-profile-text);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+li[data-status='error'] :is(.wa11y-step-label, .wa11y-step-status) {
+  color: var(--wa11y-destructive-text);
+}
+
+@media (hover: hover) {
+  a.wa11y-step-text:hover {
+    background: var(--wa11y-profile-subtle);
+  }
+
+  li[data-status='complete'] > a.wa11y-step-text:hover .wa11y-step-status {
+    color: var(--wa11y-profile-text);
+  }
+
+  li[data-status='error'] > a.wa11y-step-text:hover {
+    background: var(--wa11y-destructive-subtle);
+  }
+}
+
+a.wa11y-step-text:active {
+  background: var(--wa11y-profile-subtle-pressed);
+}
+
+li[data-status='complete'] > a.wa11y-step-text:active .wa11y-step-status {
+  color: var(--wa11y-profile-text);
+}
+
+li[data-status='error'] > a.wa11y-step-text:active {
+  background: var(--wa11y-destructive-subtle-pressed);
+}
+
+/* Vertical */
+.wa11y-stepper[data-view='vertical'] > ol {
+  flex-direction: column;
+}
+
+.wa11y-stepper[data-view='vertical'] li {
+  flex: none;
+  flex-direction: row;
+}
+
+.wa11y-stepper[data-view='vertical'] .wa11y-step-marker {
+  flex-direction: column;
+  padding: 0;
+  padding-block-end: var(--wa11y-spacing-8);
+}
+
+.wa11y-stepper[data-view='vertical'] li:not(:last-child) > .wa11y-step-marker::after {
+  min-height: var(--wa11y-spacing-16);
+  border-block-start: 0;
+  border-inline-start: 2px solid var(--_line);
+}
+
+.wa11y-stepper[data-view='vertical'] .wa11y-step-text {
+  flex: 1;
+  min-width: 0;
+  padding-block-end: var(--wa11y-spacing-12);
+}
+
+/* Compact */
+.wa11y-stepper[data-view='compact'] {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-stepper > p {
+  margin: 0;
+}
+
+.wa11y-stepper-current {
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-stepper-segments {
+  display: flex;
+  gap: var(--wa11y-spacing-4);
+}
+
+.wa11y-stepper-segments > span {
+  flex: 1;
+  height: var(--wa11y-progress-height);
+  border-radius: var(--wa11y-radius-full);
+  background: var(--wa11y-neutral-subtle-pressed);
+}
+
+.wa11y-stepper-segments > [data-done] {
+  background: var(--wa11y-profile-text);
+}
+
+/* High contrast modes remove backgrounds, so keep the bars and draw the others. */
+@media (forced-colors: active) {
+  .wa11y-stepper-segments > span {
+    border: 1px solid CanvasText;
+  }
+
+  .wa11y-stepper-segments > [data-done] {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

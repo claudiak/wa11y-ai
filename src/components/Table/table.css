@@ -1,0 +1,182 @@
+.wa11y-table {
+  position: relative;
+  color: var(--wa11y-text-primary);
+}
+
+/* Relative, so hidden labels stay inside and never widen the page. */
+.wa11y-table-scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+.wa11y-table-scroll:focus-visible {
+  outline-offset: calc(-1 * var(--wa11y-focus-width));
+}
+
+.wa11y-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+}
+
+.wa11y-table caption {
+  padding-block-end: var(--wa11y-spacing-8);
+  text-align: start;
+}
+
+.wa11y-table :is(td, th) {
+  height: var(--wa11y-spacing-64);
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  border-block-end: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+  font-weight: 400;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.wa11y-table .wa11y-table-check {
+  position: relative;
+  width: 52px;
+  padding: var(--wa11y-spacing-4) var(--wa11y-spacing-8);
+}
+
+/* Header */
+.wa11y-table thead :is(td, th) {
+  height: var(--wa11y-spacing-48);
+  border-block-end-color: var(--wa11y-border-control);
+  background: var(--wa11y-table-header);
+}
+
+.wa11y-table thead th {
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-table thead th[data-sortable='true'] {
+  padding: 0;
+}
+
+.wa11y-table thead button {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-4);
+  width: 100%;
+  height: 100%;
+  min-height: var(--wa11y-spacing-48);
+  margin: 0;
+  padding: var(--wa11y-spacing-12);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.wa11y-table thead button > svg {
+  flex: none;
+}
+
+.wa11y-table thead button:focus-visible {
+  outline-offset: calc(-1 * var(--wa11y-focus-width));
+}
+
+@media (hover: hover) {
+  .wa11y-table thead button:hover {
+    background: var(--wa11y-table-header-hover);
+  }
+}
+
+.wa11y-table thead button:active {
+  background: var(--wa11y-table-header-pressed);
+}
+
+/* Rows */
+.wa11y-table tbody tr {
+  background: var(--wa11y-surface-default);
+}
+
+.wa11y-table tbody tr:nth-child(even) {
+  background: var(--wa11y-table-stripe);
+}
+
+.wa11y-table tbody tr[data-selected] {
+  background: var(--wa11y-profile-subtle);
+}
+
+/* A checked box and a bar, so a selected row does not rely on color. */
+.wa11y-table tr[data-selected] > .wa11y-table-check::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-inline-start: 4px solid var(--wa11y-profile-text);
+  content: '';
+}
+
+/* Stacked, for small screens */
+.wa11y-table-stacked {
+  display: grid;
+  gap: var(--wa11y-spacing-12);
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-table-stacked > ul {
+  display: grid;
+  gap: var(--wa11y-spacing-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa11y-table-stacked li {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  min-width: 0;
+  padding: var(--wa11y-spacing-12);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+  border-radius: var(--wa11y-radius-8);
+  overflow-wrap: anywhere;
+}
+
+/* The thicker border takes 1px of the padding, so nothing moves. */
+.wa11y-table-stacked li[data-selected] {
+  padding: 11px;
+  border: 2px solid var(--wa11y-profile-text);
+  background: var(--wa11y-profile-subtle);
+}
+
+.wa11y-table-stacked-title,
+.wa11y-table-stacked dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--wa11y-spacing-8);
+}
+
+.wa11y-table-stacked-title > * {
+  min-width: 0;
+}
+
+.wa11y-table-stacked-title > :nth-child(2) {
+  flex: none;
+}
+
+.wa11y-table-stacked dl {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  margin: 0;
+}
+
+.wa11y-table-stacked dt {
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+.wa11y-table-stacked dd {
+  min-width: 0;
+  margin: 0;
+  text-align: end;
+}

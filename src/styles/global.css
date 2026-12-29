@@ -35,3 +35,6 @@
 @import url('../components/Pagination/pagination.css');
 @import url('../components/ProgressBar/progress-bar.css');
 @import url('../components/Skeleton/skeleton.css');
+@import url('../components/Stepper/stepper.css');
+@import url('../components/Table/table.css');
+@import url('../components/Tabs/tabs.css');

@@ -46,6 +46,13 @@ for (const theme of ['light', 'dark']) {
   for (const role of ['action', 'success', 'destructive']) {
     check(`${role}/solid`, 'neutral/subtle-pressed', 3)
   }
+  for (const back of ['header', 'header-hover', 'header-pressed', 'stripe']) {
+    check('text/primary', `table/${back}`, 4.5)
+  }
+  // The selected bar of Tabs, and the bars of the compact Stepper.
+  for (const role of roles.slice(0, 4)) {
+    check(`${role}/text`, 'neutral/subtle-pressed', 3)
+  }
   for (const surface of ['default', 'raised', 'subtle', 'accent']) {
     check('text/primary', `surface/${surface}`, 4.5)
     check('text/secondary', `surface/${surface}`, 4.5)
