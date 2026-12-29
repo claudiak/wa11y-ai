@@ -5,13 +5,13 @@ description: Designs a screen, page or form with the wA11y UI Kit 3.0, in Figma 
 
 # Design a screen with wA11y
 
-wA11y is an accessibility-first design system. It is in beta and has two parts:
+wA11y is an accessibility-first design system. It has two parts:
 - **The Figma kit**, for design.
-- **React components and CSS**, in the repository https://github.com/claudiak/wa11y-ai. See every component in Storybook: https://claudiak.github.io/wa11y-ai/
+- **React components and CSS**, in the repository https://github.com/claudiak/wa11y-ai. See every component in Storybook: https://storybook.wa11y.io/
 
 The components are not an npm package, so never tell people to install one. The README says they are not ready for a product yet. Say so when someone plans to ship them.
 
-These notes match 3.0.0 BETA, December 2026, and wA11y changes often. When you can read the Figma file or the code, trust it over these notes, and say if they disagree.
+These notes match 3.0.0, December 2026, and wA11y changes often. When you can read the Figma file or the code, trust it over these notes, and say if they disagree.
 
 ## 1. See what you can do
 

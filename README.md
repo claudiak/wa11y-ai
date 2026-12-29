@@ -1,21 +1,21 @@
-![Red cover for wA11y UI Kit, version 3.0.0 beta. The tagline reads: Accessibility-first. Token-based. Universal by design. Below are the MIT license, a note to like the file in Figma, a link to GitHub, and Created by Claudia Kich. On the right are sample components, including a focused email field, buttons, radio buttons, a dark mode switch, a progress bar and a four-step progress tracker.](docs/images/wa11y-ui-kit-cover.webp)
+![Red cover for wA11y UI Kit, version 3.0.0. The tagline reads: Accessibility-first. Token-based. Universal by design. Below are the MIT license, a note to like the file in Figma, links to GitHub and Storybook, and Created by Claudia Kich. On the right are sample components, including a focused email field, buttons, radio buttons, a dark mode switch, a progress bar and a four-step progress tracker.](docs/images/wa11y-ui-kit-cover.webp)
 
-# wA11y UI Kit 3.0 BETA
+# wA11y UI Kit 3.0
 
 An open source, accessibility-first design system for people and AI tools. In the design kit, every component comes with notes for keyboard, screen reader and contrast, so accessibility is part of the design from the start.
 
-[See the components in Storybook](https://claudiak.github.io/wa11y-ai/) · [Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
+[See the components in Storybook](https://storybook.wa11y.io/) · [Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
 
 ## Current state
 
-wA11y is a beta, and its parts are at different stages.
+The parts of wA11y are at different stages.
 
 | Part | Status |
 | --- | --- |
-| Figma design kit | Beta |
+| Figma design kit | Version 3.0.0 |
 | React components and CSS | In progress. Not ready to use in a product yet |
-| [Storybook](https://claudiak.github.io/wa11y-ai/) | Online. Shows the components, recipes and page templates, in light and dark mode |
-| [AI skills](#use-with-ai) | Beta. Tried on small examples only |
+| [Storybook](https://storybook.wa11y.io/) | Online. Shows the components, recipes and page templates, in light and dark mode |
+| [AI skills](#use-with-ai) | Version 3.0.0. Tried on small examples only |
 
 **What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks, and the keyboard was tested in Chromium with scripts.
 
@@ -49,7 +49,7 @@ Skills are short guides that teach an AI tool how to work with wA11y. There are 
 | [Review a screen](skills/wa11y-review-screen/SKILL.md) | Finds accessibility problems, says who they affect and how to fix them. It keeps WCAG 2.2 AA and the stricter wA11y rules apart |
 | [Add a component](skills/wa11y-add-component/SKILL.md) | Plans the accessibility first, then builds a component that matches the others |
 
-They are a beta. A skill helps, but it doesn't make a screen accessible by itself. Check the result, and test it with people.
+A skill helps, but it doesn't make a screen accessible by itself. Check the result, and test it with people.
 
 ### Add them to Claude
 
@@ -77,7 +77,7 @@ In the Figma agent, choose **Skills**, then **Add skill**, and upload the `SKILL
 
 ## Run Storybook on your computer
 
-You can also [open it online](https://claudiak.github.io/wa11y-ai/), with nothing to install.
+You can also [open it online](https://storybook.wa11y.io/), with nothing to install.
 
 You need [Node.js](https://nodejs.org) 22.12 or later.
 

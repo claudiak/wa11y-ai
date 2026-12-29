@@ -7,7 +7,7 @@ description: Reviews a screen for accessibility against WCAG 2.2 AA and the stri
 
 Give people a review they can act on today: the few problems that matter most, measured where possible, with a clear fix. Be honest about what a picture can't show.
 
-These notes match wA11y UI Kit 3.0.0 BETA, December 2026. If you can read the Figma kit or the code at https://github.com/claudiak/wa11y-ai, trust it over these notes.
+These notes match wA11y UI Kit 3.0.0, December 2026. If you can read the Figma kit or the code at https://github.com/claudiak/wa11y-ai, trust it over these notes.
 
 ## 1. Know what you are looking at
 
@@ -87,7 +87,7 @@ One or two sentences: the main problem, and how many of each kind.
 Where: the layer or place
 What: what you measured or saw
 Who it affects: the people, and what happens to them
-Fix: the exact change, with the token or component to use. Link its page in Storybook if it helps: https://claudiak.github.io/wa11y-ai/
+Fix: the exact change, with the token or component to use. Link its page in Storybook if it helps: https://storybook.wa11y.io/
 Rule: WCAG number and name, or "wA11y rule"
 
 ## What works well
