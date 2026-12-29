@@ -19,7 +19,7 @@
   font-weight: 400;
 }
 
-.wa11y-text-field input {
+.wa11y-text-field :is(input, textarea) {
   width: 100%;
   min-height: var(--wa11y-field-min-height);
   margin: 0;
@@ -33,7 +33,7 @@
   line-height: var(--wa11y-line-height-body);
 }
 
-.wa11y-text-field input::placeholder {
+.wa11y-text-field :is(input, textarea)::placeholder {
   color: var(--wa11y-text-secondary);
   opacity: 1;
 }
@@ -55,16 +55,34 @@
 }
 
 @media (hover: hover) {
-  .wa11y-text-field input:hover:not([readonly], [aria-invalid='true']) {
+  .wa11y-text-field :is(input, textarea):hover:not([readonly], [aria-invalid='true']) {
     border-color: var(--wa11y-text-primary);
     background: var(--wa11y-surface-subtle);
   }
 }
 
-.wa11y-text-field input[readonly] {
+.wa11y-text-field :is(input, textarea)[readonly] {
   background: var(--wa11y-surface-subtle);
 }
 
-.wa11y-text-field input[aria-invalid='true'] {
+.wa11y-text-field :is(input, textarea)[aria-invalid='true'] {
   border: var(--wa11y-border-strong) solid var(--wa11y-destructive-text);
+}
+
+/* Text Area: starts at about 4 lines, and people can make it taller. */
+.wa11y-text-field textarea {
+  display: block;
+  min-height: var(--wa11y-text-area-min-height);
+  resize: vertical;
+}
+
+.wa11y-field-support {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--wa11y-spacing-16);
+}
+
+.wa11y-field-support > :last-child {
+  margin-inline-start: auto;
 }

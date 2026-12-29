@@ -24,6 +24,15 @@
         <input id="email" type="email" autocomplete="email" aria-describedby="email-help" />
         <p class="wa11y-field-message" id="email-help">We only use this to reply to you</p>
       </div>
+      <div class="wa11y-text-field">
+        <label for="message">Message</label>
+        <textarea id="message"></textarea>
+      </div>
+      <fieldset class="wa11y-radio-group">
+        <legend>How should we contact you?</legend>
+        <label class="wa11y-radio"><input type="radio" name="contact" /><span>Email</span></label>
+        <label class="wa11y-radio"><input type="radio" name="contact" /><span>Phone</span></label>
+      </fieldset>
       <label class="wa11y-checkbox">
         <input type="checkbox" />
         <span>Email me updates</span>

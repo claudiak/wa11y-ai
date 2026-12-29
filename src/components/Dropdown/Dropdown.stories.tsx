@@ -1,0 +1,92 @@
+import { expect, fn } from 'storybook/test'
+import preview from '../../../.storybook/preview'
+import { Dropdown } from './Dropdown'
+
+const countries = ['Brazil', 'Canada', 'Ireland', 'Mexico', 'Portugal', 'South Africa', 'South Korea', 'Spain', 'Sweden']
+
+const meta = preview.meta({
+  component: Dropdown,
+  args: {
+    label: 'Country',
+    placeholder: 'Select a country',
+    helperText: 'Where you live now',
+    options: countries.map((label) => ({ value: label.toLowerCase(), label })),
+    onChange: fn(),
+  },
+  // Room for the open list.
+  decorators: [(Story) => <div style={{ maxWidth: 320, minHeight: 460 }}><Story /></div>],
+})
+
+export const Default = meta.story({
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox', { name: 'Country' })
+    await userEvent.tab()
+    await expect(field).toHaveFocus()
+    await expect(getComputedStyle(field).outlineWidth).toBe('3px')
+    await expect(field).toHaveAccessibleDescription('Where you live now')
+    await expect(field.getBoundingClientRect().height).toBe(48)
+  },
+})
+
+export const Filled = meta.story({ args: { defaultValue: 'ireland' } })
+
+export const Open = meta.story({
+  args: { defaultValue: 'ireland' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox'))
+    await expect(canvas.getByRole('listbox', { name: 'Country' })).toBeVisible()
+    await expect(canvas.getByRole('option', { name: 'Ireland' })).toHaveAttribute('aria-selected', 'true')
+  },
+})
+
+export const OpenDark = Open.extend({ globals: { theme: 'dark' } })
+
+/** Arrows, Home, End and typing move. Enter selects. Escape closes without changing the choice. */
+export const Keyboard = meta.story({
+  play: async ({ args, canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox')
+    const current = () => document.getElementById(field.getAttribute('aria-activedescendant')!)
+    field.focus()
+    await userEvent.keyboard('{ArrowDown}')
+    await expect(current()).toHaveTextContent('Brazil')
+    await userEvent.keyboard('{ArrowDown}')
+    await expect(current()).toHaveTextContent('Canada')
+    await userEvent.keyboard('{End}')
+    await expect(current()).toHaveTextContent('Sweden')
+    await userEvent.keyboard('{Home}')
+    await expect(current()).toHaveTextContent('Brazil')
+    await userEvent.keyboard('south k')
+    await expect(current()).toHaveTextContent('South Korea')
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('listbox')).toBeNull()
+    await expect(args.onChange).not.toHaveBeenCalled()
+
+    await userEvent.keyboard('{Enter}')
+    await userEvent.keyboard('{ArrowDown}{Enter}')
+    await expect(args.onChange).toHaveBeenCalledWith('canada')
+    await expect(field).toHaveTextContent('Canada')
+    await expect(field).toHaveFocus()
+  },
+})
+
+export const ErrorState = meta.story({
+  name: 'Error',
+  args: { required: true, error: 'Error: select a country' },
+  play: async ({ canvas }) => {
+    const field = canvas.getByRole('combobox', { name: 'Country' })
+    await expect(field).toBeInvalid()
+    await expect(field).toHaveAccessibleDescription('Error: select a country Where you live now')
+  },
+})
+
+/** People can reach and read the choice, but the list does not open. */
+export const ReadOnly = meta.story({
+  args: { readOnly: true, defaultValue: 'ireland' },
+  play: async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox')
+    await userEvent.click(field)
+    await userEvent.keyboard('{Enter}b')
+    await expect(field).toHaveFocus()
+    await expect(canvas.queryByRole('listbox')).toBeNull()
+  },
+})

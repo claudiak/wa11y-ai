@@ -1,0 +1,128 @@
+.wa11y-dropdown {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  width: 100%;
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-dropdown-label {
+  justify-self: start;
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-dropdown-control {
+  position: relative;
+  min-width: 0;
+}
+
+.wa11y-dropdown-field {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-8);
+  min-height: var(--wa11y-field-min-height);
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-field-radius);
+  background: var(--wa11y-surface-default);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wa11y-dropdown-field > span {
+  flex: 1;
+}
+
+.wa11y-dropdown-field > svg,
+.wa11y-dropdown-option > svg {
+  flex: none;
+}
+
+.wa11y-dropdown-field > [data-placeholder] {
+  color: var(--wa11y-text-secondary);
+}
+
+.wa11y-dropdown-field:focus-visible {
+  border-color: var(--wa11y-text-primary);
+}
+
+@media (hover: hover) {
+  .wa11y-dropdown-field:hover:not([aria-readonly], [aria-invalid], [aria-expanded='true']) {
+    border-color: var(--wa11y-text-primary);
+    background: var(--wa11y-neutral-subtle);
+  }
+}
+
+.wa11y-dropdown-field[aria-readonly] {
+  background: var(--wa11y-surface-subtle);
+  cursor: default;
+}
+
+.wa11y-dropdown-field[aria-invalid] {
+  border: var(--wa11y-border-strong) solid var(--wa11y-destructive-text);
+}
+
+/* Open: the arrow flips, and the ring moves to the current option. */
+.wa11y-dropdown-field[aria-expanded='true'] {
+  border: var(--wa11y-border-strong) solid var(--wa11y-text-primary);
+  outline: none;
+}
+
+.wa11y-dropdown-field[aria-expanded='true'] > svg {
+  rotate: 180deg;
+}
+
+.wa11y-dropdown-list {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + var(--wa11y-spacing-8));
+  inset-inline: 0;
+  max-height: 320px;
+  padding: var(--wa11y-spacing-8);
+  overflow: auto;
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-raised);
+  box-shadow: var(--wa11y-elevation-2);
+}
+
+.wa11y-dropdown-list[data-side='top'] {
+  inset-block: auto calc(100% + var(--wa11y-spacing-8));
+}
+
+.wa11y-dropdown-option {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  min-height: var(--wa11y-target-minimum);
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  border-radius: var(--wa11y-radius-4);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wa11y-dropdown-option > span {
+  flex: 1;
+}
+
+.wa11y-dropdown-option[aria-selected='true'] {
+  background: var(--wa11y-neutral-subtle);
+}
+
+@media (hover: hover) {
+  .wa11y-dropdown-option:hover {
+    background: var(--wa11y-neutral-subtle-pressed);
+  }
+}
+
+/* The ring sits inside the option, so the edge of the list never hides it. */
+.wa11y-dropdown-option[data-current] {
+  outline: var(--wa11y-focus-width) solid var(--wa11y-focus-ring);
+  outline-offset: calc(-1 * var(--wa11y-focus-width));
+}

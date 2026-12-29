@@ -2,8 +2,10 @@ import { useRef, useState, type SyntheticEvent } from 'react'
 import { expect, waitFor } from 'storybook/test'
 import preview from '../../.storybook/preview'
 import { Button } from '../components/Button/Button'
-import { Checkbox } from '../components/Checkbox/Checkbox'
 import { ErrorSummary } from '../components/ErrorSummary/ErrorSummary'
+import { Radio } from '../components/Radio/Radio'
+import { RadioGroup } from '../components/Radio/RadioGroup'
+import { TextArea } from '../components/TextArea/TextArea'
 import { TextField } from '../components/TextField/TextField'
 
 type Errors = Record<string, string | undefined>
@@ -68,7 +70,7 @@ function LongFormExample() {
   const { errors, sendCount, sending, onSubmit } = useSend((data) => ({
     name: data.get('name') ? undefined : 'enter your full name',
     email: checkEmail(data.get('email')),
-    terms: data.get('terms') ? undefined : 'agree to the terms to continue',
+    contact: data.get('contact') ? undefined : 'choose how we should contact you',
   }))
   return (
     <form noValidate style={formStyle} onSubmit={onSubmit}>
@@ -78,10 +80,12 @@ function LongFormExample() {
       />
       <TextField id="name" name="name" label="Full name" autoComplete="name" required error={onField(errors.name)} />
       <TextField id="email" name="email" label="Email" type="email" autoComplete="email" required error={onField(errors.email)} />
-      <TextField name="organization" label="Organization" autoComplete="organization" />
-      <TextField name="phone" label="Phone" type="tel" autoComplete="tel" />
-      <TextField name="message" label="Message" />
-      <Checkbox id="terms" name="terms" label="I agree to the terms" error={onField(errors.terms)} />
+      <RadioGroup id="contact" name="contact" legend="How should we contact you?" required error={onField(errors.contact)}>
+        <Radio value="email" label="Email" />
+        <Radio value="phone" label="Phone" />
+        <Radio value="text" label="Text message" />
+      </RadioGroup>
+      <TextArea name="message" label="Message" />
       <Button htmlType="submit" status="action" loading={sending} resultMessage="Message sent">
         {sending ? 'Sending' : 'Send message'}
       </Button>
@@ -126,8 +130,8 @@ export const LongForm = meta.story({
     await waitFor(() =>
       expect(canvas.getByRole('group', { name: 'There is 1 problem' })).toHaveFocus(),
     )
-    await userEvent.click(canvas.getByRole('link', { name: 'Agree to the terms to continue' }))
-    await expect(canvas.getByRole('checkbox')).toHaveFocus()
+    await userEvent.click(canvas.getByRole('link', { name: 'Choose how we should contact you' }))
+    await expect(canvas.getByRole('radio', { name: 'Email' })).toHaveFocus()
     await userEvent.keyboard(' ')
     await userEvent.click(send)
     await expect(canvas.queryByRole('group')).toBeNull()

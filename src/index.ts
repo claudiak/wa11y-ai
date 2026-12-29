@@ -2,6 +2,11 @@ export { Button, type ButtonProps } from './components/Button/Button'
 export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox'
 export { Dialog, type DialogProps } from './components/Dialog/Dialog'
 export {
+  Dropdown,
+  type DropdownOption,
+  type DropdownProps,
+} from './components/Dropdown/Dropdown'
+export {
   ErrorSummary,
   type ErrorSummaryProps,
   type FormError,
@@ -12,9 +17,12 @@ export { IconButton, type IconButtonProps } from './components/IconButton/IconBu
 export { Link, type LinkProps } from './components/Link/Link'
 export { Menu, type MenuProps } from './components/Menu/Menu'
 export { MenuItem, type MenuItemProps } from './components/Menu/MenuItem'
+export { Radio, type RadioProps } from './components/Radio/Radio'
+export { RadioGroup, type RadioGroupProps } from './components/Radio/RadioGroup'
 export {
   SplitButton,
   type SplitButtonItem,
   type SplitButtonProps,
 } from './components/SplitButton/SplitButton'
+export { TextArea, type TextAreaProps } from './components/TextArea/TextArea'
 export { TextField, type TextFieldProps } from './components/TextField/TextField'

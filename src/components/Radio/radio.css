@@ -1,0 +1,95 @@
+.wa11y-radio-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--wa11y-spacing-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-radio-group > legend {
+  /* A legend ignores gap. */
+  margin-block-end: var(--wa11y-spacing-4);
+  padding: 0;
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-radio-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.wa11y-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  max-width: 100%;
+  min-height: var(--wa11y-target-minimum);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wa11y-radio > input {
+  --_edge: var(--wa11y-text-primary);
+
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: var(--wa11y-radio-size);
+  height: var(--wa11y-radio-size);
+  margin: 0;
+  border: var(--wa11y-border-strong) solid var(--_edge);
+  border-radius: var(--wa11y-radius-full);
+  background: var(--wa11y-surface-default);
+  cursor: inherit;
+}
+
+.wa11y-radio-group[data-status='error'] input {
+  --_edge: var(--wa11y-destructive-text);
+}
+
+.wa11y-radio-group[data-status='success'] input {
+  --_edge: var(--wa11y-success-text);
+}
+
+.wa11y-radio > input:checked::before {
+  content: '';
+  width: var(--wa11y-radio-dot-size);
+  height: var(--wa11y-radio-dot-size);
+  border-radius: var(--wa11y-radius-full);
+  background: var(--_edge);
+}
+
+@media (hover: hover) {
+  .wa11y-radio:hover > input {
+    background: var(--wa11y-neutral-subtle-pressed);
+  }
+}
+
+.wa11y-radio-group[data-readonly] .wa11y-radio {
+  cursor: default;
+}
+
+.wa11y-radio-group[data-readonly] .wa11y-radio > input {
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  background: var(--wa11y-surface-subtle);
+}
+
+/* High contrast modes remove backgrounds, so the dot needs a system color. */
+@media (forced-colors: active) {
+  .wa11y-radio > input:checked::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

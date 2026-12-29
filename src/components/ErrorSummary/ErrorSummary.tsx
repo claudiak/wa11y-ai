@@ -3,7 +3,7 @@ import { Icon } from '../Icon/Icon'
 import { Link } from '../Link/Link'
 
 export interface FormError {
-  /** The id of the field, such as the `id` of a TextField. */
+  /** The id of the field, such as the `id` of a TextField or RadioGroup. */
   fieldId: string
   /** The same words as the message on the field, without "Error:". */
   message: string
@@ -28,9 +28,14 @@ function goToField(event: MouseEvent, fieldId: string) {
   const field = document.getElementById(fieldId)
   if (!field) return
   event.preventDefault()
-  field.focus({ preventScroll: true })
-  // Scroll to the label, so people see which field it is.
-  const label = field instanceof HTMLInputElement ? field.labels?.[0] : undefined
+  // A Radio Group cannot have focus itself, so go to its selected or first radio.
+  const control = field.matches('fieldset')
+    ? (field.querySelector<HTMLElement>('input:checked') ?? field.querySelector('input'))
+    : field
+  control?.focus({ preventScroll: true })
+  // Scroll to the label or question, so people see which field it is.
+  const label =
+    field.querySelector('legend') ?? document.querySelector(`label[for="${CSS.escape(fieldId)}"]`)
   ;(label ?? field).scrollIntoView({ block: 'center' })
 }
 
