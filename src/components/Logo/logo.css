@@ -1,0 +1,51 @@
+/* The nearest data-theme decides, so a light area inside a dark page gets the light logo. */
+:root,
+[data-theme='light'] {
+  --_logo-light: block;
+  --_logo-dark: none;
+}
+
+[data-theme='dark'] {
+  --_logo-light: none;
+  --_logo-dark: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --_logo-light: none;
+    --_logo-dark: block;
+  }
+}
+
+.wa11y-logo {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.wa11y-logo > img {
+  max-width: 100%;
+  height: auto;
+}
+
+.wa11y-logo > [data-for='light'] {
+  display: var(--_logo-light);
+}
+
+.wa11y-logo > [data-for='dark'] {
+  display: var(--_logo-dark);
+}
+
+/* High contrast modes choose the background, not data-theme. */
+@media (forced-colors: active) {
+  .wa11y-logo {
+    --_logo-light: block;
+    --_logo-dark: none;
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .wa11y-logo {
+    --_logo-light: none;
+    --_logo-dark: block;
+  }
+}

@@ -33,12 +33,13 @@ export const sidebarItems: SidebarProps['items'] = [
   { label: 'Calendar', href: '#calendar', icon: 'calendar' },
 ]
 
-/** A stand-in until the Logo is built. */
-export const logo = (
-  <LogoLink aria-label="wA11y home" href="#home">
-    <span className="wa11y-h4" style={{ fontWeight: 700 }}>wA11y</span>
-  </LogoLink>
-)
+export const footerLinks = [
+  { label: 'Accessibility', href: '#accessibility' },
+  { label: 'Privacy', href: '#privacy' },
+  { label: 'Terms', href: '#terms' },
+]
+
+export const logo = <LogoLink aria-label="wA11y home" href="#home" />
 
 export const tools = (
   <>

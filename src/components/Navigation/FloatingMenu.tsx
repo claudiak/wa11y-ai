@@ -11,7 +11,7 @@ export interface FloatingMenuProps {
   links: FloatingMenuLink[]
   /** The name for screen readers. */
   label?: string
-  /** The place a second SkipLink, "Go to main menu", jumps to. */
+  /** For a second SkipLink, "Go to main menu". PageLayout adds that by itself. */
   id?: string
 }
 

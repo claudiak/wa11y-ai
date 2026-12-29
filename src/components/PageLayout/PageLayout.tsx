@@ -1,0 +1,71 @@
+import type { ReactNode } from 'react'
+import { SkipLink } from '../Navigation/SkipLink'
+import { useSmallScreen } from '../useMedia'
+
+export interface PageLayoutProps {
+  /** The h1. Also give the page its own title in the browser tab. */
+  title: string
+  /** The main content. Use h2 and h3 inside, with no gaps. */
+  children?: ReactNode
+  /**
+   * One column is for reading, up to 720px wide. Form is one column of fields, up to
+   * 560px. Full uses all the space, for a page with a sidebar, or a dashboard.
+   */
+  layout?: 'one-column' | 'form' | 'full'
+  /** A Header. For small screens, give it the Sidebar in `menu`. */
+  header: ReactNode
+  /** A Sidebar, when the area has its own links. It shows from 1024px. */
+  sidebar?: ReactNode
+  /** Cards in a row above the content, for a dashboard. Give each one a key. */
+  cards?: ReactNode[]
+  /** A Footer. */
+  footer: ReactNode
+  /** A FloatingMenu with the main links. It shows under 1024px. */
+  floatingMenu?: ReactNode
+  skipToContent?: string
+  skipToMenu?: string
+}
+
+/**
+ * The frame of every page. It sets the grid, the regions and the reading order,
+ * and adds the Skip Links.
+ */
+export function PageLayout({
+  title,
+  children,
+  layout = 'one-column',
+  header,
+  sidebar,
+  cards,
+  footer,
+  floatingMenu,
+  skipToContent = 'Go to content',
+  skipToMenu = 'Go to main menu',
+}: PageLayoutProps) {
+  const isSmallScreen = useSmallScreen()
+  const hasFloatingMenu = isSmallScreen && floatingMenu
+
+  return (
+    <div className="wa11y-page" data-layout={layout}>
+      <SkipLink href="#content">{skipToContent}</SkipLink>
+      {hasFloatingMenu && <SkipLink href="#main-menu">{skipToMenu}</SkipLink>}
+      {header}
+      <div className="wa11y-page-body">
+        {!isSmallScreen && sidebar}
+        <main id="content" tabIndex={-1}>
+          <h1>{title}</h1>
+          {cards && (
+            <ul className="wa11y-page-cards">
+              {cards.map((card, index) => (
+                <li key={(card as { key?: string } | null)?.key ?? index}>{card}</li>
+              ))}
+            </ul>
+          )}
+          {children}
+        </main>
+      </div>
+      {footer}
+      {hasFloatingMenu && <div id="main-menu">{floatingMenu}</div>}
+    </div>
+  )
+}

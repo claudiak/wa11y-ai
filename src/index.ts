@@ -1,3 +1,5 @@
+export { Accordion, type AccordionProps } from './components/Accordion/Accordion'
+export { AccordionItem, type AccordionItemProps } from './components/Accordion/AccordionItem'
 export { Alert, type AlertProps } from './components/Alert/Alert'
 export { Avatar, type AvatarProps } from './components/Avatar/Avatar'
 export { AvatarGroup, type AvatarGroupProps } from './components/Avatar/AvatarGroup'
@@ -32,6 +34,7 @@ export { Icon, type IconProps } from './components/Icon/Icon'
 export type { IconName } from './components/Icon/icon-paths'
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton'
 export { Link, type LinkProps } from './components/Link/Link'
+export { Logo, type LogoProps } from './components/Logo/Logo'
 export { Menu, type MenuProps } from './components/Menu/Menu'
 export { MenuItem, type MenuItemProps } from './components/Menu/MenuItem'
 export { AccountButton, type AccountButtonProps } from './components/Navigation/AccountButton'
@@ -50,6 +53,8 @@ export {
   type SidebarProps,
 } from './components/Navigation/Sidebar'
 export { SkipLink, type SkipLinkProps } from './components/Navigation/SkipLink'
+export { Footer, type FooterProps } from './components/PageLayout/Footer'
+export { PageLayout, type PageLayoutProps } from './components/PageLayout/PageLayout'
 export { Radio, type RadioProps } from './components/Radio/Radio'
 export { RadioGroup, type RadioGroupProps } from './components/Radio/RadioGroup'
 export {
