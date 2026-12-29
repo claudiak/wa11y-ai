@@ -87,6 +87,23 @@ export const Form = meta.story({
   },
 })
 
+/** A short sentence and the main action of the page, next to the title. On phones they go under it. */
+export const WithAction = meta.story({
+  args: {
+    title: 'Your courses',
+    description: 'Pick up where you left off.',
+    action: <Button leadingIcon="add">Add course</Button>,
+    layout: 'full',
+    header: headerWithMenu,
+    sidebar,
+    cardsTitle: 'Continue learning',
+    cards: [
+      <Card key="memory" title="Memory techniques" description="Learn proven ways to remember more." />,
+      <Card key="sea" title="Sea and climate" description="See how oceans shape the weather." />,
+    ],
+  },
+})
+
 /** For cards, tables and charts. */
 export const Dashboard = meta.story({
   args: {

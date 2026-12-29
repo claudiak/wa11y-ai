@@ -5,6 +5,10 @@ import { useSmallScreen } from '../useMedia'
 export interface PageLayoutProps {
   /** The h1. Also give the page its own title in the browser tab. */
   title: string
+  /** One short sentence under the title. */
+  description?: string
+  /** One Button for the main action of the page, such as "Add course". On phones it goes under the title. */
+  action?: ReactNode
   /** The main content. Use h2 and h3 inside, with no gaps. */
   children?: ReactNode
   /**
@@ -18,6 +22,8 @@ export interface PageLayoutProps {
   sidebar?: ReactNode
   /** Cards in a row above the content, for a dashboard. Give each one a key. */
   cards?: ReactNode[]
+  /** An h2 above the cards. */
+  cardsTitle?: string
   /** A Footer. */
   footer: ReactNode
   /** A FloatingMenu with the main links. It shows under 1024px. */
@@ -32,11 +38,14 @@ export interface PageLayoutProps {
  */
 export function PageLayout({
   title,
+  description,
+  action,
   children,
   layout = 'one-column',
   header,
   sidebar,
   cards,
+  cardsTitle,
   footer,
   floatingMenu,
   skipToContent = 'Go to content',
@@ -53,7 +62,14 @@ export function PageLayout({
       <div className="wa11y-page-body">
         {!isSmallScreen && sidebar}
         <main id="content" tabIndex={-1}>
-          <h1>{title}</h1>
+          <div className="wa11y-page-title">
+            <div>
+              <h1>{title}</h1>
+              {description && <p>{description}</p>}
+            </div>
+            {action}
+          </div>
+          {cards && cardsTitle && <h2>{cardsTitle}</h2>}
           {cards && (
             <ul className="wa11y-page-cards">
               {cards.map((card, index) => (

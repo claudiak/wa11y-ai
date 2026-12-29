@@ -28,7 +28,7 @@ wA11y is a beta, and its parts are at different stages.
 - **Page parts:** Logo, Header, Sidebar, Floating Menu, Footer and Page Layout
 - **Buttons:** Button, Icon Button, Menu and Split Button
 - **Forms:** Checkbox, Dropdown, Error Summary, File Upload, Radio, Requirements, Switch, Text Area and Text Field
-- **Recipes:** form errors
+- **Recipes:** form errors, sign in, delete something safely, load content, and search and filter a list
 
 ## What's inside the design kit
 

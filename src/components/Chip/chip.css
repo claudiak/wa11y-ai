@@ -150,3 +150,7 @@
 .wa11y-chip-group-message {
   margin: 0;
 }
+
+.wa11y-chip-group-message:not(:empty) {
+  margin-block-start: var(--wa11y-spacing-16);
+}

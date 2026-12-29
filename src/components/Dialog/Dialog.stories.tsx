@@ -55,6 +55,16 @@ export const DeleteFile = meta.story({
 })
 
 export const Open = meta.story({ args: { open: true } })
+/** To confirm something people can lose. Focus starts on the safe button. */
+export const Confirming = meta.story({
+  args: { open: true, role: 'alertdialog' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('alertdialog', { name: 'Delete this file?' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Keep file' })).toHaveFocus()
+  },
+})
+
+export const ConfirmingMobile = Confirming.extend({ globals: { viewport: { value: 'mobile1' } } })
 export const OpenDark = Open.extend({ globals: { theme: 'dark' } })
 
 export const WithContent = meta.story({

@@ -25,6 +25,8 @@ export interface TableColumn<Row> {
 export interface TableProps<Row> {
   /** The name of the table. */
   caption: string
+  /** Makes the name a heading, when the table is a section of the page. */
+  captionLevel?: 2 | 3 | 4
   /** The first column names each row, such as the person. */
   columns: TableColumn<Row>[]
   rows: Row[]
@@ -98,8 +100,15 @@ function RowCheckbox<Row>({ row, id, selection }: {
   )
 }
 
+/** The name of the table: a heading, or plain text with the look of one. */
+function Caption({ caption, captionLevel }: Pick<TableProps<unknown>, 'caption' | 'captionLevel'>) {
+  const Heading = captionLevel ? (`h${captionLevel}` as const) : 'span'
+  return <Heading className={captionLevel ? undefined : 'wa11y-h4'}>{caption}</Heading>
+}
+
 function FullTable<Row>({
   caption,
+  captionLevel,
   columns,
   rows,
   getRowId,
@@ -138,8 +147,8 @@ function FullTable<Row>({
         tabIndex={scrolls ? 0 : undefined}
       >
         <table>
-          <caption id={captionId} className="wa11y-h4">
-            <span>{caption}</span>
+          <caption id={captionId}>
+            <Caption caption={caption} captionLevel={captionLevel} />
           </caption>
           <thead>
             <tr>
@@ -203,13 +212,15 @@ function FullTable<Row>({
   )
 }
 
-function StackedTable<Row>({ caption, columns, rows, getRowId, selection }: TableProps<Row>) {
+function StackedTable<Row>({ caption, captionLevel, columns, rows, getRowId, selection }: TableProps<Row>) {
   const captionId = useId()
   const [first, ...others] = columns
 
   return (
     <div className="wa11y-table-stacked">
-      <p id={captionId} className="wa11y-h4">{caption}</p>
+      <div id={captionId}>
+        <Caption caption={caption} captionLevel={captionLevel} />
+      </div>
       <ul aria-labelledby={captionId}>
         {rows.map((row) => {
           const id = getRowId(row)

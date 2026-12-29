@@ -24,6 +24,11 @@ export interface DialogProps {
   secondaryButton?: ReactNode
   /** The name of the Close button for screen readers. */
   closeLabel?: string
+  /**
+   * Use "alertdialog" to confirm something people can lose, such as a file. Focus then
+   * starts on the second button, which must be the safe choice, such as "Keep file".
+   */
+  role?: 'dialog' | 'alertdialog'
 }
 
 /**
@@ -42,22 +47,25 @@ export function Dialog({
   primaryButton,
   secondaryButton,
   closeLabel = 'Close dialog',
+  role = 'dialog',
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
   const isPhone = usePhone()
+  const safeRef = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
     const dialog = ref.current
     if (!open || !dialog) return
     dialog.showModal()
+    if (role === 'alertdialog') safeRef.current?.querySelector('button')?.focus()
     return () => dialog.close()
-  }, [open])
+  }, [open, role])
 
   // Phones show the primary button first. The order changes in the page itself,
   // not only in CSS, so Tab always follows what people see.
   const buttons = [
-    <Fragment key="secondary">{secondaryButton}</Fragment>,
+    <div key="secondary" ref={safeRef} className="wa11y-dialog-secondary">{secondaryButton}</div>,
     <Fragment key="primary">{primaryButton}</Fragment>,
   ]
 
@@ -65,6 +73,7 @@ export function Dialog({
     <dialog
       ref={ref}
       className="wa11y-dialog"
+      role={role === 'alertdialog' ? role : undefined}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
       onCancel={(event) => {

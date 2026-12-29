@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
 import { IconButton } from '../IconButton/IconButton'
 
@@ -19,6 +19,12 @@ export interface AlertProps {
   open?: boolean
   /** The name of the Close button. The title is added to it. */
   closeLabel?: string
+  /**
+   * Only for a message about a whole form, such as sign in details that do not match.
+   * Add 1 each time people send the form, and focus moves to the alert. The next Tab
+   * goes to the first field after it.
+   */
+  sendCount?: number
 }
 
 const icons = {
@@ -55,9 +61,16 @@ export function Alert({
   onClose,
   open = true,
   closeLabel = 'Close',
+  sendCount,
 }: AlertProps) {
   const ref = useRef<HTMLDivElement>(null)
+  const id = useId()
+  const getsFocus = open && sendCount !== undefined
   const isUrgent = status === 'warning' || status === 'destructive'
+
+  useEffect(() => {
+    if (getsFocus) ref.current?.focus()
+  }, [getsFocus, sendCount])
 
   function close() {
     const nearby = ref.current && findNearby(ref.current)
@@ -69,15 +82,26 @@ export function Alert({
   }
 
   return (
-    <div ref={ref} className={open ? 'wa11y-alert' : undefined} data-status={status}>
+    <div
+      ref={ref}
+      // Hidden like this, the empty alert leaves no gap in a layout.
+      className={open ? 'wa11y-alert' : 'wa11y-visually-hidden'}
+      data-status={status}
+      role={getsFocus ? 'group' : undefined}
+      aria-labelledby={getsFocus ? `${id}-title` : undefined}
+      aria-describedby={getsFocus && description ? `${id}-description` : undefined}
+      tabIndex={getsFocus ? -1 : undefined}
+    >
       {open && <Icon name={icons[status]} />}
       <div className={open ? 'wa11y-alert-content' : undefined}>
-        {/* Urgent news interrupts. The rest waits for a pause. */}
-        <div role={isUrgent ? 'alert' : 'status'}>
+        {/* Urgent news interrupts. The rest waits for a pause. Focus already reads it, so not twice. */}
+        <div role={sendCount !== undefined ? undefined : isUrgent ? 'alert' : 'status'}>
           {open && (
             <>
-              <p className="wa11y-alert-title">{title}</p>
-              {description && <p className="wa11y-alert-description">{description}</p>}
+              <p id={`${id}-title`} className="wa11y-alert-title">{title}</p>
+              {description && (
+                <p id={`${id}-description`} className="wa11y-alert-description">{description}</p>
+              )}
             </>
           )}
         </div>

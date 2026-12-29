@@ -86,3 +86,8 @@
 .wa11y-field-support > :last-child {
   margin-inline-start: auto;
 }
+
+/* Some browsers add a small x to search fields. It is hard to press, and the keyboard can't reach it. */
+.wa11y-text-field input::-webkit-search-cancel-button {
+  display: none;
+}

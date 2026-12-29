@@ -34,7 +34,8 @@
 }
 
 /* The name stays in view when the table scrolls. */
-.wa11y-table caption > span {
+.wa11y-table caption > * {
+  width: fit-content;
   position: sticky;
   inset-inline-start: 0;
 }

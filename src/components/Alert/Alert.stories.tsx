@@ -56,6 +56,23 @@ export const WithAction = meta.story({
 export const TitleOnly = meta.story({ args: { description: undefined } })
 export const WithoutClose = meta.story({ args: { onClose: undefined } })
 
+/** For a message about a whole form. It gets focus, so it is read at once. */
+export const GetsFocus = meta.story({
+  args: {
+    status: 'destructive',
+    title: "The email and password don't match",
+    description: 'Check both and try again, or reset your password.',
+    onClose: undefined,
+    sendCount: 1,
+  },
+  play: async ({ canvas }) => {
+    const alert = canvas.getByRole('group', { name: "The email and password don't match" })
+    await waitFor(() => expect(alert).toHaveFocus())
+    // Focus already reads it, so it is not announced a second time.
+    await expect(canvas.queryByRole('alert')).toBeNull()
+  },
+})
+
 export const EveryStatusDark = meta.story({
   globals: { theme: 'dark' },
   render: (args) => (

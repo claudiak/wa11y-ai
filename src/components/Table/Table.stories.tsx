@@ -201,5 +201,23 @@ export const LongText = meta.story({
   ),
 })
 
+/** When the table is a section of the page, its name is a heading. */
+export const WithHeading = meta.story({
+  args: {
+    caption: 'Opening hours',
+    captionLevel: 2,
+    columns: [
+      { key: 'day', label: 'Day', render: (row) => (row as string[])[0] },
+      { key: 'hours', label: 'Hours', render: (row) => (row as string[])[1] },
+    ],
+    rows: [['Saturday', '10 AM to 2 PM'], ['Sunday', 'Closed']],
+    getRowId: (row) => (row as string[])[0],
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Opening hours' })).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Opening hours' })).toBeVisible()
+  },
+})
+
 export const DefaultDark = Default.extend({ globals: { theme: 'dark' } })
 export const StackedDark = Stacked.extend({ globals: { theme: 'dark' } })

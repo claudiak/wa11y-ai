@@ -18,7 +18,7 @@
 
 .wa11y-card > img {
   width: 100%;
-  aspect-ratio: 286 / 166;
+  height: 166px;
   object-fit: cover;
 }
 
@@ -117,7 +117,7 @@
 }
 
 .wa11y-card-horizontal-text {
-  flex: 1 1 7rem;
+  flex: 1 1 5.5rem;
   min-width: 0;
   overflow-wrap: anywhere;
 }

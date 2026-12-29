@@ -46,6 +46,23 @@
   max-width: 560px;
 }
 
+.wa11y-page-title {
+  display: grid;
+  gap: var(--wa11y-spacing-16);
+  justify-items: start;
+}
+
+.wa11y-page-title > div {
+  display: grid;
+  gap: var(--wa11y-spacing-4);
+  min-width: 0;
+}
+
+.wa11y-page-title p {
+  margin: 0;
+  color: var(--wa11y-text-secondary);
+}
+
 .wa11y-page-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
@@ -94,6 +111,13 @@
 @media (width >= 600px) {
   .wa11y-page-body {
     padding-inline: var(--wa11y-spacing-24);
+  }
+
+  .wa11y-page-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .wa11y-page-cards {
