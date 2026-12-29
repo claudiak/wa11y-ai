@@ -1,6 +1,7 @@
 import { useId, type InputHTMLAttributes, type Ref } from 'react'
 import { FieldMessage } from '../FieldMessage/FieldMessage'
 import { Icon } from '../Icon/Icon'
+import { IconButton } from '../IconButton/IconButton'
 import type { IconName } from '../Icon/icon-paths'
 
 type NativeProps = Omit<
@@ -23,6 +24,13 @@ export interface TextFieldProps extends NativeProps {
   /** People can reach, read and copy the text, but not change it. */
   readOnly?: boolean
   leadingIcon?: IconName
+  /**
+   * For search. Adds an x inside the field while it has text. Empty your `value` here.
+   * Focus goes back to the field by itself. Also announce the new number of results.
+   */
+  onClear?: () => void
+  /** The name of the x. */
+  clearLabel?: string
   /** The id of more text to read with the field, such as a Requirements list. */
   describedBy?: string
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
@@ -40,6 +48,8 @@ export function TextField({
   required,
   readOnly,
   leadingIcon,
+  onClear,
+  clearLabel = 'Clear search',
   describedBy: extraId,
   type = 'text',
   id,
@@ -62,7 +72,7 @@ export function TextField({
         {required && <span className="wa11y-field-hint" aria-hidden="true"> (required)</span>}
         {readOnly && <span className="wa11y-field-hint" aria-hidden="true"> (read only)</span>}
       </label>
-      <div className="wa11y-text-field-control">
+      <div className="wa11y-text-field-control" data-clear={onClear ? true : undefined}>
         {leadingIcon && <Icon name={leadingIcon} />}
         <input
           {...rest}
@@ -73,6 +83,21 @@ export function TextField({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}
         />
+        {onClear && rest.value && (
+          <span className="wa11y-text-field-clear">
+            <IconButton
+              icon="close"
+              type="ghost"
+              aria-label={clearLabel}
+              onClick={(event) => {
+                // The x goes away, so focus moves first.
+                const control = event.currentTarget.closest('.wa11y-text-field-control')
+                control?.querySelector('input')?.focus()
+                onClear()
+              }}
+            />
+          </span>
+        )}
       </div>
       {error && <FieldMessage id={errorId} status="error">{error}</FieldMessage>}
       {helperText && <FieldMessage id={helperId}>{helperText}</FieldMessage>}

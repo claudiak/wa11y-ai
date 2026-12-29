@@ -87,7 +87,19 @@
   margin-inline-start: auto;
 }
 
-/* Some browsers add a small x to search fields. It is hard to press, and the keyboard can't reach it. */
+/* The x inside the field. Long text stops before it. */
+.wa11y-text-field-control[data-clear] > input {
+  padding-inline-end: calc(var(--wa11y-target-minimum) + var(--wa11y-spacing-8));
+}
+
+.wa11y-text-field-clear {
+  position: absolute;
+  inset-block-start: calc(50% - var(--wa11y-target-minimum) / 2);
+  inset-inline-end: 3px;
+  display: flex;
+}
+
+/* Some browsers add their own small x. It is hard to press, and the keyboard can't reach it. */
 .wa11y-text-field input::-webkit-search-cancel-button {
   display: none;
 }

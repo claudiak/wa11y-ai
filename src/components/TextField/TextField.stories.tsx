@@ -99,3 +99,45 @@ export const ErrorAfterSend = meta.story({
     await expect(input).toBeValid()
   },
 })
+
+function SearchExample({ start = '' }: { start?: string }) {
+  const [value, setValue] = useState(start)
+  return (
+    <TextField
+      label="Search people"
+      type="search"
+      leadingIcon="search"
+      helperText="Type a name"
+      autoComplete="off"
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      onClear={() => setValue('')}
+    />
+  )
+}
+
+/** The x shows only while there is text. It is the next stop after the field, and gives focus back to it. */
+export const Search = meta.story({
+  render: () => <SearchExample />,
+  play: async ({ canvas, userEvent }) => {
+    const search = canvas.getByRole('searchbox', { name: 'Search people' })
+    await expect(canvas.queryByRole('button')).toBeNull()
+    await userEvent.type(search, 'Ada')
+    const { width, height } = canvas.getByRole('button', { name: 'Clear search' }).getBoundingClientRect()
+    await expect(Math.min(width, height)).toBeGreaterThanOrEqual(44)
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Clear search' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(search).toHaveFocus()
+    await expect(search).toHaveValue('')
+    await expect(canvas.queryByRole('button')).toBeNull()
+    await userEvent.keyboard('Ada')
+  },
+})
+
+/** Long text stops before the x. */
+export const SearchWithLongText = meta.story({
+  render: () => <SearchExample start="Everyone in the research team in Montreal" />,
+})
+
+export const SearchDark = Search.extend({ globals: { theme: 'dark' } })

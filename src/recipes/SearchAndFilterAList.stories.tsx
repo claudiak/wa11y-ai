@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { expect, waitFor } from 'storybook/test'
+import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview'
-import { Button } from '../components/Button/Button'
 import { ChipGroup } from '../components/Chip/ChipGroup'
 import { FilterChip } from '../components/Chip/FilterChip'
 import { Pagination } from '../components/Pagination/Pagination'
@@ -27,15 +26,14 @@ const people: Person[] = [
 ]
 const perPage = 4
 
-function PeopleList({ startSearch = '' }: { startSearch?: string }) {
-  const [text, setText] = useState(startSearch)
+function PeopleList() {
+  const [text, setText] = useState('')
   // What the list shows. It follows the field after a pause, not on every letter.
-  const [search, setSearch] = useState(startSearch)
+  const [search, setSearch] = useState('')
   const [filters, setFilters] = useState<string[]>([])
   const [page, setPage] = useState(1)
   const [sort, setSort] = useState<TableSort>({ key: 'name', direction: 'ascending' })
   const [selected, setSelected] = useState<string[]>([])
-  const searchRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
 
   function showResults(value: string) {
@@ -59,7 +57,7 @@ function PeopleList({ startSearch = '' }: { startSearch?: string }) {
   const count = found.length === 1 ? '1 person' : `${found.length} people`
   const message =
     found.length === 0
-      ? `No one found for "${search}"${filters.length ? ' with these filters' : ''}. Check the spelling, or clear the search.`
+      ? `No one found for "${search}"${filters.length ? ` in ${filters.join(' or ')}` : ''}. Check the spelling, or ${filters.length ? 'turn off a filter' : 'clear the search'}.`
       : found.length > perPage
         ? `${count}, showing ${start + 1} to ${start + rows.length}`
         : `${count} found`
@@ -76,7 +74,6 @@ function PeopleList({ startSearch = '' }: { startSearch?: string }) {
         }}
       >
         <TextField
-          ref={searchRef}
           label="Search people"
           type="search"
           leadingIcon="search"
@@ -84,6 +81,10 @@ function PeopleList({ startSearch = '' }: { startSearch?: string }) {
           autoComplete="off"
           value={text}
           onChange={(event) => setText(event.target.value)}
+          onClear={() => {
+            setText('')
+            showResults('')
+          }}
         />
         <ChipGroup label="Filter by status" message={message}>
           {statuses.map((status) => (
@@ -100,21 +101,7 @@ function PeopleList({ startSearch = '' }: { startSearch?: string }) {
           ))}
         </ChipGroup>
       </form>
-      {found.length === 0 ? (
-        <div>
-          <Button
-            type="secondary"
-            onClick={() => {
-              setText('')
-              showResults('')
-              // This button is gone now. The filters stay.
-              searchRef.current?.focus()
-            }}
-          >
-            Clear search
-          </Button>
-        </div>
-      ) : (
+      {found.length > 0 && (
         <>
           <div ref={listRef} role="group" aria-label={`People, page ${page}`} tabIndex={-1}>
             <Table
@@ -155,14 +142,14 @@ function PeopleList({ startSearch = '' }: { startSearch?: string }) {
 const meta = preview.meta({
   title: 'Recipes/Search and filter a list',
   component: PeopleList,
-  argTypes: { startSearch: { table: { disable: true } } },
 })
 
-/** Search, filters, number of results, list and pages, in this order. After changing page, focus goes to the top of the list. */
+/** Search, filters, number of results, list and pages, in this order. The x in the field shows only when there is something to clear. After changing page, focus goes to the top of the list. */
 export const TheFullList = meta.story({
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByRole('search', { name: 'People' })).toBeVisible()
     await expect(canvas.getByText('272 people, showing 1 to 4')).toHaveRole('status')
+    await expect(canvas.queryByRole('button', { name: /^Clear/ })).toBeNull()
     await userEvent.click(canvas.getByRole('link', { name: 'Next page' }))
     await expect(canvas.getByText('272 people, showing 5 to 8')).toBeVisible()
     await expect(canvas.getByRole('group', { name: 'People, page 2' })).toHaveFocus()
@@ -171,7 +158,15 @@ export const TheFullList = meta.story({
   },
 })
 
-/** The selected Chip has a check, and the number of results changes. Focus stays on the filter. */
+/**
+ * The selected Chip has a check, and the number of results changes. Press it again to
+ * turn it off. Focus stays on the filter.
+ *
+ * With a few filters, always in view, that is enough. With many filters, or filters hidden
+ * in a menu, add a "Clear filters" button that shows only when a filter is on. On desktop it
+ * goes beside the filters, on the same line, not below them. On small screens it can wrap
+ * under them. After pressing it, move focus to the first filter.
+ */
 export const AfterChoosingAFilter = meta.story({
   play: async ({ canvas, userEvent }) => {
     const invited = canvas.getByRole('button', { name: 'Invited' })
@@ -180,6 +175,12 @@ export const AfterChoosingAFilter = meta.story({
     await expect(invited).toHaveFocus()
     await expect(canvas.getByText('1 person found')).toHaveRole('status')
     await expect(canvas.queryByRole('navigation')).toBeNull()
+
+    await userEvent.click(invited)
+    await expect(invited).toHaveAttribute('aria-pressed', 'false')
+    await expect(invited).toHaveFocus()
+    await expect(canvas.getByText('272 people, showing 1 to 4')).toHaveRole('status')
+    await userEvent.click(invited)
   },
 })
 
@@ -194,21 +195,43 @@ export const NoResults = meta.story({
     await expect(message).toHaveRole('status')
     await expect(search).toHaveFocus()
     await expect(search).toHaveValue('Zoe')
+    await expect(canvas.getAllByRole('button', { name: /^Clear/ })).toHaveLength(1)
+    await expect(canvas.getByRole('button', { name: 'Clear search' })).toBeVisible()
   },
 })
 
-/** Clear search brings everyone back, keeps the filters, and moves focus to the search. Enter shows results at once. */
-export const ClearSearch = meta.story({
-  args: { startSearch: 'Zoe' },
+/** With a filter on, the message names it, so people know where they searched. */
+export const NoResultsInAFilter = meta.story({
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Clear search' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Active' }))
+    // Enter shows results at once.
+    await userEvent.type(canvas.getByRole('searchbox', { name: 'Search people' }), 'Zoe{Enter}')
+    await expect(
+      canvas.getByText('No one found for "Zoe" in Active. Check the spelling, or turn off a filter.'),
+    ).toHaveRole('status')
+  },
+})
+
+/** The x comes right after the field. It clears only the search, keeps the filters, and focus goes back to the field. */
+export const ClearSearch = meta.story({
+  play: async ({ canvas, userEvent }) => {
     const search = canvas.getByRole('searchbox', { name: 'Search people' })
+    const active = canvas.getByRole('button', { name: 'Active' })
+    await userEvent.click(active)
+    await userEvent.type(search, 'sa{Enter}')
+    await expect(canvas.getByText('40 people, showing 1 to 4')).toHaveRole('status')
+
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'Clear search' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
     await expect(search).toHaveFocus()
-    await expect(canvas.getByText('272 people, showing 1 to 4')).toBeVisible()
-    await userEvent.keyboard('luna{Enter}')
-    await waitFor(() => expect(canvas.getByText('1 person found')).toBeVisible(), { timeout: 400 })
+    await expect(search).toHaveValue('')
+    await expect(canvas.queryByRole('button', { name: 'Clear search' })).toBeNull()
+    await expect(active).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByText('270 people, showing 1 to 4')).toHaveRole('status')
   },
 })
 
 export const AfterChoosingAFilterMobile = AfterChoosingAFilter.extend({ globals: { viewport: { value: 'mobile1' } } })
 export const AfterChoosingAFilterDark = AfterChoosingAFilter.extend({ globals: { theme: 'dark' } })
+export const NoResultsMobile = NoResults.extend({ globals: { viewport: { value: 'mobile1' } } })
