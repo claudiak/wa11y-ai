@@ -68,7 +68,7 @@ If nothing fits, say so and combine existing components. Don't invent a new one 
 
 **Text.** Use the text styles. Fraunces is only for hero text and H1. Everything else is Atkinson Hyperlegible Next. Nothing is smaller than 14px. Use one H1, then headings in order, without skipping a level. Sections of equal importance use the same heading style, because developers often take the heading level from the style.
 
-**Space.** Use `spacing/*` and `radius/*` with auto layout. Page grid: 4 columns from 320px, 8 from 600px, 12 from 1024px. Content stops at 1440px, reading text at 720px and forms at 560px.
+**Space.** Use `spacing/*` and `radius/*` with auto layout. Page grid: 4 columns from 320px, 8 from 600px, 12 from 1024px. Every page has one width, up to 1440px, and the header and footer follow it. Inside it, reading text sits in the middle, up to 720px, and forms up to 560px.
 
 **Rules that don't bend.** Each one protects someone:
 - No disabled states. Keep the control on, and show an error that says what is missing. Use Read only for fields people can see but not change, and Loading while a button works.

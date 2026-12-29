@@ -45,6 +45,7 @@
   margin-block: 0;
 }
 
+/* The page keeps its one width. Text and forms sit in the middle of it, so lines stay easy to read. */
 .wa11y-page[data-layout='one-column'] main {
   max-width: 720px;
 }

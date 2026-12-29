@@ -35,7 +35,7 @@ const meta = preview.meta({
   decorators: [(Story) => <div style={{ margin: -24 }}><Story /></div>],
 })
 
-/** For reading. Lines of text are never wider than 720px. */
+/** For reading. The page has the same width as every other page, with the text in the middle, up to 720px. */
 export const OneColumn = meta.story({
   args: {
     title: 'About us',
@@ -52,7 +52,18 @@ export const OneColumn = meta.story({
   },
   play: async ({ canvas, canvasElement, userEvent }) => {
     await expect(canvas.getAllByRole('heading', { level: 1 })).toHaveLength(1)
-    await expect(canvas.getByRole('main').getBoundingClientRect().width).toBeLessThanOrEqual(720)
+    // Same page width for the header, the content and the footer, with the text in the middle.
+    const [header, body, footer] = ['.wa11y-header-bar', '.wa11y-page-body', '.wa11y-footer'].map((area) => {
+      const element = canvasElement.querySelector(area)!
+      const { left, right } = element.getBoundingClientRect()
+      const { paddingLeft, paddingRight } = getComputedStyle(element)
+      return { left: left + parseFloat(paddingLeft), right: right - parseFloat(paddingRight) }
+    })
+    await expect(header).toEqual(body)
+    await expect(footer).toEqual(body)
+    const main = canvas.getByRole('main').getBoundingClientRect()
+    await expect(main.width).toBeLessThanOrEqual(720)
+    await expect(main.left - body.left).toBeCloseTo(body.right - main.right, 0)
     // Tab follows the reading order.
     await userEvent.tab()
     await expect(canvas.getByRole('link', { name: 'Go to content' })).toHaveFocus()
@@ -72,7 +83,7 @@ export const WithSidebar = meta.story({
   },
 })
 
-/** One column of fields, up to 560px wide. */
+/** One column of fields in the middle of the page, up to 560px wide. The page width stays the same. */
 export const Form = meta.story({
   args: {
     title: 'Contact us',

@@ -12,8 +12,10 @@ export interface PageLayoutProps {
   /** The main content. Use h2 and h3 inside, with no gaps. */
   children?: ReactNode
   /**
-   * One column is for reading, up to 720px wide. Form is one column of fields, up to
-   * 560px. Full uses all the space, for a page with a sidebar, or a dashboard.
+   * Every page has the same width, up to 1440px, and the header and footer follow it. This
+   * only says how the content uses that width. One column is for reading: text in the
+   * middle, up to 720px. Form is fields in the middle, up to 560px. Full uses all the
+   * width, for a page with a sidebar, or a dashboard.
    */
   layout?: 'one-column' | 'form' | 'full'
   /** A Header. For small screens, give it the Sidebar in `menu`. */
