@@ -15,7 +15,7 @@ wA11y is a beta, and its parts are at different stages.
 | Figma design kit | Beta |
 | React components and CSS | In progress. Not ready to use in a product yet |
 | [Storybook](https://claudiak.github.io/wa11y-ai/) | Online. Shows every component built so far, in light and dark mode |
-| Claude skills | Being drafted |
+| [AI skills](#use-with-ai) | Beta. Tried on small examples only |
 
 **What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks, and the keyboard was tested in Chromium with scripts.
 
@@ -37,6 +37,42 @@ wA11y is a beta, and its parts are at different stages.
 - Design tokens for color, type, space, corners and focus
 - Five recipes: form errors, sign in, delete something safely, load content, and search and filter a list
 - Page templates for desktop and mobile that you can play
+
+## Use with AI
+
+Skills are short guides that teach an AI tool how to work with wA11y. There are three, and each one is a single text file:
+
+| Skill | What it does |
+| --- | --- |
+| [Design a screen](skills/wa11y-design-screen/SKILL.md) | Builds a screen with wA11y components, tokens and recipes, in Figma or in React |
+| [Review a screen](skills/wa11y-review-screen/SKILL.md) | Finds accessibility problems, says who they affect and how to fix them. It keeps WCAG 2.2 AA and the stricter wA11y rules apart |
+| [Add a component](skills/wa11y-add-component/SKILL.md) | Plans the accessibility first, then builds a component that matches the others |
+
+They are a beta. A skill helps, but it doesn't make a screen accessible by itself. Check the result, and test it with people.
+
+### Add them to Claude
+
+1. [Download this repository](https://github.com/claudiak/wa11y-ai/archive/refs/heads/main.zip) and unzip it.
+2. Open the `skills` folder, and compress each skill folder into its own ZIP file.
+3. Upload each ZIP in Claude. The [Claude help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude) shows where, and what to turn on first.
+
+In Claude Code, run this inside your project instead:
+
+```bash
+git clone --depth 1 https://github.com/claudiak/wa11y-ai.git /tmp/wa11y-ai
+mkdir -p .claude/skills
+cp -R /tmp/wa11y-ai/skills/wa11y-* .claude/skills/
+```
+
+### Add them to Figma
+
+In the Figma agent, choose **Skills**, then **Add skill**, and upload the `SKILL.md` file of the skill you want. The [Figma help page](https://help.figma.com/hc/en-us/articles/40283639496599-Custom-skills-for-Figma-Make) has the details.
+
+### Try it
+
+- "Design a contact page with wA11y, for desktop and mobile."
+- "Review this screen for accessibility."
+- "Add a quantity field to wA11y."
 
 ## Run Storybook on your computer
 
