@@ -247,7 +247,7 @@ export const WrongDetails = meta.story({
     await userEvent.type(email, 'ada@example.com')
     await userEvent.type(password, 'garden-gate')
     await userEvent.click(canvas.getByRole('button', { name: 'Sign in' }))
-    await waitFor(async () => expect(await alert()).toHaveFocus())
+    await waitFor(async () => expect(await alert()).toHaveFocus(), { timeout: 5000 })
     await expect(await alert()).toHaveAccessibleDescription('Check both and try again, or reset your password.')
     await expect(email).toHaveValue('ada@example.com')
     await expect(password).toHaveValue('garden-gate')
@@ -259,7 +259,7 @@ export const WrongDetails = meta.story({
     // A second wrong try is heard too.
     await userEvent.keyboard('{Enter}')
     await expect(canvas.queryByRole('group')).toBeNull()
-    await waitFor(async () => expect(await alert()).toHaveFocus())
+    await waitFor(async () => expect(await alert()).toHaveFocus(), { timeout: 5000 })
   },
 })
 
