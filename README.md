@@ -107,6 +107,8 @@ The design kit uses:
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 wA11y Enterprise Inc.
+**Code:** [MIT](LICENSE). Copyright (c) 2026 wA11y Enterprise Inc.
+
+**Ally, the capybara, and the pictures of Ally:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can share and change them, also in commercial work, if you credit Claudia Kich and link to [wa11y.io](https://wa11y.io). [See an example of the credit](docs/images/LICENSE.md).
 
 The icons and fonts keep their own licenses, listed above.
