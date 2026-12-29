@@ -14,7 +14,7 @@ wA11y is a beta, and its parts are at different stages.
 | --- | --- |
 | Figma design kit | Beta |
 | React components and CSS | In progress. Not ready to use in a product yet |
-| [Storybook](https://claudiak.github.io/wa11y-ai/) | Online. Shows every component built so far, in light and dark mode |
+| [Storybook](https://claudiak.github.io/wa11y-ai/) | Online. Shows the components, recipes and page templates, in light and dark mode |
 | [AI skills](#use-with-ai) | Beta. Tried on small examples only |
 
 **What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks, and the keyboard was tested in Chromium with scripts.
