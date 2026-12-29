@@ -1,4 +1,13 @@
 export { Alert, type AlertProps } from './components/Alert/Alert'
+export { Avatar, type AvatarProps } from './components/Avatar/Avatar'
+export { AvatarGroup, type AvatarGroupProps } from './components/Avatar/AvatarGroup'
+export { AvatarListing, type AvatarListingProps } from './components/Avatar/AvatarListing'
+export { Badge, type BadgeProps } from './components/Badge/Badge'
+export {
+  Breadcrumbs,
+  type BreadcrumbItem,
+  type BreadcrumbsProps,
+} from './components/Breadcrumbs/Breadcrumbs'
 export { Button, type ButtonProps } from './components/Button/Button'
 export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox'
 export { Dialog, type DialogProps } from './components/Dialog/Dialog'

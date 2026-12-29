@@ -1,0 +1,146 @@
+/* Without React: <span class="wa11y-avatar" data-size="40" role="img" aria-label="Ada Holm"><span>AH</span></span> */
+
+/* Sizes are in rem, so the circle grows together with the initials. */
+.wa11y-avatar {
+  --_size: 2.5rem;
+
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  overflow: hidden;
+  border-radius: var(--wa11y-radius-full);
+  background: var(--wa11y-profile-subtle);
+  color: var(--wa11y-profile-text);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.wa11y-avatar[data-size='24'] {
+  --_size: 1.5rem;
+}
+
+.wa11y-avatar[data-size='32'] {
+  --_size: 2rem;
+}
+
+.wa11y-avatar:is([data-size='24'], [data-size='32']) {
+  font-size: var(--wa11y-font-size-label-sm);
+}
+
+.wa11y-avatar[data-size='64'] {
+  --_size: 4rem;
+
+  font-size: var(--wa11y-font-size-h2);
+}
+
+.wa11y-avatar > img {
+  width: var(--_size);
+  height: var(--_size);
+  object-fit: cover;
+}
+
+/* Avatar Listing */
+.wa11y-avatar-listing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  max-width: 100%;
+  border-radius: var(--wa11y-radius-8);
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-avatar-listing[data-size='24'] {
+  gap: var(--wa11y-spacing-8);
+}
+
+.wa11y-avatar-listing-text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-avatar-listing-name {
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-avatar-listing[data-size='24'] .wa11y-avatar-listing-name {
+  font-size: var(--wa11y-font-size-label-sm);
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+.wa11y-avatar-listing-description {
+  color: var(--wa11y-text-secondary);
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+a.wa11y-avatar-listing {
+  min-height: var(--wa11y-target-minimum);
+  padding: var(--wa11y-spacing-4);
+  padding-inline-end: var(--wa11y-spacing-8);
+  text-decoration: none;
+}
+
+a.wa11y-avatar-listing .wa11y-avatar-listing-name {
+  color: var(--wa11y-profile-text);
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  a.wa11y-avatar-listing:hover {
+    background: var(--wa11y-profile-subtle);
+  }
+}
+
+a.wa11y-avatar-listing:active {
+  background: var(--wa11y-profile-subtle-pressed);
+}
+
+a.wa11y-avatar-listing:active .wa11y-avatar-listing-description {
+  color: var(--wa11y-text-primary);
+}
+
+/* Avatar Group */
+.wa11y-avatar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-8);
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-avatar-group:is([data-size='24'], [data-size='32']) {
+  font-size: var(--wa11y-font-size-label-sm);
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+.wa11y-avatar-group-people {
+  display: inline-flex;
+}
+
+.wa11y-avatar-group-people > .wa11y-avatar {
+  box-shadow: 0 0 0 2px var(--wa11y-surface-default);
+}
+
+.wa11y-avatar-group-people > .wa11y-avatar + .wa11y-avatar {
+  margin-inline-start: -10px;
+}
+
+.wa11y-avatar-group[data-size='24'] .wa11y-avatar + .wa11y-avatar {
+  margin-inline-start: -6px;
+}
+
+/* High contrast modes remove backgrounds, so the circle needs an outline. */
+@media (forced-colors: active) {
+  .wa11y-avatar {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,67 @@
+/* Moves 8px to the start, so the text lines up with the content below. */
+.wa11y-breadcrumbs {
+  margin-inline-start: calc(-1 * var(--wa11y-spacing-8));
+}
+
+.wa11y-breadcrumbs > ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa11y-breadcrumbs li {
+  max-width: 100%;
+}
+
+.wa11y-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--wa11y-target-minimum);
+  max-width: 100%;
+  min-height: var(--wa11y-target-minimum);
+  padding-inline: var(--wa11y-spacing-8);
+  border-radius: var(--wa11y-radius-4);
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  overflow-wrap: anywhere;
+}
+
+a.wa11y-breadcrumb {
+  gap: var(--wa11y-spacing-4);
+  padding-inline-end: 2px;
+  color: var(--wa11y-profile-text);
+  text-decoration: underline;
+}
+
+a.wa11y-breadcrumb[data-type='back'] {
+  gap: 0;
+  padding-inline: 2px var(--wa11y-spacing-8);
+}
+
+/* The links touch each other, so the ring sits inside. */
+a.wa11y-breadcrumb:focus-visible {
+  outline-offset: calc(-1 * var(--wa11y-focus-width));
+}
+
+@media (hover: hover) {
+  a.wa11y-breadcrumb:hover {
+    background: var(--wa11y-profile-subtle);
+  }
+}
+
+a.wa11y-breadcrumb:active {
+  background: var(--wa11y-profile-subtle-pressed);
+}
+
+.wa11y-breadcrumb > svg {
+  flex: none;
+}
+
+/* The arrows follow the reading direction. */
+.wa11y-breadcrumb:dir(rtl) > svg {
+  scale: -1 1;
+}

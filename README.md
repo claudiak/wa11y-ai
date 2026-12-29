@@ -13,13 +13,21 @@ wA11y is a beta, and its parts are at different stages.
 | Part | Status |
 | --- | --- |
 | Figma design kit | Beta |
-| React components and CSS | Just starting. Nothing is ready to use in a product yet |
-| Storybook | Set up, without finished wA11y components yet |
+| React components and CSS | In progress. Not ready to use in a product yet |
+| Storybook | Shows every component built so far, in light and dark mode |
 | Claude skills | Being drafted |
 
-**What has been checked:** text contrast, focus rings and target sizes were measured in the design.
+**What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks, and the keyboard was tested in Chromium with scripts.
 
-**What hasn't been tested yet:** keyboard and screen reader behavior. It is described in the design kit, but still has to be tested in code.
+**What hasn't been tested yet:** screen readers. A person still has to test every component with one.
+
+## Built in code so far
+
+- **Foundations:** colors, typography, layout and icons
+- **Components:** Alert, Avatar, Badge, Breadcrumbs, Dialog, Link, Spinner and Tooltip
+- **Buttons:** Button, Icon Button, Menu and Split Button
+- **Forms:** Checkbox, Dropdown, Error Summary, File Upload, Radio, Requirements, Switch, Text Area and Text Field
+- **Recipes:** form errors
 
 ## What's inside the design kit
 

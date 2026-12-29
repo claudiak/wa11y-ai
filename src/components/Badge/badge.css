@@ -1,0 +1,68 @@
+/* Without React: <span class="wa11y-badge" data-status="success" data-type="subtle"><span>Paid</span></span> */
+.wa11y-badge {
+  --_solid: var(--wa11y-profile-solid);
+  --_on-solid: var(--wa11y-profile-on-solid);
+  --_text: var(--wa11y-profile-text);
+  --_subtle: var(--wa11y-profile-subtle);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-4);
+  max-width: 100%;
+  padding: var(--wa11y-spacing-4) var(--wa11y-spacing-12);
+  border-radius: var(--wa11y-badge-radius);
+  background: var(--_subtle);
+  color: var(--_text);
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-badge[data-size='small'] {
+  padding: 2px var(--wa11y-spacing-8);
+}
+
+.wa11y-badge[data-status='info'] {
+  --_solid: var(--wa11y-action-solid);
+  --_on-solid: var(--wa11y-action-on-solid);
+  --_text: var(--wa11y-action-text);
+  --_subtle: var(--wa11y-action-subtle);
+}
+
+.wa11y-badge[data-status='success'] {
+  --_solid: var(--wa11y-success-solid);
+  --_on-solid: var(--wa11y-success-on-solid);
+  --_text: var(--wa11y-success-text);
+  --_subtle: var(--wa11y-success-subtle);
+}
+
+.wa11y-badge[data-status='warning'] {
+  --_solid: var(--wa11y-warning-solid);
+  --_on-solid: var(--wa11y-warning-on-solid);
+  --_text: var(--wa11y-warning-text);
+  --_subtle: var(--wa11y-warning-subtle);
+}
+
+.wa11y-badge[data-status='destructive'] {
+  --_solid: var(--wa11y-destructive-solid);
+  --_on-solid: var(--wa11y-destructive-on-solid);
+  --_text: var(--wa11y-destructive-text);
+  --_subtle: var(--wa11y-destructive-subtle);
+}
+
+.wa11y-badge[data-status='neutral'] {
+  --_solid: var(--wa11y-neutral-solid);
+  --_on-solid: var(--wa11y-neutral-on-solid);
+  --_text: var(--wa11y-neutral-text);
+  --_subtle: var(--wa11y-neutral-subtle);
+}
+
+.wa11y-badge[data-type='solid'] {
+  background: var(--_solid);
+  color: var(--_on-solid);
+}
+
+.wa11y-badge > svg {
+  flex: none;
+}

@@ -3,10 +3,10 @@ import {
   useId,
   useLayoutEffect,
   useRef,
-  useSyncExternalStore,
   type ReactNode,
 } from 'react'
 import { IconButton } from '../IconButton/IconButton'
+import { usePhone } from '../usePhone'
 
 export interface DialogProps {
   /** Names the dialog. Say what is being decided, such as "Delete this file?". */
@@ -24,13 +24,6 @@ export interface DialogProps {
   secondaryButton?: ReactNode
   /** The name of the Close button for screen readers. */
   closeLabel?: string
-}
-
-const phone = '(width < 600px)'
-const subscribe = (onChange: () => void) => {
-  const query = window.matchMedia(phone)
-  query.addEventListener('change', onChange)
-  return () => query.removeEventListener('change', onChange)
 }
 
 /**
@@ -52,11 +45,7 @@ export function Dialog({
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
-  const isPhone = useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(phone).matches,
-    () => false,
-  )
+  const isPhone = usePhone()
 
   useLayoutEffect(() => {
     const dialog = ref.current

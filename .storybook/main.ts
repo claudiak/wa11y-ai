@@ -12,8 +12,9 @@ export default defineMain({
     "@storybook/addon-docs"
   ],
   "framework": "@storybook/react-vite",
-  // The same groups and order as the pages of the UI Kit in Figma.
+  // The same groups as the pages of the UI Kit in Figma.
   // The title in each story file gives the group and the Figma name.
+  // Components, and those inside a group such as Forms, sort alphabetically by themselves.
   "storySorts": [
     {
       method: 'alphabetical',
@@ -30,7 +31,6 @@ export default defineMain({
         ],
         'Templates',
         'Components',
-        ['Button', ['Button', 'Icon Button', 'Split Button', 'Menu']],
         'Icons',
         'Logo',
       ],
