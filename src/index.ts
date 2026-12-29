@@ -1,3 +1,4 @@
+export { Alert, type AlertProps } from './components/Alert/Alert'
 export { Button, type ButtonProps } from './components/Button/Button'
 export { Checkbox, type CheckboxProps } from './components/Checkbox/Checkbox'
 export { Dialog, type DialogProps } from './components/Dialog/Dialog'
@@ -27,6 +28,7 @@ export {
   type RequirementsProps,
   type RequirementStatus,
 } from './components/Requirements/Requirements'
+export { Spinner, type SpinnerProps } from './components/Spinner/Spinner'
 export {
   SplitButton,
   type SplitButtonItem,
@@ -35,3 +37,4 @@ export {
 export { Switch, type SwitchProps } from './components/Switch/Switch'
 export { TextArea, type TextAreaProps } from './components/TextArea/TextArea'
 export { TextField, type TextFieldProps } from './components/TextField/TextField'
+export { Tooltip, type TooltipProps } from './components/Tooltip/Tooltip'

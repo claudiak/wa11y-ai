@@ -1,0 +1,67 @@
+/* Without React: put role="status" on the text, or role="alert" for warning and destructive. */
+.wa11y-alert {
+  --_edge: var(--wa11y-action-text);
+  --_background: var(--wa11y-action-subtle);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wa11y-spacing-12);
+  padding: var(--wa11y-spacing-4);
+  padding-inline-start: var(--wa11y-spacing-16);
+  border: var(--wa11y-border-default) solid var(--_edge);
+  border-radius: var(--wa11y-alert-radius);
+  background: var(--_background);
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-alert[data-status='success'] {
+  --_edge: var(--wa11y-success-text);
+  --_background: var(--wa11y-success-subtle);
+}
+
+.wa11y-alert[data-status='warning'] {
+  --_edge: var(--wa11y-warning-text);
+  --_background: var(--wa11y-warning-subtle);
+}
+
+.wa11y-alert[data-status='destructive'] {
+  --_edge: var(--wa11y-destructive-text);
+  --_background: var(--wa11y-destructive-subtle);
+}
+
+.wa11y-alert[data-status='neutral'] {
+  --_edge: var(--wa11y-neutral-text);
+  --_background: var(--wa11y-neutral-subtle);
+}
+
+.wa11y-alert > svg {
+  flex: none;
+  margin-block: 10px;
+  color: var(--_edge);
+}
+
+.wa11y-alert-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Without Close, the text keeps the same space on both sides. */
+.wa11y-alert-content:last-child {
+  padding-inline-end: var(--wa11y-spacing-12);
+}
+
+.wa11y-alert-title {
+  margin: 0;
+  padding-block: 10px;
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-alert-description {
+  margin: 0;
+  padding-block-end: var(--wa11y-spacing-12);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+}

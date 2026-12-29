@@ -1,0 +1,27 @@
+/* The turning icon itself is .wa11y-spinner, in base.css. */
+.wa11y-spinner-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-8);
+  max-width: 100%;
+  color: var(--wa11y-text-primary);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-spinner-status[data-size='small'] {
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+.wa11y-spinner-status[data-size='large'] {
+  flex-direction: column;
+  gap: var(--wa11y-spacing-12);
+  text-align: center;
+}
+
+.wa11y-spinner-status > svg {
+  flex: none;
+  color: var(--wa11y-profile-text);
+}

@@ -1,0 +1,83 @@
+/* Has no box of its own, so the control keeps its place in the layout. */
+.wa11y-tooltip-control {
+  display: contents;
+}
+
+.wa11y-tooltip {
+  --_arrow: 50%;
+
+  position: fixed;
+  inset: auto;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 2 * var(--wa11y-spacing-8)));
+  margin: 0;
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  overflow: visible;
+  border: 0;
+  border-radius: var(--wa11y-radius-4);
+  background: var(--wa11y-neutral-solid);
+  color: var(--wa11y-neutral-on-solid);
+  font-family: var(--wa11y-font-family-body);
+  font-size: var(--wa11y-font-size-body-sm);
+  font-weight: 400;
+  line-height: var(--wa11y-line-height-body-sm);
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.wa11y-tooltip:popover-open {
+  display: grid;
+  gap: 2px;
+}
+
+.wa11y-tooltip-title {
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+.wa11y-tooltip::after {
+  content: '';
+  position: absolute;
+  background: inherit;
+}
+
+.wa11y-tooltip:is([data-side='top'], [data-side='bottom'])::after {
+  left: calc(var(--_arrow) - 8px);
+  width: 16px;
+  height: 8px;
+}
+
+.wa11y-tooltip:is([data-side='left'], [data-side='right'])::after {
+  top: calc(var(--_arrow) - 8px);
+  width: 8px;
+  height: 16px;
+}
+
+.wa11y-tooltip[data-side='top']::after {
+  top: 100%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.wa11y-tooltip[data-side='bottom']::after {
+  bottom: 100%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.wa11y-tooltip[data-side='left']::after {
+  left: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.wa11y-tooltip[data-side='right']::after {
+  right: 100%;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+/* High contrast modes remove backgrounds, so the bubble needs an outline. */
+@media (forced-colors: active) {
+  .wa11y-tooltip {
+    outline: 1px solid CanvasText;
+  }
+}

@@ -4,7 +4,7 @@ export interface IconProps {
   /** Which icon to show. */
   name: IconName
   /** Size in pixels. */
-  size?: 16 | 20 | 24 | 32
+  size?: 16 | 20 | 24 | 32 | 48
 }
 
 /**

@@ -153,3 +153,17 @@ h4,
     scroll-behavior: auto !important;
   }
 }
+
+/* High contrast modes do not change icons that have their own color, so give them the text color. */
+@media (forced-colors: active) {
+  :is(
+      .wa11y-alert,
+      .wa11y-file-upload-zone,
+      .wa11y-requirement,
+      .wa11y-spinner-status,
+      .wa11y-text-field-control
+    )
+    > svg {
+    color: CanvasText !important;
+  }
+}

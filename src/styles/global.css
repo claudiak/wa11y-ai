@@ -20,3 +20,6 @@
 @import url('../components/FileUpload/file-upload.css');
 @import url('../components/Switch/switch.css');
 @import url('../components/Requirements/requirements.css');
+@import url('../components/Alert/alert.css');
+@import url('../components/Tooltip/tooltip.css');
+@import url('../components/Spinner/spinner.css');
