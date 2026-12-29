@@ -1,0 +1,63 @@
+/* Without React: use this class on a native <dialog>, name it with aria-labelledby, and open it with showModal(). */
+.wa11y-dialog {
+  width: 600px;
+  max-width: calc(100vw - 2 * var(--wa11y-spacing-16));
+  max-height: calc(100dvh - 2 * var(--wa11y-spacing-16));
+  padding: var(--wa11y-dialog-padding);
+  overflow: auto;
+  border: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+  border-radius: var(--wa11y-dialog-radius);
+  background: var(--wa11y-surface-raised);
+  color: var(--wa11y-text-primary);
+  box-shadow: var(--wa11y-elevation-4);
+}
+
+.wa11y-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa11y-spacing-16);
+}
+
+.wa11y-dialog::backdrop {
+  background: var(--wa11y-surface-backdrop);
+}
+
+/* The page behind does not scroll. */
+html:has(.wa11y-dialog[open]) {
+  overflow: hidden;
+}
+
+.wa11y-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--wa11y-spacing-16);
+}
+
+.wa11y-dialog-header > :first-child {
+  flex: 1;
+  min-width: 0;
+  padding-block-start: 6px;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-dialog-description {
+  margin: 0;
+}
+
+.wa11y-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--wa11y-spacing-12);
+  padding-block-start: var(--wa11y-spacing-8);
+}
+
+/* Vertical, for phones */
+@media (width < 600px) {
+  .wa11y-dialog-actions {
+    flex-direction: column;
+  }
+
+  .wa11y-dialog-actions > .wa11y-button {
+    width: 100%;
+  }
+}

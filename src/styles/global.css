@@ -13,3 +13,5 @@
 @import url('../components/FieldMessage/field-message.css');
 @import url('../components/TextField/text-field.css');
 @import url('../components/Checkbox/checkbox.css');
+@import url('../components/Dialog/dialog.css');
+@import url('../components/ErrorSummary/error-summary.css');

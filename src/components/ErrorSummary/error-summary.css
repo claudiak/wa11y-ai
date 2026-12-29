@@ -1,0 +1,34 @@
+.wa11y-error-summary {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  padding: var(--wa11y-spacing-24);
+  border: var(--wa11y-border-strong) solid var(--wa11y-destructive-text);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* :focus, not :focus-visible, so the ring also shows after a mouse press on Send. */
+.wa11y-error-summary:focus {
+  outline: var(--wa11y-focus-width) solid var(--wa11y-focus-ring);
+  outline-offset: var(--wa11y-focus-offset);
+}
+
+.wa11y-error-summary-title {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-8);
+}
+
+.wa11y-error-summary-title > svg {
+  flex: none;
+  color: var(--wa11y-destructive-text);
+}
+
+.wa11y-error-summary > p,
+.wa11y-error-summary > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
