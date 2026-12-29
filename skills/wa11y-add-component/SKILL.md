@@ -7,7 +7,7 @@ description: Plans and builds a new component, or a new variant of one, that mat
 
 A wA11y component is finished when someone can use it well without asking a question. The accessibility decisions come first, because they change the design. Added at the end, they become patches.
 
-These notes match 3.0.0, December 2026. wA11y has a Figma kit, and React components and CSS in https://github.com/claudiak/wa11y-ai, shown in Storybook at https://storybook.wa11y.io/. It is not an npm package, and it is not ready for a product yet. If you can read the kit or the code, trust it over these notes, and copy the pattern of the closest existing component.
+These notes match 3.0.0, December 2026. wA11y has a Figma kit, and React components and CSS in https://github.com/claudiak/wa11y-ai, shown in Storybook at https://storybook.wa11y.io/. It is not an npm package. If you can read the kit or the code, trust it over these notes, and copy the pattern of the closest existing component.
 
 Build where the person asked: Figma, code or both. A design describes behavior but doesn't prove it works.
 

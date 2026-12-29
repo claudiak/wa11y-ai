@@ -13,7 +13,7 @@ The parts of wA11y are at different stages.
 | Part | Status |
 | --- | --- |
 | Figma design kit | Version 3.0.0 |
-| React components and CSS | In progress. Not ready to use in a product yet |
+| React components and CSS | Version 3.0.0 |
 | [Storybook](https://storybook.wa11y.io/) | Online. Shows the components, recipes and page templates, in light and dark mode |
 | [AI skills](#use-with-ai) | Version 3.0.0. Tried on small examples only |
 
