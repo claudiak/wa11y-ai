@@ -157,14 +157,15 @@ function VideoHelp({ fails = false }: { fails?: boolean }) {
           {text}
         </ChatMessage>
       ))}
-        <ChatFooter status={status} answer={`${answer.text} ${answer.details}`}>
+        <ChatFooter>
           <div style={{ paddingBlockEnd: 16 }}>
             <PromptField
               ref={field}
               value={question}
               onChange={setQuestion}
               placeholder="For example, how do I add a caption?"
-              writing={isBusy(status)}
+              status={status}
+              answer={`${answer.text} ${answer.details}`}
               onStop={stop}
               onSend={(text) => {
                 setQuestion('')

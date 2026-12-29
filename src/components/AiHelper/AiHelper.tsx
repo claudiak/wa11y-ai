@@ -47,7 +47,7 @@ const small = {
 
 /**
  * Ally, the AI helper. Only decoration: always say the same thing in words next to it,
- * and say that it is an AI. Use one Ally for a whole chat. AiStatus and ChatFooter
+ * and say that it is an AI. Use one Ally for a whole chat. AiStatus and PromptField
  * already bring one.
  */
 export function AiHelper({

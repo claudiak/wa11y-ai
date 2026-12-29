@@ -2,12 +2,14 @@ import { definePreview } from '@storybook/react-vite'
 import addonA11y from '@storybook/addon-a11y'
 import addonDocs from '@storybook/addon-docs'
 import '../src/styles/global.css'
+import { getStoryCode } from './story-code'
 
 const preview = definePreview({
   addons: [addonA11y(), addonDocs()],
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
+    docs: { source: { transform: getStoryCode } },
     // An accessibility problem fails the story test.
     a11y: { test: 'error' },
     controls: {

@@ -77,12 +77,11 @@
   }
 }
 
-/* Chat Footer: Ally stands behind the field, and the field covers the legs. */
+/* Chat Footer */
 .wa11y-chat-footer {
   z-index: 1;
   /* In a column that fills the screen, it goes to the bottom of a short chat too. */
   margin-block-start: auto;
-  container-type: inline-size;
   background: var(--wa11y-surface-default);
 }
 
@@ -96,41 +95,4 @@
 /* Keeps an item with focus above the footer. */
 :root:has(.wa11y-chat-footer:is([data-room='big'], [data-room='small'])) {
   scroll-padding-block-end: 18rem;
-}
-
-.wa11y-chat-footer-top {
-  position: relative;
-  padding-block: var(--wa11y-spacing-12);
-}
-
-.wa11y-chat-footer-big,
-.wa11y-chat-footer[data-room='none'] .wa11y-chat-footer-small {
-  display: none;
-}
-
-/* Has its own background, so nothing of Ally shows inside the field. */
-.wa11y-chat-footer-field {
-  position: relative;
-  background: var(--wa11y-surface-default);
-}
-
-@container (width >= 22rem) {
-  .wa11y-chat-footer[data-room='big'] .wa11y-chat-footer-top {
-    display: flex;
-    align-items: end;
-    box-sizing: border-box;
-    min-height: 5.5rem;
-    padding-inline-start: 9rem;
-  }
-
-  .wa11y-chat-footer[data-room='big'] .wa11y-chat-footer-big {
-    position: absolute;
-    inset-block-end: -3.6rem;
-    inset-inline-start: 0;
-    display: block;
-  }
-
-  .wa11y-chat-footer[data-room='big'] .wa11y-chat-footer-small {
-    display: none;
-  }
 }

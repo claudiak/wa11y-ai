@@ -1,7 +1,9 @@
-import { useId, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from 'react'
+import { useId, useImperativeHandle, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { FieldMessage } from '../FieldMessage/FieldMessage'
 import { Icon } from '../Icon/Icon'
 import { IconButton } from '../IconButton/IconButton'
+import type { AiStatusValue } from '../AiStatus/poses'
+import { PromptHelper } from './PromptHelper'
 
 export interface PromptFieldProps {
   /** Always visible. The example text is never the label. */
@@ -11,11 +13,23 @@ export interface PromptFieldProps {
   onChange: (value: string) => void
   /** People pressed Send, or Enter. Empty `value` here. Focus stays in the field. */
   onSend: (value: string) => void
+  /**
+   * What the AI is doing. It shows Ally behind the field, with the status in words. Use it
+   * once in a page. Without it, there is only the field.
+   */
+  status?: AiStatusValue
+  /** Your own words for the status. */
+  statusMessage?: ReactNode
+  /** The complete answer, as plain text. With status "ready", screen readers hear it once. */
+  answer?: string
   /** An example, such as "For example, how do I add a caption?". */
   placeholder?: string
   /** One line under the field. */
   helperText?: string
-  /** The AI is writing. Send becomes Stop answer in the same place, and people can still write. */
+  /**
+   * The AI is working. Send becomes Stop answer in the same place, and people can still write.
+   * It follows `status`, so you only need it without one.
+   */
   writing?: boolean
   onStop?: () => void
   /**
@@ -69,9 +83,12 @@ export function PromptField({
   value,
   onChange,
   onSend,
+  status,
+  statusMessage,
+  answer,
   placeholder,
   helperText,
-  writing = false,
+  writing = status === 'thinking' || status === 'writing' || status === 'taking-longer',
   onStop,
   error,
   onAddFiles,
@@ -127,7 +144,7 @@ export function PromptField({
     if (!event.repeat) send()
   }
 
-  return (
+  const promptField = (
     <div className="wa11y-prompt-field">
       <div
         className="wa11y-prompt-field-box"
@@ -247,5 +264,13 @@ export function PromptField({
         {announcement.words && <span key={announcement.key}>{announcement.words}</span>}
       </span>
     </div>
+  )
+
+  if (!status) return promptField
+
+  return (
+    <PromptHelper status={status} message={statusMessage} answer={answer}>
+      {promptField}
+    </PromptHelper>
   )
 }

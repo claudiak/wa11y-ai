@@ -30,6 +30,7 @@ const meta = preview.meta({
   title: 'Components/AI/Prompt Field',
   component: PromptField,
   args: {
+    status: 'waiting',
     value: '',
     placeholder: 'For example, how do I add a caption?',
     onChange: fn(),
@@ -39,7 +40,10 @@ const meta = preview.meta({
   decorators: [(Story) => <div style={{ maxWidth: 480 }}><Story /></div>],
 })
 
-/** Enter sends, Shift and Enter adds a new line, and focus stays in the field. */
+/**
+ * Ally stands behind the field and shows what the AI is doing, with the same in words.
+ * Enter sends, Shift and Enter adds a new line, and focus stays in the field.
+ */
 export const Default = meta.story({
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole('textbox', { name: 'Ask a question' })
@@ -54,6 +58,25 @@ export const Default = meta.story({
     await expect(args.onSend).toHaveBeenCalledExactlyOnceWith('One\ntwo')
     await expect(field).toHaveValue('')
     await expect(field).toHaveFocus()
+  },
+})
+
+/** Ally in each moment. In your page, use only one, and change its status. */
+export const EveryStatus = meta.story({
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 40 }}>
+      {(['waiting', 'thinking', 'writing', 'taking-longer', 'ready', 'stopped', 'error'] as const).map((status) => (
+        <Example key={status} {...args} status={status} label={`Ask a question, ${status}`} />
+      ))}
+    </div>
+  ),
+})
+
+/** Without a status, there is only the field. Use it when Ally or an AI Status is already in the page. */
+export const WithoutAlly = meta.story({
+  args: { status: undefined },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('img')).not.toBeInTheDocument()
   },
 })
 
@@ -90,7 +113,7 @@ export const ChoosingCharacters = meta.story({
 
 /** Stop takes the place of Send. People can already write the next question. */
 export const Writing = meta.story({
-  args: { writing: true, onStop: fn() },
+  args: { status: 'writing', onStop: fn() },
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole('textbox')
     await userEvent.type(field, 'And in French?{Enter}')
@@ -137,7 +160,7 @@ function VoiceExample(args: PromptFieldProps) {
 
 /** This example only shows the design. It does not turn on your microphone. */
 export const Listening = meta.story({
-  args: { value: 'How do I add a caption', listening: true, onAddFiles: fn() },
+  args: { value: 'How do I add a caption', status: undefined, listening: true, onAddFiles: fn() },
   render: (args) => <VoiceExample {...args} />,
   play: async ({ canvas, userEvent }) => {
     await expect(canvas.getByText('Listening. Say your question')).toBeVisible()

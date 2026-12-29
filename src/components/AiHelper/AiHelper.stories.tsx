@@ -49,7 +49,9 @@ const Poses = () => (
             ) : (
               <AiHelper width={160} pose={pose} facing={row} />
             )}
-            <span style={{ color: 'var(--wa11y-text-primary)' }}>{pose}</span>
+            <span style={{ color: 'var(--wa11y-text-primary)' }}>
+              {row === 'small' ? pose : `${pose}-${row}`}
+            </span>
           </div>
         ))}
       </div>
@@ -57,5 +59,6 @@ const Poses = () => (
   </div>
 )
 
+/** The names say the pose and the side: `listening-right` is `pose="listening"` with `facing="right"`. The head has only one side. */
 export const EveryPose = meta.story({ render: () => <Poses /> })
-export const Dark = meta.story({ globals: { theme: 'dark' }, render: () => <Poses /> })
+export const EveryPoseDark = meta.story({ globals: { theme: 'dark' }, render: () => <Poses /> })

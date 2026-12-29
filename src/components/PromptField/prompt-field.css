@@ -147,3 +147,46 @@
   gap: var(--wa11y-spacing-4);
   margin-inline-start: auto;
 }
+
+/* Ally stands behind the field, and the field covers the legs. */
+.wa11y-prompt-helper {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.wa11y-prompt-helper-top {
+  position: relative;
+  padding-block: var(--wa11y-spacing-12);
+}
+
+.wa11y-prompt-helper-big,
+.wa11y-chat-footer[data-room='none'] .wa11y-prompt-helper-small {
+  display: none;
+}
+
+/* In front of Ally. */
+.wa11y-prompt-helper-field {
+  position: relative;
+}
+
+/* In a narrow place, or in a ChatFooter on a short screen, only the head shows. */
+@container (width >= 22rem) {
+  .wa11y-prompt-helper:not(.wa11y-chat-footer:not([data-room='big']) *) .wa11y-prompt-helper-top {
+    display: flex;
+    align-items: end;
+    box-sizing: border-box;
+    min-height: 5.5rem;
+    padding-inline-start: 9rem;
+  }
+
+  .wa11y-prompt-helper:not(.wa11y-chat-footer:not([data-room='big']) *) .wa11y-prompt-helper-big {
+    position: absolute;
+    inset-block-end: -3.6rem;
+    inset-inline-start: 0;
+    display: block;
+  }
+
+  .wa11y-prompt-helper:not(.wa11y-chat-footer:not([data-room='big']) *) .wa11y-prompt-helper-small {
+    display: none;
+  }
+}
