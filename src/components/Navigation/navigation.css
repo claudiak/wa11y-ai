@@ -45,11 +45,19 @@
   justify-content: space-between;
   gap: var(--wa11y-spacing-8) var(--wa11y-spacing-16);
   min-height: 68px;
-  padding: var(--wa11y-spacing-12) var(--wa11y-spacing-24);
+  padding-block: var(--wa11y-spacing-12);
 }
 
-.wa11y-header[data-view='mobile'] > .wa11y-header-bar {
-  padding-inline: var(--wa11y-spacing-16);
+/*
+ * What people see lines up with the content of the page. The space around the logo and the
+ * arrow is part of the area to press, so it goes past the edge.
+ */
+:is(.wa11y-header-bar, .wa11y-footer) > .wa11y-logo-link {
+  margin-inline: calc(-1 * var(--wa11y-spacing-4));
+}
+
+.wa11y-header-tools > .wa11y-menu-anchor:last-child {
+  margin-inline-end: -13px;
 }
 
 .wa11y-header-links,
@@ -146,7 +154,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--wa11y-spacing-8);
-  padding: 0 var(--wa11y-spacing-16) var(--wa11y-spacing-16);
+  padding-block-end: var(--wa11y-spacing-16);
 }
 
 /* Sidebar */

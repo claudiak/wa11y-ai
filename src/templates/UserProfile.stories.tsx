@@ -174,7 +174,14 @@ const meta = preview.meta({
 
 /** The same page in every user profile. Only the colors change. */
 export const Public = meta.story({
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
+    // The header, the content and the footer have the same edges.
+    const edges = ['.wa11y-header-bar', '.wa11y-page-body', '.wa11y-footer'].map((area) => {
+      const { paddingLeft, paddingRight } = getComputedStyle(canvasElement.querySelector(area)!)
+      return `${paddingLeft} ${paddingRight}`
+    })
+    await expect(new Set(edges).size).toBe(1)
+
     // Short labels on screen, full names for screen readers.
     for (const name of ['Join Blue Lake', 'Follow Ada Holm', 'Continue Memory techniques', 'Skip Sea and climate', 'Hide Blue Lake', 'Edit Ada Holm']) {
       await expect(canvas.getByRole('button', { name })).toBeVisible()
