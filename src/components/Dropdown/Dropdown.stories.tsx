@@ -5,6 +5,7 @@ import { Dropdown } from './Dropdown'
 const countries = ['Brazil', 'Canada', 'Ireland', 'Mexico', 'Portugal', 'South Africa', 'South Korea', 'Spain', 'Sweden']
 
 const meta = preview.meta({
+  title: 'Components/Forms/Dropdown',
   component: Dropdown,
   args: {
     label: 'Country',

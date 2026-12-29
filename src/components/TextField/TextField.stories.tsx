@@ -5,6 +5,7 @@ import { Button } from '../Button/Button'
 import { TextField } from './TextField'
 
 const meta = preview.meta({
+  title: 'Components/Forms/Text Field',
   component: TextField,
   args: {
     label: 'Email',

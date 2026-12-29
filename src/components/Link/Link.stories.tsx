@@ -3,6 +3,7 @@ import preview from '../../../.storybook/preview'
 import { Link } from './Link'
 
 const meta = preview.meta({
+  title: 'Components/Link',
   component: Link,
   args: { href: '#guide', children: 'Read the guide' },
 })

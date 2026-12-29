@@ -40,7 +40,10 @@ function Colors() {
   )
 }
 
-const meta = preview.meta({ component: Colors })
+const meta = preview.meta({
+  title: 'Foundations/Colors',
+  component: Colors,
+})
 
 /** Change Theme and User Profile in the toolbar to see the colors change. */
 export const Light = meta.story()

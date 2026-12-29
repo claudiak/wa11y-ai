@@ -27,7 +27,10 @@ function Typography() {
   )
 }
 
-const meta = preview.meta({ component: Typography })
+const meta = preview.meta({
+  title: 'Foundations/Typography',
+  component: Typography,
+})
 
 /** Make the window narrower than 600px, and the big headings get smaller. */
 export const TextStyles = meta.story({

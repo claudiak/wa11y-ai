@@ -2,7 +2,11 @@ import preview from '../../../.storybook/preview'
 import { Icon } from './Icon'
 import { iconPaths, type IconName } from './icon-paths'
 
-const meta = preview.meta({ component: Icon, args: { name: 'save' } })
+const meta = preview.meta({
+  title: 'Icons/Icon',
+  component: Icon,
+  args: { name: 'save' },
+})
 
 export const Default = meta.story()
 

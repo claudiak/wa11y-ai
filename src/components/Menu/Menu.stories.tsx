@@ -4,6 +4,7 @@ import { Menu } from './Menu'
 import { MenuItem } from './MenuItem'
 
 const meta = preview.meta({
+  title: 'Components/Button/Menu',
   component: Menu,
   args: { 'aria-labelledby': 'file-button', onEscape: fn(), children: null },
   // In a page, the button that opened the menu names it.

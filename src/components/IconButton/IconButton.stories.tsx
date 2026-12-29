@@ -3,6 +3,7 @@ import preview from '../../../.storybook/preview'
 import { IconButton } from './IconButton'
 
 const meta = preview.meta({
+  title: 'Components/Button/Icon Button',
   component: IconButton,
   args: { icon: 'close', 'aria-label': 'Close dialog', onClick: fn() },
 })
@@ -36,7 +37,7 @@ export const Loading = meta.story({
   },
 })
 
-export const UserProfiles = meta.story({
+export const UserProfile = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {(['light', 'dark'] as const).map((theme) => (

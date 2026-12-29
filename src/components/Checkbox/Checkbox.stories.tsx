@@ -4,6 +4,7 @@ import preview from '../../../.storybook/preview'
 import { Checkbox } from './Checkbox'
 
 const meta = preview.meta({
+  title: 'Components/Forms/Checkbox',
   component: Checkbox,
   args: { label: 'Email me updates', onChange: fn() },
 })

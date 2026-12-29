@@ -45,7 +45,10 @@ function Layout() {
   )
 }
 
-const meta = preview.meta({ component: Layout })
+const meta = preview.meta({
+  title: 'Foundations/Layout',
+  component: Layout,
+})
 
 export const SpacingCornersAndFocus = meta.story({
   play: async ({ canvas, userEvent }) => {

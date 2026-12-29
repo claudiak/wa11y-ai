@@ -4,6 +4,7 @@ import preview from '../../../.storybook/preview'
 import { Button } from './Button'
 
 const meta = preview.meta({
+  title: 'Components/Button/Button',
   component: Button,
   args: { children: 'Save', onClick: fn() },
 })
@@ -39,7 +40,7 @@ export const TrailingIcon = meta.story({
   args: { children: 'Continue', trailingIcon: 'arrow-forward' },
 })
 
-export const Statuses = meta.story({
+export const Status = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {(['primary', 'secondary'] as const).map((type) => (
@@ -55,9 +56,9 @@ export const Statuses = meta.story({
   ),
 })
 
-export const StatusesDark = Statuses.extend({ globals: { theme: 'dark' } })
+export const StatusDark = Status.extend({ globals: { theme: 'dark' } })
 
-export const UserProfiles = meta.story({
+export const UserProfile = meta.story({
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {(['light', 'dark'] as const).map((theme) => (

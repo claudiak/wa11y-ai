@@ -3,6 +3,7 @@ import preview from '../../../.storybook/preview'
 import { ErrorSummary } from './ErrorSummary'
 
 const meta = preview.meta({
+  title: 'Components/Forms/Error Summary',
   component: ErrorSummary,
   args: {
     errors: [

@@ -6,6 +6,7 @@ import { SplitButton } from './SplitButton'
 const saveACopy = fn()
 
 const meta = preview.meta({
+  title: 'Components/Button/Split Button',
   component: SplitButton,
   args: {
     label: 'Save',

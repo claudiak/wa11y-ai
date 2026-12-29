@@ -93,7 +93,10 @@ function LongFormExample() {
   )
 }
 
-const meta = preview.meta({ component: LongFormExample })
+const meta = preview.meta({
+  title: 'Recipes/Error Recipe',
+  component: LongFormExample,
+})
 
 /** Up to about five fields. Press the button: focus goes to the first field with an error. */
 export const ShortForm = meta.story({

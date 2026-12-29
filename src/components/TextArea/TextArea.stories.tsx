@@ -5,6 +5,7 @@ import { TextArea } from './TextArea'
 const message = 'Hello! I saw your portfolio and would like to talk about a new project.'
 
 const meta = preview.meta({
+  title: 'Components/Forms/Text Area',
   component: TextArea,
   args: { label: 'Message', helperText: 'Include your email', maxLength: 500 },
   decorators: [(Story) => <div style={{ maxWidth: 320 }}><Story /></div>],

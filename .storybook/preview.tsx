@@ -10,7 +10,6 @@ const preview = definePreview({
     layout: 'fullscreen',
     // An accessibility problem fails the story test.
     a11y: { test: 'error' },
-    options: { storySort: { order: ['Foundations', 'Components', 'Recipes'] } },
     controls: {
       matchers: {
         color: /(background|color)$/i,

@@ -4,6 +4,7 @@ import { Radio } from './Radio'
 import { RadioGroup } from './RadioGroup'
 
 const meta = preview.meta({
+  title: 'Components/Forms/Radio',
   component: RadioGroup,
   subcomponents: { Radio },
   args: {
