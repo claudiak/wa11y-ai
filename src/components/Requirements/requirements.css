@@ -1,0 +1,49 @@
+.wa11y-requirements {
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-requirements-title {
+  margin: 0 0 var(--wa11y-spacing-8);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-requirements > ul {
+  display: grid;
+  gap: var(--wa11y-spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa11y-requirement {
+  display: flex;
+  gap: var(--wa11y-spacing-8);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-requirement > svg,
+.wa11y-requirement-circle {
+  flex: none;
+  margin-block-start: 2px;
+}
+
+/* Each status has its own shape: circle, check or error sign. */
+.wa11y-requirement-circle {
+  width: 16px;
+  height: 16px;
+  margin: 4px 2px 0;
+  border: var(--wa11y-border-strong) solid var(--wa11y-text-primary);
+  border-radius: var(--wa11y-radius-full);
+}
+
+.wa11y-requirement[data-status='met'] > svg {
+  color: var(--wa11y-success-text);
+}
+
+.wa11y-requirement[data-status='missing'] > svg {
+  color: var(--wa11y-destructive-text);
+}

@@ -23,6 +23,8 @@ export interface TextFieldProps extends NativeProps {
   /** People can reach, read and copy the text, but not change it. */
   readOnly?: boolean
   leadingIcon?: IconName
+  /** The id of more text to read with the field, such as a Requirements list. */
+  describedBy?: string
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url'
   /** Lets browsers fill in personal details, such as "email" or "given-name". */
   autoComplete?: string
@@ -38,6 +40,7 @@ export function TextField({
   required,
   readOnly,
   leadingIcon,
+  describedBy: extraId,
   type = 'text',
   id,
   className = '',
@@ -47,7 +50,9 @@ export function TextField({
   const inputId = id ?? generatedId
   const errorId = `${inputId}-error`
   const helperId = `${inputId}-helper`
-  const describedBy = [error && errorId, helperText && helperId].filter(Boolean).join(' ')
+  const describedBy = [error && errorId, helperText && helperId, extraId]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <div className={`wa11y-text-field ${className}`.trim()}>
