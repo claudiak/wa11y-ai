@@ -1,4 +1,4 @@
-![Red cover for wA11y UI Kit, version 3.1.0. The tagline reads: Accessibility-first. AI-ready. Universal by design. Below are the MIT license, a note to like the file in Figma, links to GitHub and Storybook, and Created by Claudia Kich. On the right are sample components, including four portraits, a focused email field, buttons, radio buttons, a dark mode switch, a progress bar and a four-step progress tracker.](docs/images/wa11y-ui-kit-cover.webp)
+![Red cover for wA11y UI Kit, version 3.1.0. The tagline reads: Accessibility-first. AI-ready. Universal by design. Below are the MIT license, a note to like the file in Figma, links to GitHub and Storybook, and Created by Claudia Kich. On the right, Ally, the AI helper, faces the title: a smiling capybara with round glasses and a purple scarf with the wA11y logo. Faded behind Ally are sample components from the kit.](docs/images/wa11y-ui-kit-cover.webp)
 
 # wA11y UI Kit 3
 
@@ -36,7 +36,7 @@ The Figma kit is one step ahead of the code: its new AI components aren't built 
 - More than 30 components, with an example to copy on each page
 - Light and dark mode, working with four user profiles
 - Design tokens for color, type, space, corners and focus
-- Five AI components, only in Figma for now: Chat Message, Prompt Field, AI Status, AI Label and AI Suggestion
+- Six AI components, only in Figma for now: AI Helper, AI Status, AI Label, Chat Message, Prompt Field and AI Suggestion
 - Five recipes: form errors, sign in, delete something safely, load content, and search and filter a list
 - Page templates for desktop and mobile that you can play
 
