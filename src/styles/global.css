@@ -32,3 +32,6 @@
 @import url('../components/Logo/logo.css');
 @import url('../components/Accordion/accordion.css');
 @import url('../components/PageLayout/page-layout.css');
+@import url('../components/Pagination/pagination.css');
+@import url('../components/ProgressBar/progress-bar.css');
+@import url('../components/Skeleton/skeleton.css');

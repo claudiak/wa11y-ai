@@ -1,0 +1,70 @@
+.wa11y-pagination > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wa11y-spacing-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa11y-pagination[data-view='compact'] > ul {
+  gap: var(--wa11y-spacing-4) var(--wa11y-spacing-16);
+}
+
+.wa11y-pagination a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wa11y-spacing-4);
+  min-width: var(--wa11y-target-minimum);
+  min-height: var(--wa11y-target-minimum);
+  padding: var(--wa11y-spacing-8);
+  border-radius: var(--wa11y-radius-4);
+  color: var(--wa11y-profile-text);
+}
+
+.wa11y-pagination a,
+.wa11y-pagination-position {
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-pagination svg {
+  flex: none;
+}
+
+/* Where people are: a bar and no underline, so it does not rely on color. */
+.wa11y-pagination a[aria-current] {
+  color: var(--wa11y-text-primary);
+  text-decoration: none;
+}
+
+.wa11y-pagination a[aria-current]::after {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-end: 3px solid var(--wa11y-profile-text);
+  content: '';
+}
+
+.wa11y-pagination-gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--wa11y-spacing-24);
+  min-height: var(--wa11y-target-minimum);
+  color: var(--wa11y-text-secondary);
+}
+
+@media (hover: hover) {
+  .wa11y-pagination a:not([aria-current]):hover {
+    background: var(--wa11y-profile-subtle);
+  }
+}
+
+.wa11y-pagination a:not([aria-current]):active {
+  background: var(--wa11y-profile-subtle-pressed);
+}

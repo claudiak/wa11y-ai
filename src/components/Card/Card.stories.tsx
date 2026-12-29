@@ -8,6 +8,7 @@ import { photos } from '../Avatar/example-photo'
 import { Badge } from '../Badge/Badge'
 import { Button } from '../Button/Button'
 import { Icon } from '../Icon/Icon'
+import { ProgressBar } from '../ProgressBar/ProgressBar'
 import { Card } from './Card'
 import { CardHorizontal } from './CardHorizontal'
 import { pictures } from './example-picture'
@@ -97,6 +98,7 @@ export const Full = meta.story({
     <Card
       {...content}
       note="Your next step"
+      progress={<ProgressBar label="Lessons done" value={40} helperText="4 of 10 lessons" />}
       author={<AvatarListing name="Ada Holm" photo={photos.ada} description="10 min read" size={32} />}
       actions={<Button aria-label="Start now, Memory techniques">Start now</Button>}
     />

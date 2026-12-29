@@ -29,12 +29,12 @@ export const DefaultDark = meta.story({
 
 export const FaviconDark = Favicon.extend({ globals: { theme: 'dark' } })
 
-/** Opens the home page. Screen readers hear "wA11y home". */
+/** Opens the home page. Screen readers hear "wA11y.io home". */
 export const AsLink = meta.story({
   name: 'Link',
-  render: () => <LogoLink aria-label="wA11y home" href="#home" />,
+  render: () => <LogoLink aria-label="wA11y.io home" href="#home" />,
   play: async ({ canvas }) => {
-    const link = canvas.getByRole('link', { name: 'wA11y home' })
+    const link = canvas.getByRole('link', { name: 'wA11y.io home' })
     await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
   },
 })

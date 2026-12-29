@@ -1,0 +1,77 @@
+.wa11y-progress-bar {
+  --_bar: var(--wa11y-action-solid);
+
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-progress-bar[data-status='complete'] {
+  --_bar: var(--wa11y-success-solid);
+}
+
+.wa11y-progress-bar[data-status='error'] {
+  --_bar: var(--wa11y-destructive-solid);
+}
+
+.wa11y-progress-bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--wa11y-spacing-16);
+  margin-block-end: var(--wa11y-spacing-8);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+}
+
+.wa11y-progress-bar-label > :first-child {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-progress-bar-track {
+  overflow: hidden;
+  height: var(--wa11y-progress-height);
+  border-radius: var(--wa11y-radius-full);
+  background: var(--wa11y-neutral-subtle-pressed);
+}
+
+.wa11y-progress-bar-track > span {
+  display: block;
+  width: var(--_value);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--_bar);
+  transition: width 200ms ease-out;
+}
+
+.wa11y-progress-bar .wa11y-field-message {
+  margin-block-start: var(--wa11y-spacing-8);
+}
+
+@keyframes wa11y-progress-unknown {
+  from {
+    margin-inline-start: -30%;
+  }
+
+  to {
+    margin-inline-start: 100%;
+  }
+}
+
+/* With reduced motion on, base.css stops this and the bar rests in the middle. */
+.wa11y-progress-bar[data-status='unknown'] .wa11y-progress-bar-track > span {
+  width: 30%;
+  margin-inline-start: 35%;
+  animation: wa11y-progress-unknown 2s ease-in-out infinite;
+}
+
+/* High contrast modes remove backgrounds, so keep the bar and draw the track. */
+@media (forced-colors: active) {
+  .wa11y-progress-bar-track {
+    border: 1px solid CanvasText;
+  }
+
+  .wa11y-progress-bar-track > span {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

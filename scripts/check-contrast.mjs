@@ -42,6 +42,10 @@ for (const theme of ['light', 'dark']) {
       check('text/primary', back, 4.5)
     }
   }
+  // The bar and the track of ProgressBar.
+  for (const role of ['action', 'success', 'destructive']) {
+    check(`${role}/solid`, 'neutral/subtle-pressed', 3)
+  }
   for (const surface of ['default', 'raised', 'subtle', 'accent']) {
     check('text/primary', `surface/${surface}`, 4.5)
     check('text/secondary', `surface/${surface}`, 4.5)

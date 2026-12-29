@@ -39,7 +39,7 @@ export const footerLinks = [
   { label: 'Terms', href: '#terms' },
 ]
 
-export const logo = <LogoLink aria-label="wA11y home" href="#home" />
+export const logo = <LogoLink aria-label="wA11y.io home" href="#home" />
 
 export const tools = (
   <>

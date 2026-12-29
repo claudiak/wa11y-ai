@@ -55,6 +55,8 @@ export {
 export { SkipLink, type SkipLinkProps } from './components/Navigation/SkipLink'
 export { Footer, type FooterProps } from './components/PageLayout/Footer'
 export { PageLayout, type PageLayoutProps } from './components/PageLayout/PageLayout'
+export { Pagination, type PaginationProps } from './components/Pagination/Pagination'
+export { ProgressBar, type ProgressBarProps } from './components/ProgressBar/ProgressBar'
 export { Radio, type RadioProps } from './components/Radio/Radio'
 export { RadioGroup, type RadioGroupProps } from './components/Radio/RadioGroup'
 export {
@@ -63,6 +65,7 @@ export {
   type RequirementsProps,
   type RequirementStatus,
 } from './components/Requirements/Requirements'
+export { Skeleton, type SkeletonProps } from './components/Skeleton/Skeleton'
 export { Spinner, type SpinnerProps } from './components/Spinner/Spinner'
 export {
   SplitButton,

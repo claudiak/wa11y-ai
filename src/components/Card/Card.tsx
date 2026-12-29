@@ -16,6 +16,7 @@ interface ContentProps {
   /** An AvatarGroup with size={24}. */
   people?: ReactNode
   description?: string
+  /** A ProgressBar. */
   progress?: ReactNode
   /** An AvatarListing with size={32}. */
   author?: ReactNode

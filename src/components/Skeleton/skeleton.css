@@ -1,0 +1,86 @@
+@keyframes wa11y-skeleton-fade {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* A soft fade. With reduced motion on, base.css stops it. */
+.wa11y-skeleton {
+  display: grid;
+  gap: var(--wa11y-spacing-12);
+  animation: wa11y-skeleton-fade 2s ease-in-out infinite;
+}
+
+.wa11y-skeleton[data-type='card'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: var(--wa11y-spacing-16);
+}
+
+.wa11y-skeleton[data-type='table'] {
+  gap: 0;
+}
+
+.wa11y-skeleton-shape {
+  display: block;
+  max-width: 100%;
+  height: 14px;
+  border-radius: var(--wa11y-radius-4);
+  background: var(--wa11y-skeleton-fill);
+}
+
+.wa11y-skeleton-shape[data-tall='true'] {
+  height: 22px;
+}
+
+.wa11y-skeleton-shape[data-shape='circle'] {
+  flex: none;
+  width: var(--wa11y-spacing-40);
+  height: var(--wa11y-spacing-40);
+  border-radius: var(--wa11y-radius-full);
+}
+
+.wa11y-skeleton-shape[data-shape='picture'] {
+  height: 166px;
+  border-radius: var(--wa11y-radius-8);
+}
+
+.wa11y-skeleton-text {
+  display: grid;
+  gap: var(--wa11y-spacing-12);
+}
+
+.wa11y-skeleton-person {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  min-width: 0;
+}
+
+.wa11y-skeleton-person > div {
+  display: grid;
+  gap: var(--wa11y-spacing-8);
+  min-width: 0;
+}
+
+.wa11y-skeleton[data-type='table']::before {
+  height: var(--wa11y-spacing-48);
+  background: var(--wa11y-table-header);
+  content: '';
+}
+
+.wa11y-skeleton-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 5rem) minmax(0, 6rem);
+  align-items: center;
+  gap: var(--wa11y-spacing-16);
+  padding: var(--wa11y-spacing-12);
+  border-block-end: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
+}
+
+/* High contrast modes remove backgrounds, so draw the shapes. */
+@media (forced-colors: active) {
+  .wa11y-skeleton-shape,
+  .wa11y-skeleton[data-type='table']::before {
+    border: 1px solid CanvasText;
+  }
+}
