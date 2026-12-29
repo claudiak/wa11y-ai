@@ -1,6 +1,7 @@
 import type { MouseEventHandler } from 'react'
 import { Icon } from '../Icon/Icon'
 import { usePhone } from '../useMedia'
+import { useNarrow } from '../useNarrow'
 
 type StepStatus = 'complete' | 'error' | 'current' | 'upcoming'
 
@@ -21,7 +22,7 @@ export interface StepperProps {
   current: number
   /**
    * Horizontal is for up to 5 short steps, and vertical for longer names. Auto is
-   * horizontal, and compact on small screens.
+   * horizontal, and compact on small screens or in a narrow space.
    */
   view?: 'auto' | 'horizontal' | 'vertical' | 'compact'
   /** The name of the navigation for screen readers. */
@@ -52,12 +53,14 @@ export function Stepper({
   nextText = (label) => `Next: ${label}`,
 }: StepperProps) {
   const isPhone = usePhone()
-  const shown = view === 'auto' ? (isPhone ? 'compact' : 'horizontal') : view
+  // Each step needs about 110px, so its words stay whole.
+  const { ref, isNarrow } = useNarrow<HTMLElement>(steps.length * 110)
+  const shown = view === 'auto' ? (isPhone || isNarrow ? 'compact' : 'horizontal') : view
 
   if (shown === 'compact') {
     const next = steps[current]
     return (
-      <nav className="wa11y-stepper" data-view="compact" aria-label={label}>
+      <nav ref={ref} className="wa11y-stepper" data-view="compact" aria-label={label}>
         <p className="wa11y-stepper-small">{positionText(current, steps.length)}</p>
         <p className="wa11y-stepper-current">{steps[current - 1]?.label}</p>
         <div className="wa11y-stepper-segments" aria-hidden="true">
@@ -71,7 +74,7 @@ export function Stepper({
   }
 
   return (
-    <nav className="wa11y-stepper" data-view={shown} aria-label={label}>
+    <nav ref={ref} className="wa11y-stepper" data-view={shown} aria-label={label}>
       <ol>
         {steps.map((step, index) => {
           const number = index + 1

@@ -1,3 +1,8 @@
+/* Takes all the space there is, so the stepper can measure it. */
+.wa11y-stepper {
+  width: 100%;
+}
+
 .wa11y-stepper > ol {
   display: flex;
   margin: 0;

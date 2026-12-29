@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Icon } from '../Icon/Icon'
-import { usePhone } from '../useMedia'
+import { useNarrow } from '../useNarrow'
 
 type Direction = 'ascending' | 'descending'
 
@@ -43,8 +43,9 @@ export interface TableProps<Row> {
     allLabel: string
   }
   /**
-   * Stacked turns each row into a block, for small screens. It has no sort buttons or
-   * "select all", so offer them above it if people need them. Auto uses it by itself.
+   * Stacked turns each row into a block. Auto uses it when the table has less than 600px,
+   * also in a narrow column on a wide screen. It has no sort buttons or "select all", so
+   * offer them above it if people need them. Table never stacks: if it does not fit, it scrolls.
    */
   view?: 'auto' | 'table' | 'stacked'
   sortedText?: (label: string, order: string) => string
@@ -71,9 +72,13 @@ function useScrolls() {
  */
 export function Table<Row>(props: TableProps<Row>) {
   const { view = 'auto' } = props
-  const isPhone = usePhone()
-  const isStacked = view === 'stacked' || (view === 'auto' && isPhone)
-  return isStacked ? <StackedTable {...props} /> : <FullTable {...props} />
+  const { ref, isNarrow } = useNarrow<HTMLDivElement>(600)
+  const isStacked = view === 'stacked' || (view === 'auto' && isNarrow)
+  return (
+    <div ref={ref} className="wa11y-table-space">
+      {isStacked ? <StackedTable {...props} /> : <FullTable {...props} />}
+    </div>
+  )
 }
 
 function RowCheckbox<Row>({ row, id, selection }: {
@@ -133,7 +138,9 @@ function FullTable<Row>({
         tabIndex={scrolls ? 0 : undefined}
       >
         <table>
-          <caption id={captionId} className="wa11y-h4">{caption}</caption>
+          <caption id={captionId} className="wa11y-h4">
+            <span>{caption}</span>
+          </caption>
           <thead>
             <tr>
               {selection && (

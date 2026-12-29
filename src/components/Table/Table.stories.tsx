@@ -125,6 +125,16 @@ export const Selecting = meta.story({
   },
 })
 
+/** The table looks at its own space, not at the window. Here it is in a narrow column. */
+export const NarrowColumn = meta.story({
+  render: () => <Team />,
+  decorators: [(Story) => <div style={{ maxWidth: 400 }}><Story /></div>],
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('list', { name: 'People in your team' })).toBeVisible()
+    await expect(canvas.queryByRole('table')).toBeNull()
+  },
+})
+
 /** Each value keeps the name of its column. */
 export const Stacked = meta.story({
   render: () => <Team view="stacked" startSelected={['Elio Baptiste']} />,
@@ -155,13 +165,40 @@ export const Simple = meta.story({
   ),
 })
 
-/** A table wider than its space scrolls sideways, also with the arrow keys. */
+/** With the view on table, it never stacks. It scrolls sideways, also with the arrow keys, and words stay whole. */
 export const Scrolling = meta.story({
   render: () => <Team view="table" />,
   decorators: [(Story) => <div style={{ maxWidth: 400 }}><Story /></div>],
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('region', { name: 'People in your team' })).toHaveAttribute('tabindex', '0')
+    // Names, roles, dates and badges stay on one line.
+    for (const word of ['Elio Baptiste', 'Researcher', 'Invited', 'August 2, 2026']) {
+      const range = document.createRange()
+      range.selectNodeContents(canvas.getByText(word))
+      const lines = new Set([...range.getClientRects()].map((box) => Math.round(box.top)))
+      await expect(lines.size).toBe(1)
+    }
   },
+})
+
+/** Longer text uses more than one line, so the other columns stay close. */
+export const LongText = meta.story({
+  render: () => (
+    <Table
+      caption="Courses"
+      view="table"
+      columns={[
+        { key: 'name', label: 'Name', render: (row) => row.name },
+        { key: 'about', label: 'About', render: (row) => row.about },
+        { key: 'length', label: 'Length', render: (row) => row.length },
+      ]}
+      rows={[
+        { name: 'Memory techniques', about: 'Learn proven ways to remember more, with short exercises you can repeat every day of the week.', length: '4 hours' },
+        { name: 'Learn to focus', about: 'Plan your time and keep distractions away.', length: '2 hours' },
+      ]}
+      getRowId={(row) => row.name}
+    />
+  ),
 })
 
 export const DefaultDark = Default.extend({ globals: { theme: 'dark' } })

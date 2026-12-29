@@ -1,3 +1,8 @@
+/* Takes all the space there is, so the table can measure it. */
+.wa11y-table-space {
+  width: 100%;
+}
+
 .wa11y-table {
   position: relative;
   color: var(--wa11y-text-primary);
@@ -13,8 +18,10 @@
   outline-offset: calc(-1 * var(--wa11y-focus-width));
 }
 
+/* Each column takes the space its content needs. If they do not fit, the table scrolls. */
 .wa11y-table table {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   font-size: var(--wa11y-font-size-body);
@@ -26,7 +33,15 @@
   text-align: start;
 }
 
+/* The name stays in view when the table scrolls. */
+.wa11y-table caption > span {
+  position: sticky;
+  inset-inline-start: 0;
+}
+
 .wa11y-table :is(td, th) {
+  /* Only longer text, such as a description, uses more than one line. */
+  max-width: 20rem;
   height: var(--wa11y-spacing-64);
   padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
   border-block-end: var(--wa11y-border-default) solid var(--wa11y-border-subtle);
@@ -37,8 +52,14 @@
 
 .wa11y-table .wa11y-table-check {
   position: relative;
-  width: 52px;
-  padding: var(--wa11y-spacing-4) var(--wa11y-spacing-8);
+  width: 54px;
+  padding: var(--wa11y-spacing-4) 0;
+  padding-inline-start: 10px;
+}
+
+/* Words never break in the middle. */
+.wa11y-table :is(td, th) * {
+  overflow-wrap: normal;
 }
 
 /* Header */
