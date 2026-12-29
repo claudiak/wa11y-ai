@@ -1,0 +1,141 @@
+.wa11y-file-upload {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wa11y-spacing-8);
+  width: 100%;
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-file-upload-label {
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  overflow-wrap: anywhere;
+}
+
+.wa11y-file-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  padding: var(--wa11y-spacing-24);
+  border: var(--wa11y-border-strong) dashed var(--wa11y-border-control);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-default);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  text-align: center;
+}
+
+.wa11y-file-upload[data-status='error'] > .wa11y-file-upload-zone {
+  border-color: var(--wa11y-destructive-text);
+}
+
+/* The line is solid and the text changes too, so color is never the only sign. */
+.wa11y-file-upload > .wa11y-file-upload-zone[data-drag-over] {
+  border-color: var(--wa11y-action-text);
+  border-style: solid;
+  background: var(--wa11y-action-subtle);
+}
+
+.wa11y-file-upload-zone[data-drag-over] > svg {
+  color: var(--wa11y-action-text);
+}
+
+.wa11y-file-upload-errors,
+.wa11y-file-upload-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wa11y-spacing-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wa11y-file-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--wa11y-spacing-8);
+  padding: var(--wa11y-spacing-12);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-default);
+}
+
+.wa11y-file-item[data-status='error'] {
+  border-color: var(--wa11y-destructive-text);
+}
+
+.wa11y-file-item-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--wa11y-spacing-4) var(--wa11y-spacing-12);
+}
+
+.wa11y-file-item-type {
+  display: grid;
+  flex: none;
+  place-content: center;
+  min-width: var(--wa11y-target-minimum);
+  min-height: var(--wa11y-target-minimum);
+  padding: var(--wa11y-spacing-4) var(--wa11y-spacing-8);
+  border-radius: var(--wa11y-radius-4);
+  background: var(--wa11y-neutral-subtle-pressed);
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+/* On small screens the buttons go to a new line before the name gets too narrow. */
+.wa11y-file-item-text {
+  display: grid;
+  flex: 1 1 120px;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wa11y-file-item-name {
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-file-item-size {
+  margin: 0;
+  color: var(--wa11y-text-secondary);
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+.wa11y-file-item-actions {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+.wa11y-file-item-progress {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--wa11y-radius-full);
+  background: var(--wa11y-neutral-subtle-pressed);
+}
+
+.wa11y-file-item-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--wa11y-action-solid);
+}
+
+/* High contrast modes remove backgrounds, so the bar needs an outline and a system color. */
+@media (forced-colors: active) {
+  .wa11y-file-item-progress {
+    outline: 1px solid CanvasText;
+  }
+
+  .wa11y-file-item-progress > span {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

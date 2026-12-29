@@ -3,7 +3,7 @@ import { Icon } from '../Icon/Icon'
 
 interface FieldMessageProps {
   /** The field points to this id with aria-describedby. */
-  id: string
+  id?: string
   status?: 'error' | 'success'
   children: ReactNode
 }

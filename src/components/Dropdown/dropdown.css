@@ -76,22 +76,34 @@
   rotate: 180deg;
 }
 
-.wa11y-dropdown-list {
+.wa11y-dropdown-panel {
   position: absolute;
   z-index: 1;
   inset-block-start: calc(100% + var(--wa11y-spacing-8));
   inset-inline: 0;
-  max-height: 320px;
+  display: grid;
+  gap: var(--wa11y-spacing-8);
   padding: var(--wa11y-spacing-8);
-  overflow: auto;
   border: var(--wa11y-border-default) solid var(--wa11y-border-control);
   border-radius: var(--wa11y-radius-8);
   background: var(--wa11y-surface-raised);
   box-shadow: var(--wa11y-elevation-2);
 }
 
-.wa11y-dropdown-list[data-side='top'] {
+.wa11y-dropdown-panel[data-side='top'] {
   inset-block: auto calc(100% + var(--wa11y-spacing-8));
+}
+
+.wa11y-dropdown-options {
+  max-height: 304px;
+  overflow: auto;
+}
+
+.wa11y-dropdown-empty {
+  margin: 0;
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
 }
 
 .wa11y-dropdown-option {
@@ -107,16 +119,34 @@
   cursor: pointer;
 }
 
-.wa11y-dropdown-option > span {
+.wa11y-dropdown-option-label {
   flex: 1;
 }
 
-.wa11y-dropdown-option[aria-selected='true'] {
+/* One choice: a check mark and a background. More than one: a check box. */
+.wa11y-dropdown-option[aria-selected='true']:not(:has(> .wa11y-dropdown-box)) {
   background: var(--wa11y-neutral-subtle);
 }
 
+.wa11y-dropdown-box {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: var(--wa11y-checkbox-box-size);
+  height: var(--wa11y-checkbox-box-size);
+  border: var(--wa11y-border-strong) solid var(--wa11y-text-primary);
+  border-radius: var(--wa11y-checkbox-radius);
+  background: var(--wa11y-surface-default);
+}
+
+.wa11y-dropdown-option[aria-selected='true'] > .wa11y-dropdown-box {
+  border-color: var(--wa11y-neutral-solid);
+  background: var(--wa11y-neutral-solid);
+  color: var(--wa11y-surface-default);
+}
+
 @media (hover: hover) {
-  .wa11y-dropdown-option:hover {
+  .wa11y-dropdown .wa11y-dropdown-option:hover {
     background: var(--wa11y-neutral-subtle-pressed);
   }
 }

@@ -11,6 +11,8 @@ export {
   type ErrorSummaryProps,
   type FormError,
 } from './components/ErrorSummary/ErrorSummary'
+export { FileItem, type FileItemProps } from './components/FileUpload/FileItem'
+export { FileUpload, type FileUploadProps } from './components/FileUpload/FileUpload'
 export { Icon, type IconProps } from './components/Icon/Icon'
 export type { IconName } from './components/Icon/icon-paths'
 export { IconButton, type IconButtonProps } from './components/IconButton/IconButton'
