@@ -4,7 +4,7 @@
 
 An open source, accessibility-first design system for people and AI tools. In the design kit, every component comes with notes for keyboard, screen reader and contrast, so accessibility is part of the design from the start.
 
-[See the components in Storybook](https://storybook.wa11y.io/) · [Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
+[See the components in Storybook](https://storybook.wa11y.io/) · [Test them all in one page](https://storybook.wa11y.io/kitchen-sink/) · [Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
 
 ## Current state
 
@@ -19,6 +19,12 @@ An open source, accessibility-first design system for people and AI tools. In th
 
 **What hasn't been tested yet:** screen readers. A person still has to test every component with one.
 
+## Help us test
+
+The [Kitchen Sink](https://storybook.wa11y.io/kitchen-sink/) is a demo dashboard that uses every component, with example data. Try it with your keyboard, your screen reader, zoom, or only your eyes. The list at the end of the page says where each component is, and what to try.
+
+Found a problem? [Open an issue](https://github.com/claudiak/wa11y-ai/issues/new), and tell us which component it is, what happened, and what you used, such as "VoiceOver with Safari on a Mac". Issues are public, so please don't add private information.
+
 ## Built in code so far
 
 - **Foundations:** colors, typography, layout and icons
@@ -28,6 +34,7 @@ An open source, accessibility-first design system for people and AI tools. In th
 - **Forms:** Checkbox, Dropdown, Error Summary, File Upload, Radio, Requirements, Switch, Text Area and Text Field
 - **AI:** AI Helper (Ally), AI Status, AI Label, Chat Message, Prompt Field and AI Suggestion. Adding files and voice are ready as a design: your app does the upload and turns speech into text
 - **Recipes:** form errors, sign in, delete something safely, load content, search and filter a list, and ask an AI
+- **Kitchen Sink:** one dashboard with every component working together
 - **Templates:** a full page for each user profile, for desktop and mobile
 
 ## What's inside the design kit
@@ -88,7 +95,7 @@ npm install
 npm run storybook
 ```
 
-Then open http://localhost:6006.
+Then open http://localhost:6006. For only the Kitchen Sink, use `npm run dev`.
 
 ## Feedback
 

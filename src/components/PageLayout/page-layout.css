@@ -60,10 +60,15 @@
   justify-items: start;
 }
 
-.wa11y-page-title > div {
+.wa11y-page-title > div:first-child {
   display: grid;
   gap: var(--wa11y-spacing-4);
   min-width: 0;
+}
+
+/* Very large text on a phone: a long word breaks sooner than it leaves the screen. */
+.wa11y-page-title h1 {
+  overflow-wrap: anywhere;
 }
 
 .wa11y-page-title p {

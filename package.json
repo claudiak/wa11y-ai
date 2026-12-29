@@ -15,6 +15,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "build-kitchen-sink": "vite build --base ./ --outDir storybook-static/kitchen-sink",
     "tokens": "node scripts/build-tokens.mjs",
     "check:contrast": "node scripts/check-contrast.mjs"
   },

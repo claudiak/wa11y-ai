@@ -33,6 +33,8 @@ jobs:
       - name: Test every story, with accessibility checks
         run: npx vitest run --project=storybook
       - run: npm run build-storybook
+      # The same page as in Storybook, alone, at /kitchen-sink/
+      - run: npm run build-kitchen-sink
       - uses: actions/upload-pages-artifact@v5
         with:
           path: storybook-static

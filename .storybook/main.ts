@@ -19,6 +19,7 @@ export default defineMain({
     {
       method: 'alphabetical',
       order: [
+        'Kitchen Sink',
         'Foundations',
         ['Colors', 'Typography', 'Layout'],
         'Recipes',
