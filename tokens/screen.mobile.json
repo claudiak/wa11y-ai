@@ -1,0 +1,44 @@
+{
+  "screen": {
+    "display-font-size": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Size of display text. Mobile is for screens under 600px wide"
+    },
+    "display-line-height": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Line height of display text. Mobile is for screens under 600px wide"
+    },
+    "display-sm-font-size": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Size of display-sm text. Mobile is for screens under 600px wide"
+    },
+    "display-sm-line-height": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Line height of display-sm text. Mobile is for screens under 600px wide"
+    },
+    "h1-font-size": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Size of h1 text. Mobile is for screens under 600px wide"
+    },
+    "h1-line-height": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Line height of h1 text. Mobile is for screens under 600px wide"
+    },
+    "h2-font-size": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Size of h2 text. Mobile is for screens under 600px wide"
+    },
+    "h2-line-height": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Line height of h2 text. Mobile is for screens under 600px wide"
+    }
+  }
+}

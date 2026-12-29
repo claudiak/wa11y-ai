@@ -1,0 +1,128 @@
+{
+  "font-family": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": "Fraunces",
+      "$description": "Hero text and H1 only. Not for smaller headings, where thin strokes are harder to read"
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": "Atkinson Hyperlegible Next",
+      "$description": "Everything else: H2 and smaller headings, text, labels and buttons"
+    }
+  },
+  "font-size": {
+    "display": {
+      "$type": "dimension",
+      "$value": "{screen.display-font-size}",
+      "$description": "Size of display text"
+    },
+    "display-sm": {
+      "$type": "dimension",
+      "$value": "{screen.display-sm-font-size}",
+      "$description": "Size of display-sm text"
+    },
+    "h1": {
+      "$type": "dimension",
+      "$value": "{screen.h1-font-size}",
+      "$description": "Size of h1 text"
+    },
+    "h2": {
+      "$type": "dimension",
+      "$value": "{screen.h2-font-size}",
+      "$description": "Size of h2 text"
+    },
+    "h3": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Size of h3 text"
+    },
+    "h4": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Size of h4 text"
+    },
+    "body-lg": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Size of body-lg text"
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Size of body text"
+    },
+    "body-sm": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "Size of body-sm text"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Size of label text"
+    },
+    "label-sm": {
+      "$type": "dimension",
+      "$value": "14px",
+      "$description": "Size of label-sm text"
+    }
+  },
+  "line-height": {
+    "display": {
+      "$type": "dimension",
+      "$value": "{screen.display-line-height}",
+      "$description": "Line height of display text"
+    },
+    "display-sm": {
+      "$type": "dimension",
+      "$value": "{screen.display-sm-line-height}",
+      "$description": "Line height of display-sm text"
+    },
+    "h1": {
+      "$type": "dimension",
+      "$value": "{screen.h1-line-height}",
+      "$description": "Line height of h1 text"
+    },
+    "h2": {
+      "$type": "dimension",
+      "$value": "{screen.h2-line-height}",
+      "$description": "Line height of h2 text"
+    },
+    "h3": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Line height of h3 text"
+    },
+    "h4": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Line height of h4 text"
+    },
+    "body-lg": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Line height of body-lg text"
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Line height of body text"
+    },
+    "body-sm": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Line height of body-sm text"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Line height of label text"
+    },
+    "label-sm": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Line height of label-sm text"
+    }
+  }
+}

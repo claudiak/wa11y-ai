@@ -1,0 +1,407 @@
+{
+  "surface": {
+    "default": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Page and field background"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{neutral.900}",
+      "$description": "Dialogs, menus and cards"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{neutral.800}",
+      "$description": "Quiet areas, footers and hover on neutral items"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{neutral.800}",
+      "$description": "Warm brand background"
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "#000000bf",
+      "$description": "Dims the page behind a dialog"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{neutral.50}",
+      "$description": "Main text"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{neutral.300}",
+      "$description": "Supporting text and placeholders, 4.5:1 or more"
+    }
+  },
+  "border": {
+    "control": {
+      "$type": "color",
+      "$value": "{neutral.300}",
+      "$description": "Outline of fields and checkboxes, 3:1 or more"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{neutral.700}",
+      "$description": "Decorative dividers only, never the edge of a control"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "{neutral.0}",
+      "$description": "Focus ring for every interactive component"
+    }
+  },
+  "profile-public": {
+    "solid": {
+      "$type": "color",
+      "$value": "{rose.300}",
+      "$description": "Filled background (public)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{rose.100}",
+      "$description": "Filled background on hover (public)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{rose.50}",
+      "$description": "Filled background when pressed (public)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (public)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{rose.100}",
+      "$description": "Text, icon or outline in this color (public)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{rose.900}",
+      "$description": "Quiet tinted background, used for hover (public)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{rose.800}",
+      "$description": "Quiet tinted background when pressed (public)"
+    }
+  },
+  "profile-logged-in": {
+    "solid": {
+      "$type": "color",
+      "$value": "{indigo.300}",
+      "$description": "Filled background (logged in)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{indigo.100}",
+      "$description": "Filled background on hover (logged in)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{indigo.50}",
+      "$description": "Filled background when pressed (logged in)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (logged in)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{indigo.100}",
+      "$description": "Text, icon or outline in this color (logged in)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{indigo.900}",
+      "$description": "Quiet tinted background, used for hover (logged in)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{indigo.800}",
+      "$description": "Quiet tinted background when pressed (logged in)"
+    }
+  },
+  "profile-admin": {
+    "solid": {
+      "$type": "color",
+      "$value": "{olive.300}",
+      "$description": "Filled background (admin)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{olive.100}",
+      "$description": "Filled background on hover (admin)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{olive.50}",
+      "$description": "Filled background when pressed (admin)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (admin)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{olive.100}",
+      "$description": "Text, icon or outline in this color (admin)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{olive.900}",
+      "$description": "Quiet tinted background, used for hover (admin)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{olive.800}",
+      "$description": "Quiet tinted background when pressed (admin)"
+    }
+  },
+  "neutral": {
+    "solid": {
+      "$type": "color",
+      "$value": "{neutral.200}",
+      "$description": "Filled background (neutral)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{neutral.50}",
+      "$description": "Filled background on hover (neutral)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{neutral.0}",
+      "$description": "Filled background when pressed (neutral)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (neutral)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{neutral.50}",
+      "$description": "Text, icon or outline in this color (neutral)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{neutral.800}",
+      "$description": "Quiet tinted background, used for hover (neutral)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{neutral.700}",
+      "$description": "Quiet tinted background when pressed (neutral)"
+    }
+  },
+  "action": {
+    "solid": {
+      "$type": "color",
+      "$value": "{blue.300}",
+      "$description": "Filled background (action)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{blue.100}",
+      "$description": "Filled background on hover (action)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{blue.50}",
+      "$description": "Filled background when pressed (action)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (action)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{blue.100}",
+      "$description": "Text, icon or outline in this color (action)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{blue.900}",
+      "$description": "Quiet tinted background, used for hover (action)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{blue.800}",
+      "$description": "Quiet tinted background when pressed (action)"
+    }
+  },
+  "success": {
+    "solid": {
+      "$type": "color",
+      "$value": "{green.300}",
+      "$description": "Filled background (success)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{green.100}",
+      "$description": "Filled background on hover (success)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{green.50}",
+      "$description": "Filled background when pressed (success)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (success)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{green.100}",
+      "$description": "Text, icon or outline in this color (success)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{green.900}",
+      "$description": "Quiet tinted background, used for hover (success)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{green.800}",
+      "$description": "Quiet tinted background when pressed (success)"
+    }
+  },
+  "warning": {
+    "solid": {
+      "$type": "color",
+      "$value": "{amber.300}",
+      "$description": "Filled background (warning)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{amber.100}",
+      "$description": "Filled background on hover (warning)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{amber.50}",
+      "$description": "Filled background when pressed (warning)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (warning)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{amber.100}",
+      "$description": "Text, icon or outline in this color (warning)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{amber.900}",
+      "$description": "Quiet tinted background, used for hover (warning)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{amber.800}",
+      "$description": "Quiet tinted background when pressed (warning)"
+    }
+  },
+  "destructive": {
+    "solid": {
+      "$type": "color",
+      "$value": "{red.300}",
+      "$description": "Filled background (destructive)"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{red.100}",
+      "$description": "Filled background on hover (destructive)"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{red.50}",
+      "$description": "Filled background when pressed (destructive)"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{neutral.950}",
+      "$description": "Text and icons on a filled background (destructive)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{red.100}",
+      "$description": "Text, icon or outline in this color (destructive)"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{red.900}",
+      "$description": "Quiet tinted background, used for hover (destructive)"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{red.800}",
+      "$description": "Quiet tinted background when pressed (destructive)"
+    }
+  },
+  "table": {
+    "header": {
+      "$type": "color",
+      "$value": "{neutral.700}",
+      "$description": "Table header row"
+    },
+    "header-hover": {
+      "$type": "color",
+      "$value": "{neutral.650}",
+      "$description": "Sortable header cell on hover"
+    },
+    "header-pressed": {
+      "$type": "color",
+      "$value": "{neutral.600}",
+      "$description": "Sortable header cell when pressed"
+    },
+    "stripe": {
+      "$type": "color",
+      "$value": "{neutral.900}",
+      "$description": "Every second row, always lighter than the header"
+    }
+  },
+  "skeleton": {
+    "fill": {
+      "$type": "color",
+      "$value": "{neutral.700}",
+      "$description": "Shapes that stand in for content while it loads"
+    }
+  },
+  "floating-menu": {
+    "background": {
+      "$type": "color",
+      "$value": "{neutral.800}",
+      "$description": "Background of the Floating Menu. Lighter than the page in dark mode, so the menu stands apart"
+    },
+    "item-hover": {
+      "$type": "color",
+      "$value": "{neutral.700}",
+      "$description": "Background of a Floating Menu Item on hover"
+    }
+  },
+  "logo": {
+    "show-default": {
+      "$type": "boolean",
+      "$value": false
+    },
+    "show-inverse": {
+      "$type": "boolean",
+      "$value": true
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "solid": {
+      "$type": "color",
+      "$value": "{profile-logged-in.solid}",
+      "$description": "Filled background for the current user profile"
+    },
+    "solid-hover": {
+      "$type": "color",
+      "$value": "{profile-logged-in.solid-hover}",
+      "$description": "Filled background on hover for the current user profile"
+    },
+    "solid-pressed": {
+      "$type": "color",
+      "$value": "{profile-logged-in.solid-pressed}",
+      "$description": "Filled background when pressed for the current user profile"
+    },
+    "on-solid": {
+      "$type": "color",
+      "$value": "{profile-logged-in.on-solid}",
+      "$description": "Text and icons on a filled background for the current user profile"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{profile-logged-in.text}",
+      "$description": "Text, icon or outline in this color for the current user profile"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{profile-logged-in.subtle}",
+      "$description": "Quiet tinted background, used for hover for the current user profile"
+    },
+    "subtle-pressed": {
+      "$type": "color",
+      "$value": "{profile-logged-in.subtle-pressed}",
+      "$description": "Quiet tinted background when pressed for the current user profile"
+    }
+  }
+}

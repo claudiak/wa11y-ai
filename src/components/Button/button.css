@@ -1,0 +1,145 @@
+/*
+  Button and Icon Button. Without React:
+  <button type="button" class="wa11y-button" data-status="action" data-type="primary">Save</button>
+  <button type="button" class="wa11y-button wa11y-icon-button" data-type="ghost" aria-label="Close dialog">…</button>
+*/
+
+/* Status. User Profile is the default, and follows data-profile. */
+.wa11y-button {
+  --_solid: var(--wa11y-profile-solid);
+  --_solid-hover: var(--wa11y-profile-solid-hover);
+  --_solid-pressed: var(--wa11y-profile-solid-pressed);
+  --_on-solid: var(--wa11y-profile-on-solid);
+  --_text: var(--wa11y-profile-text);
+  --_subtle: var(--wa11y-profile-subtle);
+  --_subtle-pressed: var(--wa11y-profile-subtle-pressed);
+}
+
+.wa11y-button[data-status='action'] {
+  --_solid: var(--wa11y-action-solid);
+  --_solid-hover: var(--wa11y-action-solid-hover);
+  --_solid-pressed: var(--wa11y-action-solid-pressed);
+  --_on-solid: var(--wa11y-action-on-solid);
+  --_text: var(--wa11y-action-text);
+  --_subtle: var(--wa11y-action-subtle);
+  --_subtle-pressed: var(--wa11y-action-subtle-pressed);
+}
+
+.wa11y-button[data-status='success'] {
+  --_solid: var(--wa11y-success-solid);
+  --_solid-hover: var(--wa11y-success-solid-hover);
+  --_solid-pressed: var(--wa11y-success-solid-pressed);
+  --_on-solid: var(--wa11y-success-on-solid);
+  --_text: var(--wa11y-success-text);
+  --_subtle: var(--wa11y-success-subtle);
+  --_subtle-pressed: var(--wa11y-success-subtle-pressed);
+}
+
+.wa11y-button[data-status='warning'] {
+  --_solid: var(--wa11y-warning-solid);
+  --_solid-hover: var(--wa11y-warning-solid-hover);
+  --_solid-pressed: var(--wa11y-warning-solid-pressed);
+  --_on-solid: var(--wa11y-warning-on-solid);
+  --_text: var(--wa11y-warning-text);
+  --_subtle: var(--wa11y-warning-subtle);
+  --_subtle-pressed: var(--wa11y-warning-subtle-pressed);
+}
+
+.wa11y-button[data-status='destructive'] {
+  --_solid: var(--wa11y-destructive-solid);
+  --_solid-hover: var(--wa11y-destructive-solid-hover);
+  --_solid-pressed: var(--wa11y-destructive-solid-pressed);
+  --_on-solid: var(--wa11y-destructive-on-solid);
+  --_text: var(--wa11y-destructive-text);
+  --_subtle: var(--wa11y-destructive-subtle);
+  --_subtle-pressed: var(--wa11y-destructive-subtle-pressed);
+}
+
+.wa11y-button[data-status='neutral'] {
+  --_solid: var(--wa11y-neutral-solid);
+  --_solid-hover: var(--wa11y-neutral-solid-hover);
+  --_solid-pressed: var(--wa11y-neutral-solid-pressed);
+  --_on-solid: var(--wa11y-neutral-on-solid);
+  --_text: var(--wa11y-neutral-text);
+  --_subtle: var(--wa11y-neutral-subtle);
+  --_subtle-pressed: var(--wa11y-neutral-subtle-pressed);
+}
+
+/* Type. Primary is the default. */
+.wa11y-button {
+  --_background: var(--_solid);
+  --_background-hover: var(--_solid-hover);
+  --_background-pressed: var(--_solid-pressed);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--wa11y-spacing-8);
+  min-width: var(--wa11y-target-minimum);
+  max-width: 100%;
+  min-height: var(--wa11y-button-min-height);
+  margin: 0;
+  padding: var(--wa11y-spacing-8) var(--wa11y-button-padding-inline);
+  border: 0;
+  border-radius: var(--wa11y-button-radius);
+  background: var(--_background);
+  color: var(--_on-solid);
+  font-family: var(--wa11y-font-family-body);
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wa11y-button[data-type='secondary'],
+.wa11y-button[data-type='ghost'] {
+  --_background-hover: var(--_subtle);
+  --_background-pressed: var(--_subtle-pressed);
+}
+
+.wa11y-button[data-type='secondary'] {
+  --_background: var(--wa11y-surface-default);
+
+  border: var(--wa11y-border-default) solid var(--_text);
+  color: var(--_text);
+}
+
+.wa11y-button[data-type='ghost'] {
+  --_background: transparent;
+
+  color: var(--wa11y-text-primary);
+}
+
+.wa11y-icon-button {
+  flex: none;
+  width: var(--wa11y-target-minimum);
+  padding: 0;
+}
+
+/* States. A loading button keeps its default look, because presses do nothing. */
+@media (hover: hover) {
+  .wa11y-button:hover:not([data-loading]) {
+    background: var(--_background-hover);
+  }
+}
+
+.wa11y-button:active:not([data-loading]) {
+  background: var(--_background-pressed);
+}
+
+.wa11y-button[data-loading] {
+  cursor: progress;
+}
+
+.wa11y-button > svg {
+  flex: none;
+}
+
+/* High contrast modes remove backgrounds, so every button needs an edge. */
+@media (forced-colors: active) {
+  .wa11y-button {
+    border: var(--wa11y-border-default) solid ButtonText;
+  }
+}

@@ -1,0 +1,55 @@
+.wa11y-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa11y-spacing-4);
+  width: 256px;
+  max-width: 100%;
+  padding: var(--wa11y-spacing-8);
+  border: var(--wa11y-border-default) solid var(--wa11y-border-control);
+  border-radius: var(--wa11y-radius-8);
+  background: var(--wa11y-surface-raised);
+  box-shadow: var(--wa11y-elevation-2);
+}
+
+.wa11y-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--wa11y-spacing-12);
+  width: 100%;
+  min-height: var(--wa11y-target-minimum);
+  margin: 0;
+  padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
+  border: 0;
+  border-radius: var(--wa11y-radius-4);
+  background: transparent;
+  color: var(--wa11y-text-primary);
+  font-family: var(--wa11y-font-family-body);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.wa11y-menu-item > span {
+  flex: 1;
+}
+
+.wa11y-menu-item > svg {
+  flex: none;
+}
+
+/* The ring sits inside the item, so the edge of the menu never hides it. */
+.wa11y-menu-item:focus-visible {
+  outline-offset: calc(-1 * var(--wa11y-focus-width));
+}
+
+@media (hover: hover) {
+  .wa11y-menu-item:hover {
+    background: var(--wa11y-neutral-subtle);
+  }
+}
+
+.wa11y-menu-item:active {
+  background: var(--wa11y-neutral-subtle-pressed);
+}

@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* data-theme repeats these, so a light area can sit inside a dark page. */
+body,
+[data-theme] {
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+}
+
+body {
+  font-family: var(--wa11y-font-family-body);
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+  overflow-wrap: break-word;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Text styles. Use a class when the look and the heading level differ. */
+h1,
+h2,
+h3,
+h4,
+.wa11y-display,
+.wa11y-display-sm,
+.wa11y-h1,
+.wa11y-h2,
+.wa11y-h3,
+.wa11y-h4 {
+  margin: 0;
+  font-family: var(--wa11y-font-family-body);
+  font-weight: 700;
+}
+
+/* Fraunces is for hero text and H1 only. */
+h1,
+.wa11y-display,
+.wa11y-display-sm,
+.wa11y-h1 {
+  font-family: var(--wa11y-font-family-display);
+  font-variation-settings: 'SOFT' 0, 'WONK' 1;
+}
+
+h1,
+.wa11y-h1 {
+  font-size: var(--wa11y-font-size-h1);
+  line-height: var(--wa11y-line-height-h1);
+}
+
+h2,
+.wa11y-h2 {
+  font-size: var(--wa11y-font-size-h2);
+  line-height: var(--wa11y-line-height-h2);
+}
+
+h3,
+.wa11y-h3 {
+  font-size: var(--wa11y-font-size-h3);
+  line-height: var(--wa11y-line-height-h3);
+}
+
+h4,
+.wa11y-h4 {
+  font-size: var(--wa11y-font-size-h4);
+  line-height: var(--wa11y-line-height-h4);
+}
+
+.wa11y-display {
+  font-size: var(--wa11y-font-size-display);
+  line-height: var(--wa11y-line-height-display);
+}
+
+.wa11y-display-sm {
+  font-size: var(--wa11y-font-size-display-sm);
+  line-height: var(--wa11y-line-height-display-sm);
+}
+
+.wa11y-body-lg {
+  font-size: var(--wa11y-font-size-body-lg);
+  line-height: var(--wa11y-line-height-body-lg);
+}
+
+.wa11y-body {
+  font-size: var(--wa11y-font-size-body);
+  line-height: var(--wa11y-line-height-body);
+}
+
+.wa11y-body-sm {
+  font-size: var(--wa11y-font-size-body-sm);
+  line-height: var(--wa11y-line-height-body-sm);
+}
+
+.wa11y-label {
+  font-size: var(--wa11y-font-size-label);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label);
+}
+
+.wa11y-label-sm {
+  font-size: var(--wa11y-font-size-label-sm);
+  font-weight: 600;
+  line-height: var(--wa11y-line-height-label-sm);
+}
+
+/* One focus ring for every control. */
+:focus-visible {
+  outline: var(--wa11y-focus-width) solid var(--wa11y-focus-ring);
+  outline-offset: var(--wa11y-focus-offset);
+}
+
+/* Read by screen readers, not shown on screen. */
+.wa11y-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes wa11y-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.wa11y-spinner {
+  animation: wa11y-spin 1s linear infinite;
+}
+
+/* With reduced motion on, nothing moves. The text says what is happening. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "button": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{target.minimum}",
+      "$description": "Button height"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Button corner"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{spacing.16}",
+      "$description": "Space on the left and right of a button label"
+    }
+  },
+  "field": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "{spacing.48}",
+      "$description": "Text field height"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Text field corner"
+    }
+  },
+  "checkbox": {
+    "box-size": {
+      "$type": "dimension",
+      "$value": "{icon.24}",
+      "$description": "Visible checkbox square. The target around it is 44px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Checkbox corner"
+    }
+  },
+  "dialog": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "Dialog corner"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{spacing.24}",
+      "$description": "Space inside a dialog"
+    }
+  },
+  "radio": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{icon.24}",
+      "$description": "Visible radio circle. The target around it is 44px"
+    },
+    "dot-size": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Dot inside a selected radio"
+    }
+  },
+  "switch": {
+    "track-width": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$description": "Switch width"
+    },
+    "track-height": {
+      "$type": "dimension",
+      "$value": "{icon.32}",
+      "$description": "Switch height. The target around it is 44px"
+    },
+    "thumb-size": {
+      "$type": "dimension",
+      "$value": "{icon.24}",
+      "$description": "Moving circle inside a switch"
+    }
+  },
+  "text-area": {
+    "min-height": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Starting height of a text area, about 4 lines. It can grow"
+    }
+  },
+  "alert": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Corners of an alert"
+    }
+  },
+  "badge": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Corners of a badge. Fully round, so it does not look like a button or a chip"
+    }
+  },
+  "chip": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Corners of a chip. Squarer than a badge"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Visible height of a chip. The target around it is 44px"
+    }
+  },
+  "progress": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{spacing.8}",
+      "$description": "Height of a progress bar"
+    }
+  },
+  "tab": {
+    "indicator": {
+      "$type": "dimension",
+      "$value": "3px",
+      "$description": "Bar under the selected tab and the current page"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Top corners of a tab. The bottom corners stay square, so the tab sits on its line"
+    }
+  },
+  "step": {
+    "marker-size": {
+      "$type": "dimension",
+      "$value": "{icon.32}",
+      "$description": "Circle with the number or icon of a step"
+    }
+  }
+}

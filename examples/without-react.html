@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wA11y without React</title>
+    <link rel="stylesheet" href="../src/styles/global.css" />
+  </head>
+  <!-- Try data-theme="dark" on <html>, or another data-profile here. -->
+  <body data-profile="logged-in" style="padding: 24px">
+    <main style="display: grid; gap: 24px; justify-items: start">
+      <h1>wA11y without React</h1>
+      <p style="margin: 0">This page loads global.css and nothing else.</p>
+      <button type="button" class="wa11y-button">Create account</button>
+      <button type="button" class="wa11y-button" data-type="secondary">Learn more</button>
+      <button type="button" class="wa11y-button" data-status="destructive">Delete file</button>
+      <button type="button" class="wa11y-button wa11y-icon-button" data-type="ghost" aria-label="Close message">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" />
+        </svg>
+      </button>
+    </main>
+  </body>
+</html>

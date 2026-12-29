@@ -1,0 +1,11 @@
+/*
+  wA11y UI Kit 3.0
+  Load this one file, once per page. It works with or without React:
+  <link rel="stylesheet" href="…/src/styles/global.css" />
+*/
+@import url('./fonts.css');
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('../components/Button/button.css');
+@import url('../components/SplitButton/split-button.css');
+@import url('../components/Menu/menu.css');

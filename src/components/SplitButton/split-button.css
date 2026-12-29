@@ -1,0 +1,43 @@
+.wa11y-split-button {
+  position: relative;
+  display: inline-flex;
+  gap: var(--wa11y-spacing-2);
+  max-width: 100%;
+}
+
+.wa11y-split-button > .wa11y-button:first-child {
+  min-width: 0;
+  border-start-end-radius: var(--wa11y-radius-4);
+  border-end-end-radius: var(--wa11y-radius-4);
+}
+
+.wa11y-split-button > .wa11y-icon-button {
+  border-start-start-radius: var(--wa11y-radius-4);
+  border-end-start-radius: var(--wa11y-radius-4);
+}
+
+/* Open: the arrow flips, so color is not the only sign. */
+.wa11y-split-button > [aria-expanded='true']:not(:active) {
+  background: var(--_background-pressed);
+}
+
+.wa11y-split-button > [aria-expanded='true'] > svg {
+  rotate: 180deg;
+}
+
+.wa11y-split-button > .wa11y-menu {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + var(--wa11y-spacing-8));
+  inset-inline-start: 0;
+  max-width: calc(100vw - 2 * var(--wa11y-spacing-16));
+}
+
+/* Near the edge of the screen, the menu lines up with the other side. */
+.wa11y-split-button > .wa11y-menu[data-align='end'] {
+  inset-inline: auto 0;
+}
+
+.wa11y-split-button > .wa11y-menu[data-side='top'] {
+  inset-block: auto calc(100% + var(--wa11y-spacing-8));
+}
