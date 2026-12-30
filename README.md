@@ -15,9 +15,9 @@ An open source, accessibility-first design system for people and AI tools. In th
 | [Storybook](https://storybook.wa11y.io/) | Online. Shows the components, recipes and page templates, in light and dark mode |
 | [AI skills](#use-with-ai) | Version 3.0.0. Tried on small examples only |
 
-**What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks, and the keyboard was tested in Chromium with scripts.
+**What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks.
 
-**What hasn't been tested yet:** screen readers. A person still has to test every component with one.
+It was tested manually with VoiceOver and keyboard, but if you find any problems, please [let us know](https://github.com/claudiak/wa11y-ai/issues)!
 
 ## Help us test
 

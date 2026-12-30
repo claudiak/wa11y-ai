@@ -108,9 +108,11 @@ export function KitchenSink({ theme = 'light', profile: firstProfile = 'public' 
       >
         <p style={{ ...narrow, margin: 0 }}>
           This is a demo to test every wA11y component. The people and numbers are examples, nothing is saved or sent,
-          and the answers of Ally are written before, not by a real AI. See <Link href="#test-list">what to test</Link>,
-          or{' '}
-          <Link href="https://github.com/claudiak/wa11y-ai/issues/new" opensInNewTab>tell us about a problem</Link>.
+          and the answers of Ally are written before, not by a real AI. See <Link href="#test-list">what to test</Link>.
+        </p>
+        <p style={{ ...narrow, margin: 0 }}>
+          It was tested manually with VoiceOver and keyboard, but if you find any problems, please{' '}
+          <Link href="https://github.com/claudiak/wa11y-ai/issues/new" opensInNewTab>let us know</Link>!
         </p>
         <Alert status="success" title={added || 'Course added'} open={added !== ''} onClose={() => setAdded('')} />
         <Alert
