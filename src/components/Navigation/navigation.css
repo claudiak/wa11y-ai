@@ -85,7 +85,7 @@
   min-width: var(--wa11y-target-minimum);
   min-height: var(--wa11y-target-minimum);
   padding: var(--wa11y-spacing-8) var(--wa11y-spacing-12);
-  border-radius: var(--wa11y-radius-4);
+  border-radius: var(--wa11y-radius-8);
   color: var(--wa11y-text-primary);
   font-size: var(--wa11y-font-size-label);
   font-weight: 600;
@@ -98,6 +98,10 @@
 .wa11y-sidebar-item[aria-current],
 .wa11y-floating-menu-item[aria-current] {
   position: relative;
+}
+
+.wa11y-header-item[aria-current] {
+  background: var(--wa11y-surface-default);
 }
 
 .wa11y-header-item[aria-current]::after {
