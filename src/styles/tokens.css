@@ -64,6 +64,7 @@
   --wa11y-brand-golden-lime: #c9d284;
   --wa11y-brand-sand: #efe6dd;
   --wa11y-brand-rose-light: #ead0d0;
+  --wa11y-brand-forest: #22543d;
 
   /* Layout */
   --wa11y-spacing-0: 0px;
@@ -190,9 +191,12 @@
   --wa11y-surface-raised: var(--wa11y-neutral-0);
   --wa11y-surface-subtle: var(--wa11y-neutral-50);
   --wa11y-surface-accent: var(--wa11y-brand-sand);
+  --wa11y-surface-brand: var(--wa11y-brand-forest);
   --wa11y-surface-backdrop: #00000099;
   --wa11y-text-primary: var(--wa11y-neutral-900);
   --wa11y-text-secondary: var(--wa11y-neutral-600);
+  --wa11y-text-on-brand: var(--wa11y-neutral-0);
+  --wa11y-text-link: var(--wa11y-indigo-600);
   --wa11y-border-control: var(--wa11y-neutral-600);
   --wa11y-border-subtle: var(--wa11y-neutral-200);
   --wa11y-focus-ring: var(--wa11y-neutral-1000);
@@ -270,9 +274,12 @@
     --wa11y-surface-raised: var(--wa11y-neutral-900);
     --wa11y-surface-subtle: var(--wa11y-neutral-800);
     --wa11y-surface-accent: var(--wa11y-neutral-800);
+    --wa11y-surface-brand: var(--wa11y-brand-forest);
     --wa11y-surface-backdrop: #000000bf;
     --wa11y-text-primary: var(--wa11y-neutral-50);
     --wa11y-text-secondary: var(--wa11y-neutral-300);
+    --wa11y-text-on-brand: var(--wa11y-neutral-0);
+    --wa11y-text-link: var(--wa11y-indigo-100);
     --wa11y-border-control: var(--wa11y-neutral-300);
     --wa11y-border-subtle: var(--wa11y-neutral-700);
     --wa11y-focus-ring: var(--wa11y-neutral-0);
@@ -350,9 +357,12 @@
   --wa11y-surface-raised: var(--wa11y-neutral-900);
   --wa11y-surface-subtle: var(--wa11y-neutral-800);
   --wa11y-surface-accent: var(--wa11y-neutral-800);
+  --wa11y-surface-brand: var(--wa11y-brand-forest);
   --wa11y-surface-backdrop: #000000bf;
   --wa11y-text-primary: var(--wa11y-neutral-50);
   --wa11y-text-secondary: var(--wa11y-neutral-300);
+  --wa11y-text-on-brand: var(--wa11y-neutral-0);
+  --wa11y-text-link: var(--wa11y-indigo-100);
   --wa11y-border-control: var(--wa11y-neutral-300);
   --wa11y-border-subtle: var(--wa11y-neutral-700);
   --wa11y-focus-ring: var(--wa11y-neutral-0);

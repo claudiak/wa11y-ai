@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+import { expect } from 'storybook/test'
 import preview from '../../.storybook/preview'
 import theme from '../../tokens/theme.light.json'
 import userProfile from '../../tokens/user-profile.public.json'
@@ -47,4 +49,31 @@ const meta = preview.meta({
 
 /** Change Theme and User Profile in the toolbar to see the colors change. */
 export const Light = meta.story()
+
+/**
+ * The focus ring is black in light mode, which is hard to see on this color. Set
+ * `--wa11y-focus-ring` to `text/on-brand` on the section, and everything inside gets a white ring.
+ */
+export const OnTheBrandColor = meta.story({
+  render: () => (
+    <section
+      style={{
+        '--wa11y-focus-ring': 'var(--wa11y-text-on-brand)',
+        padding: 24,
+        background: 'var(--wa11y-surface-brand)',
+        color: 'var(--wa11y-text-on-brand)',
+      } as CSSProperties}
+    >
+      <h2 style={{ marginBlockStart: 0 }}>Accessibility starts with design</h2>
+      <a href="#guide" style={{ color: 'inherit' }}>Read the guide</a>
+    </section>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab()
+    const link = canvas.getByRole('link')
+    await expect(link).toHaveFocus()
+    await expect(getComputedStyle(link).outlineColor).toBe('rgb(255, 255, 255)')
+  },
+})
+
 export const Dark = meta.story({ globals: { theme: 'dark' } })

@@ -264,6 +264,10 @@
     "rose-light": {
       "$type": "color",
       "$value": "#ead0d0"
+    },
+    "forest": {
+      "$type": "color",
+      "$value": "#22543d"
     }
   }
 }

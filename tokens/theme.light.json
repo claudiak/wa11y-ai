@@ -20,6 +20,11 @@
       "$value": "{brand.sand}",
       "$description": "Warm brand background"
     },
+    "brand": {
+      "$type": "color",
+      "$value": "{brand.forest}",
+      "$description": "Dark brand background, the same in light and dark. Use text/on-brand on it, and for its focus ring"
+    },
     "backdrop": {
       "$type": "color",
       "$value": "#00000099",
@@ -36,6 +41,16 @@
       "$type": "color",
       "$value": "{neutral.600}",
       "$description": "Supporting text and placeholders, 4.5:1 or more"
+    },
+    "on-brand": {
+      "$type": "color",
+      "$value": "{neutral.0}",
+      "$description": "Text, icons and focus ring on surface/brand"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{indigo.600}",
+      "$description": "Links that look the same for every user profile"
     }
   },
   "border": {

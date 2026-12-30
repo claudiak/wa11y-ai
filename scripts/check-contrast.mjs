@@ -63,7 +63,10 @@ for (const theme of ['light', 'dark']) {
     check('text/secondary', `surface/${surface}`, 4.5)
     check('focus/ring', `surface/${surface}`, 3)
     check('border/control', `surface/${surface}`, 3)
+    check('text/link', `surface/${surface}`, 4.5)
   }
+  // The focus ring on the brand color is text/on-brand, because focus/ring is black in light mode.
+  check('text/on-brand', 'surface/brand', 4.5)
 }
 
 console.log(`${count} color pairs measured, ${failures.length} below the minimum`)
