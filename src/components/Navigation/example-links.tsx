@@ -55,6 +55,18 @@ export const tools = (
   </>
 )
 
+/** For pages with no Floating Menu: the main links come first, and no page is the current one. */
+export const mobileMenuWithMainLinks = (
+  <>
+    <Sidebar
+      items={[...mainLinks, ...sidebarItems.slice(1)].map((item) => ('href' in item ? { ...item, current: false } : item))}
+      label="Main and your space"
+      canResize={false}
+    />
+    <AvatarListing name="Ada Holm" photo={photos.ada} description="Your account" size={32} href="#account" />
+  </>
+)
+
 export const mobileMenu = (
   <>
     <Sidebar items={sidebarItems} canResize={false} />

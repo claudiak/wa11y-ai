@@ -22,6 +22,12 @@ export interface PageLayoutProps {
   header: ReactNode
   /** A Sidebar, when the area has its own links. It shows from 1024px. */
   sidebar?: ReactNode
+  /**
+   * Help that stays next to the content, from 1024px. Give it a section with the class
+   * `wa11y-page-panel` and a name. On smaller screens, use a dialog with the same class,
+   * so it covers the page and Tab stays inside. See the template Help panel.
+   */
+  panel?: ReactNode
   /** Cards in a row above the content, for a dashboard. Give each one a key. */
   cards?: ReactNode[]
   /** An h2 above the cards. */
@@ -46,6 +52,7 @@ export function PageLayout({
   layout = 'one-column',
   header,
   sidebar,
+  panel,
   cards,
   cardsTitle,
   footer,
@@ -81,6 +88,7 @@ export function PageLayout({
           )}
           {children}
         </main>
+        {panel}
       </div>
       {footer}
       {hasFloatingMenu && <div id="main-menu">{floatingMenu}</div>}

@@ -89,6 +89,58 @@
   min-width: 0;
 }
 
+/* Help next to the content. It goes from the header to the footer, and its own content scrolls. */
+.wa11y-page-panel {
+  flex: none;
+  width: 26rem;
+  max-width: 45%;
+  margin-block: calc(-1 * var(--wa11y-spacing-32)) calc(-1 * var(--wa11y-spacing-48));
+  margin-inline-end: calc(-1 * var(--_side));
+  border-inline-start: var(--wa11y-border-default) solid var(--wa11y-border-control);
+}
+
+.wa11y-page-body:has(> section.wa11y-page-panel) > main {
+  margin-inline: auto;
+}
+
+.wa11y-page-panel-content {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--wa11y-spacing-24);
+  box-sizing: border-box;
+  max-height: 100dvh;
+  padding: var(--wa11y-spacing-24) var(--wa11y-spacing-24) 0;
+  overflow: auto;
+  /* Keeps an item with focus above the field of a chat. */
+  scroll-padding-block-end: 18rem;
+}
+
+/* On small screens the panel is a dialog that covers the page. */
+dialog.wa11y-page-panel {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--wa11y-surface-default);
+  color: var(--wa11y-text-primary);
+}
+
+dialog.wa11y-page-panel > .wa11y-page-panel-content {
+  height: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding: var(--wa11y-spacing-16) var(--wa11y-spacing-16) 0;
+}
+
+html:has(dialog.wa11y-page-panel[open]) {
+  overflow: hidden;
+}
+
 /* Footer */
 .wa11y-footer {
   display: flex;

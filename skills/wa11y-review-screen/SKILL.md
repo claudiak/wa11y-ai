@@ -7,7 +7,7 @@ description: Reviews a screen for accessibility against WCAG 2.2 AA and the stri
 
 Give people a review they can act on today: the few problems that matter most, measured where possible, with a clear fix. Be honest about what a picture can't show.
 
-These notes match wA11y UI Kit 3.1.0, December 2026. If you can read the Figma kit or the code at https://github.com/claudiak/wa11y-ai, trust it over these notes.
+These notes match wA11y UI Kit 3.2.0, December 2026. If you can read the Figma kit or the code at https://github.com/claudiak/wa11y-ai, trust it over these notes.
 
 ## 1. Know what you are looking at
 

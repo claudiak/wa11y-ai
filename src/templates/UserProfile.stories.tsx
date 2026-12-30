@@ -80,7 +80,7 @@ function Suggestions() {
   }, [suggestions])
 
   return (
-    <section style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
+    <section style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, alignContent: 'start' }}>
       <h2 ref={headingRef} tabIndex={-1}>Suggestions for you</h2>
       <ul ref={listRef} style={{ display: 'grid', gap: 12, margin: 0, padding: 0, listStyle: 'none' }}>
         {suggestions.map(({ name, about, action, leading }, index) => (

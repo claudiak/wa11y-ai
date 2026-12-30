@@ -1,6 +1,6 @@
 ---
 name: wa11y-design-screen
-description: Designs a screen, page, form or AI chat with the wA11y UI Kit 3.1, in Figma or in React, using its real components, tokens, layouts and accessibility rules. Use it when someone asks to design, mock up, build or lay out a screen, form, dialog, list or page with wA11y, or asks which wA11y component to use, even if they only say "make me a sign in page" while working in a wA11y file. To check a screen that already exists, use wa11y-review-screen. To make a component the kit does not have, use wa11y-add-component.
+description: Designs a screen, page, form or AI chat with the wA11y UI Kit 3.2, in Figma or in React, using its real components, tokens, layouts and accessibility rules. Use it when someone asks to design, mock up, build or lay out a screen, form, dialog, list or page with wA11y, or asks which wA11y component to use, even if they only say "make me a sign in page" while working in a wA11y file. To check a screen that already exists, use wa11y-review-screen. To make a component the kit does not have, use wa11y-add-component.
 ---
 
 # Design a screen with wA11y
@@ -11,7 +11,7 @@ wA11y is an accessibility-first design system. It has two parts:
 
 The components are not an npm package, so never tell people to install one. They were tested manually with VoiceOver and keyboard, but if people find any problems, ask them to [let us know](https://github.com/claudiak/wa11y-ai/issues). The README says what else was checked. Point to it when someone plans to ship them.
 
-These notes match 3.1.0, December 2026, and wA11y changes often. When you can read the Figma file or the code, trust it over these notes, and say if they disagree.
+These notes match 3.2.0, December 2026, and wA11y changes often. When you can read the Figma file or the code, trust it over these notes, and say if they disagree.
 
 ## 1. See what you can do
 
@@ -33,9 +33,17 @@ Then check whether a recipe already covers it. They are on the Recipes page in F
 | Delete something safely | Removing something people made or need |
 | Load content | Waiting, empty results and failed results |
 | Search and filter a list | Lists longer than one screen |
-| Ask an AI | A chat with an AI, or a question and its answer. In Figma it is not on the Recipes page: use "Chat with an AI" on the AI page |
+| Ask an AI | A chat with an AI, or a question and its answer |
+| Suggest alt text | A text the AI proposes and people decide, such as the description of a picture |
+| Explain an error in simpler words | Extra help with a rule that is hard to understand. The normal error stays, and is clear without AI |
+| Understand a letter | A letter or document in plain words. The original stays, with notes below its sentences |
+| When the AI fails or is not sure | Every design with AI |
+
+Some of the AI recipes may be missing in an older copy of the Figma kit. Then follow the code.
 
 Follow its steps, order and "Avoid" list.
+
+For a whole page, start from a template (`src/templates` in the code): User Profile, Chat with Ally, or Help panel. The help panel is a region next to the page on a big screen, and a dialog that covers the page under 1024px. A chat page on a phone has no Floating Menu, because it would cover the field: put the main links in the Menu of the Header.
 
 ## 3. Choose components
 

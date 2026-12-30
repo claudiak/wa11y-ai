@@ -1,13 +1,13 @@
 ---
 name: wa11y-add-component
-description: Plans and builds a new component, or a new variant of one, that matches the wA11y UI Kit 3.1, in Figma or in React, with its states, tokens, description, documentation and accessibility notes. Use it when someone wants to add, create, extend or document a component for wA11y, or asks for something the kit does not have, such as a date picker, a carousel or a rating. Start with this skill before drawing anything. To use existing components in a page, use wa11y-design-screen.
+description: Plans and builds a new component, or a new variant of one, that matches the wA11y UI Kit 3.2, in Figma or in React, with its states, tokens, description, documentation and accessibility notes. Use it when someone wants to add, create, extend or document a component for wA11y, or asks for something the kit does not have, such as a date picker, a carousel or a rating. Start with this skill before drawing anything. To use existing components in a page, use wa11y-design-screen.
 ---
 
 # Add a component the wA11y way
 
 A wA11y component is finished when someone can use it well without asking a question. The accessibility decisions come first, because they change the design. Added at the end, they become patches.
 
-These notes match 3.1.0, December 2026. wA11y has a Figma kit, and React components and CSS in https://github.com/claudiak/wa11y-ai, shown in Storybook at https://storybook.wa11y.io/. It is not an npm package. If you can read the kit or the code, trust it over these notes, and copy the pattern of the closest existing component.
+These notes match 3.2.0, December 2026. wA11y has a Figma kit, and React components and CSS in https://github.com/claudiak/wa11y-ai, shown in Storybook at https://storybook.wa11y.io/. It is not an npm package. If you can read the kit or the code, trust it over these notes, and copy the pattern of the closest existing component.
 
 Build where the person asked: Figma, code or both. A design describes behavior but doesn't prove it works.
 

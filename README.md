@@ -11,13 +11,13 @@ An open source, accessibility-first design system for people and AI tools. In th
 | Part | Status |
 | --- | --- |
 | [Figma design kit](https://www.figma.com/community/file/1719602231492888869/wa11y-ui-kit-3-0) | Version 3.1.0. New: components for screens where people work with AI |
-| React components and CSS | Version 3.1.0. New: the AI components |
+| React components and CSS | Version 3.2.0. New: AI recipes, a chat page and a help panel |
 | [Storybook](https://storybook.wa11y.io/) | Online. Shows the components, recipes and page templates, in light and dark mode |
-| [AI skills](#use-with-ai) | Version 3.1.0. New: the AI components, and when to use something other than a disabled control. Tried on small examples only |
+| [AI skills](#use-with-ai) | Version 3.2.0. New: the AI recipes and templates. Tried on small examples only |
 
 **What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks.
 
-It was tested manually with VoiceOver and keyboard, but if you find any problems, please [let us know](https://github.com/claudiak/wa11y-ai/issues)!
+It was tested manually with VoiceOver and keyboard, but if you find any problems, please [let us know](https://github.com/claudiak/wa11y-ai/issues)! This was version 3.1. The AI recipes and templates of 3.2 are newer, and so far they passed the automated checks and a keyboard check.
 
 ## Help us test
 
@@ -33,9 +33,9 @@ Found a problem? [Open an issue](https://github.com/claudiak/wa11y-ai/issues/new
 - **Buttons:** Button, Icon Button, Menu and Split Button
 - **Forms:** Checkbox, Dropdown, Error Summary, File Upload, Radio, Requirements, Switch, Text Area and Text Field
 - **AI:** AI Helper (Ally), AI Status, AI Label, Chat Message, Prompt Field and AI Suggestion. Adding files and voice are ready as a design: your app does the upload and turns speech into text
-- **Recipes:** form errors, sign in, delete something safely, load content, search and filter a list, and ask an AI
+- **Recipes:** form errors, sign in, delete something safely, load content, search and filter a list, ask an AI, suggest alt text, explain an error in simpler words, understand a letter, and when the AI fails or is not sure
 - **Kitchen Sink:** one dashboard with every component working together
-- **Templates:** a full page for each user profile, for desktop and mobile
+- **Templates:** a full page for each user profile, a chat with Ally, and a help panel next to a form, for desktop and mobile
 
 ## What's inside the design kit
 
