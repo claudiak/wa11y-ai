@@ -7,7 +7,7 @@ description: Reviews a screen for accessibility against WCAG 2.2 AA and the stri
 
 Give people a review they can act on today: the few problems that matter most, measured where possible, with a clear fix. Be honest about what a picture can't show.
 
-These notes match wA11y UI Kit 3.0.0, December 2026. If you can read the Figma kit or the code at https://github.com/claudiak/wa11y-ai, trust it over these notes.
+These notes match wA11y UI Kit 3.1.0, December 2026. If you can read the Figma kit or the code at https://github.com/claudiak/wa11y-ai, trust it over these notes.
 
 ## 1. Know what you are looking at
 
@@ -28,7 +28,7 @@ People need to know what is a standard and what is a house rule. Never report a 
 | Edges of controls, icons with meaning | 3:1 (1.4.11) | The same |
 | Target size | 24 × 24px, with exceptions for spacing and links in a sentence (2.5.8) | 44 × 44px, except links in a sentence |
 | Text size | No minimum. It must zoom to 200% (1.4.4) | 14px or more |
-| Disabled controls | Allowed, and free from contrast rules | Never. Keep the control on and explain |
+| Disabled controls | Allowed, and free from contrast rules | Not used. Keep the control on and explain, or use Read only or Loading. If it must be unavailable, people can still reach it with the keyboard, and visible text says why |
 | Focus | Visible, and not fully covered (2.4.7, 2.4.11) | 3px ring with a 2px gap, black in light mode and white in dark mode |
 | Color alone | Not allowed (1.4.1) | The same. Add words, and an icon or shape |
 
@@ -55,15 +55,25 @@ People need to know what is a standard and what is a house rule. Never report a 
 - Icon-only buttons have a name written in the notes.
 - Pictures have alternative text, or are marked as decoration.
 
+**If there is an AI on the screen**
+- Words say that it is an AI, and that it can be wrong. A sparkle icon alone is not enough.
+- What AI made, changed or suggested is marked in words, before the content.
+- Words say what the AI is doing, not only a picture, a color or moving dots. On a page that runs, the changes are announced without moving focus (4.1.3), and the answer once, not word by word.
+- People can stop the AI, try again without writing the question again, and do the task without it.
+- Nothing is filled in or sent before people agree.
+
+Most of these are good practice, not WCAG. Report them as Improvements, unless someone can't finish the task.
+
 **If it uses wA11y**
 - Controls are kit instances or wA11y components, not detached or redrawn, with token colors and no Primitives.
 - Fraunces only on hero text and H1.
 - Badge is never interactive. Chip always is.
 - Button starts an action. Link goes somewhere.
-- Up to 4 choices use Radio. 5 or more use Dropdown.
+- A few choices usually use Radio, and about 5 or more use Dropdown. This is a starting point: report it only when the choice makes the task harder.
 - A setting that applies at once uses Switch. A form that is saved uses Checkbox.
 - No two Primary buttons side by side.
 - A short form sends focus to the first error. A long one sends it to an Error Summary.
+- One Ally on the screen, and never one next to each message.
 - A Dialog names the action on its buttons. An Alert doesn't disappear on its own.
 
 ## 4. Decide what matters

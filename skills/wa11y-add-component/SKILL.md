@@ -1,13 +1,13 @@
 ---
 name: wa11y-add-component
-description: Plans and builds a new component, or a new variant of one, that matches the wA11y UI Kit 3.0, in Figma or in React, with its states, tokens, description, documentation and accessibility notes. Use it when someone wants to add, create, extend or document a component for wA11y, or asks for something the kit does not have, such as a date picker, a carousel or a rating. Start with this skill before drawing anything. To use existing components in a page, use wa11y-design-screen.
+description: Plans and builds a new component, or a new variant of one, that matches the wA11y UI Kit 3.1, in Figma or in React, with its states, tokens, description, documentation and accessibility notes. Use it when someone wants to add, create, extend or document a component for wA11y, or asks for something the kit does not have, such as a date picker, a carousel or a rating. Start with this skill before drawing anything. To use existing components in a page, use wa11y-design-screen.
 ---
 
 # Add a component the wA11y way
 
 A wA11y component is finished when someone can use it well without asking a question. The accessibility decisions come first, because they change the design. Added at the end, they become patches.
 
-These notes match 3.0.0, December 2026. wA11y has a Figma kit, and React components and CSS in https://github.com/claudiak/wa11y-ai, shown in Storybook at https://storybook.wa11y.io/. It is not an npm package. If you can read the kit or the code, trust it over these notes, and copy the pattern of the closest existing component.
+These notes match 3.1.0, December 2026. wA11y has a Figma kit, and React components and CSS in https://github.com/claudiak/wa11y-ai, shown in Storybook at https://storybook.wa11y.io/. It is not an npm package. If you can read the kit or the code, trust it over these notes, and copy the pattern of the closest existing component.
 
 Build where the person asked: Figma, code or both. A design describes behavior but doesn't prove it works.
 
@@ -19,7 +19,7 @@ Look at the existing components first, with their "Also known as" names. Then ch
 3. An existing component needs one more option.
 4. It is really new.
 
-The kit has: Accordion, Alert, Avatar, Badge, Breadcrumbs, Button, Icon Button, Split Button, Menu, Card, Checkbox, Chip (Filter and Removable), Dialog, Dropdown, Error Summary, File Upload, Floating Menu, Footer, Header, Link, Page Layout, Pagination, Progress Bar, Radio, Requirements, Sidebar, Skeleton, Skip Link, Spinner, Stepper, Switch, Table, Tabs, Text Area, Text Field and Tooltip. Date Picker and Carousel are planned for 3.1.
+The kit has: Accordion, Alert, Avatar, Badge, Breadcrumbs, Button, Icon Button, Split Button, Menu, Card, Checkbox, Chip (Filter and Removable), Dialog, Dropdown, Error Summary, File Upload, Floating Menu, Footer, Header, Link, Page Layout, Pagination, Progress Bar, Radio, Requirements, Sidebar, Skeleton, Skip Link, Spinner, Stepper, Switch, Table, Tabs, Text Area, Text Field and Tooltip. For AI: AI Helper (Ally), AI Label, AI Status, AI Suggestion, Chat Message and Prompt Field. It doesn't have a Date Picker or a Carousel yet.
 
 ## 2. Write the accessibility plan, before drawing
 
@@ -34,7 +34,7 @@ Name: where the accessible name comes from
 Keyboard: every key, where focus goes, and where it returns
 Announced as: the words a screen reader is expected to say
 Updates: what changes without focus, and how it is announced
-Target: at least 44 x 44px
+Target: at least 44 x 44px (wA11y rule)
 States:
 Not only color: what else shows each state
 Small screens and zoom: 320px wide and 200%
@@ -52,7 +52,13 @@ Use the kit's own names. Only include the states this component can have.
 - Fields: Default, Hover, Focus, Filled, Error, Error focus, Read only.
 - Choices: Selected or Checked, Off and On, as a separate property.
 
-**Never add Disabled.** People can't tell why a disabled control doesn't work, and many can't reach it. Leave the control out if it leads nowhere, as Pagination does with Previous on the first page. Don't remove a control while it has focus, because people lose their place. Keep it on and explain instead, such as "You need at least 1". Use Read only for a value people can see but not change.
+**No Disabled state.** This is a wA11y rule. WCAG allows disabled controls, but people often can't tell why one doesn't work, and with the keyboard they may never find it. Choose by the reason instead:
+- **Something is missing:** keep it on, and explain after people press it, such as "You need at least 1".
+- **People can see the value but not change it:** Read only.
+- **It is already working:** Loading, which also stops people from sending twice.
+- **It leads nowhere:** leave it out, as Pagination does with Previous on the first page. Don't remove a control while it has focus, because people lose their place.
+
+One exception: if the control really must be there and can't be used, plan a state called Unavailable. It stays reachable with the keyboard (`aria-disabled`, not `disabled`), a press does nothing, and visible text next to it says why. The kit has no such state yet, so ask the person before you add the first one.
 
 A component that isn't interactive has no Hover, Focus or Pressed state.
 
@@ -64,7 +70,7 @@ A component that isn't interactive has no Hover, Focus or Pressed state.
 - Colors: Theme or User Profile tokens, never Primitives or hex. Use `text/primary`, `text/secondary`, `surface/*`, `border/control` for the edge of a control, `profile/*` when it follows the user profile, and the status groups for a status.
 - Layout: `spacing/*`, `radius/*`, `target/minimum` (44), `border/default` (1), `border/strong` (2).
 - Focus: `focus/ring`, `focus/width` (3px) and `focus/offset` (2px). Keep it visible on hover and never cut off.
-- Text: the kit's text styles, 14px or more. No Fraunces inside components.
+- Text: the kit's text styles, 14px or more (a wA11y rule, WCAG has no minimum). No Fraunces inside components.
 - Add a component token only if the value has a meaning of its own, such as `chip/height`. Point it to an existing token and describe it.
 - If it looks small, keep the target at 44px around it, as Chip and Checkbox do.
 
@@ -100,6 +106,8 @@ Then make its page like the others, in this order: title, one sentence, "Also kn
 Write in plain English with short sentences and real examples, such as "Announced as 'Save, button'".
 
 ## 6. Check
+
+The 44px target, the 14px text, the exact focus ring and No Disabled are wA11y rules, stricter than WCAG 2.2 AA. Don't call them WCAG requirements.
 
 - [ ] Contrast calculated for each text and background pair in light, dark and every user profile it uses: text 4.5:1, edges and icons with meaning 3:1. Give the numbers.
 - [ ] Target measured on every variant: 44 × 44px or more.

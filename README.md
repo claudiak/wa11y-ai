@@ -13,7 +13,7 @@ An open source, accessibility-first design system for people and AI tools. In th
 | [Figma design kit](https://www.figma.com/community/file/1719602231492888869/wa11y-ui-kit-3-0) | Version 3.1.0. New: components for screens where people work with AI |
 | React components and CSS | Version 3.1.0. New: the AI components |
 | [Storybook](https://storybook.wa11y.io/) | Online. Shows the components, recipes and page templates, in light and dark mode |
-| [AI skills](#use-with-ai) | Version 3.0.0. Tried on small examples only |
+| [AI skills](#use-with-ai) | Version 3.1.0. New: the AI components, and when to use something other than a disabled control. Tried on small examples only |
 
 **What has been checked:** text contrast, focus rings and target sizes were measured in the design. In code, every example in Storybook passes automated accessibility checks.
 
