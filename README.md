@@ -4,13 +4,13 @@
 
 An open source, accessibility-first design system for people and AI tools. In the design kit, every component comes with notes for keyboard, screen reader and contrast, so accessibility is part of the design from the start.
 
-[See the components in Storybook](https://storybook.wa11y.io/) · [Test them all in one page](https://storybook.wa11y.io/kitchen-sink/) · [Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
+[Get the Figma kit](https://www.figma.com/community/file/1719602231492888869/wa11y-ui-kit-3-0) · [See the components in Storybook](https://storybook.wa11y.io/) · [Test them all in one page](https://storybook.wa11y.io/kitchen-sink/) · [Website](https://wa11y.io) · [More of my work](https://www.claudiakich.com)
 
 ## Current state
 
 | Part | Status |
 | --- | --- |
-| Figma design kit | Version 3.1.0. New: components for screens where people work with AI |
+| [Figma design kit](https://www.figma.com/community/file/1719602231492888869/wa11y-ui-kit-3-0) | Version 3.1.0. New: components for screens where people work with AI |
 | React components and CSS | Version 3.1.0. New: the AI components |
 | [Storybook](https://storybook.wa11y.io/) | Online. Shows the components, recipes and page templates, in light and dark mode |
 | [AI skills](#use-with-ai) | Version 3.0.0. Tried on small examples only |
