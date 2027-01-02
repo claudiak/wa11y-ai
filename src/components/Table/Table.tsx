@@ -221,7 +221,7 @@ function StackedTable<Row>({ caption, captionLevel, columns, rows, getRowId, sel
       <div id={captionId}>
         <Caption caption={caption} captionLevel={captionLevel} />
       </div>
-      <ul aria-labelledby={captionId}>
+      <ul role="list" aria-labelledby={captionId}>
         {rows.map((row) => {
           const id = getRowId(row)
           return (

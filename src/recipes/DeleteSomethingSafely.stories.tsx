@@ -55,7 +55,7 @@ function DeleteFileExample() {
           Your files
         </h2>
         {files.length === 0 && <p style={{ margin: 0 }}>You have no files. Files you add will appear here.</p>}
-        <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+        <ul role="list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
           {files.map((name) => (
             <li
               key={name}

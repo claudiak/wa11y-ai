@@ -66,7 +66,7 @@ function Suggestions() {
   return (
     <div style={{ display: 'grid', gap: 12, alignContent: 'start' }}>
       <h3 ref={heading} tabIndex={-1} style={{ margin: 0 }}>Suggestions for you</h3>
-      <ul ref={list} style={{ display: 'grid', gap: 12, margin: 0, padding: 0, listStyle: 'none' }}>
+      <ul role="list" ref={list} style={{ display: 'grid', gap: 12, margin: 0, padding: 0, listStyle: 'none' }}>
         {suggestions.map(({ name, about, action, leading }, index) => {
           const label = joined.includes(name) ? 'Undo' : action
           return (
@@ -109,7 +109,7 @@ function Suggestions() {
 export function Courses() {
   return (
     <Section id="courses" title="Continue learning">
-      <ul className="wa11y-page-cards" style={{ width: '100%', margin: 0 }}>
+      <ul role="list" className="wa11y-page-cards" style={{ width: '100%', margin: 0 }}>
         <li>
           <Card
             title="Make your first video"

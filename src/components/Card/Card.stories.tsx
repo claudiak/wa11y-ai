@@ -117,7 +117,7 @@ export const Slot = meta.story({
 /** Cards in a list, so people hear how many there are. */
 export const List = meta.story({
   render: () => (
-    <ul style={grid}>
+    <ul role="list" style={grid}>
       <li><Card title="Memory techniques" picture={pictures.hills} href="#memory" /></li>
       <li><Card title="Learn to focus" picture={pictures.lake} href="#focus" /></li>
       <li><Card title="Take better notes" picture={pictures.forest} href="#notes" /></li>
@@ -139,7 +139,7 @@ function Suggestions() {
   return (
     <>
       <h2 ref={heading} tabIndex={-1} className="wa11y-h4" style={{ width: 'fit-content', marginBlockEnd: 16 }}>Suggestions</h2>
-      <ul style={{ ...grid, gridTemplateColumns: '1fr' }}>
+      <ul role="list" style={{ ...grid, gridTemplateColumns: '1fr' }}>
         {items.map(({ action, ...item }) => (
           <li key={item.title}>
             <CardHorizontal

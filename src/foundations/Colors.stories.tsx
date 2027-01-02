@@ -16,7 +16,7 @@ function Colors() {
         .map(([group, tokens]) => (
           <section key={group} style={{ display: 'grid', gap: 16 }}>
             <h2>{group}</h2>
-            <ul style={{ display: 'grid', gap: 16, margin: 0, padding: 0, listStyle: 'none', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
+            <ul role="list" style={{ display: 'grid', gap: 16, margin: 0, padding: 0, listStyle: 'none', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
               {Object.entries(tokens).map(([name, token]) => (
                 <li key={name} style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                   <span

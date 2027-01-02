@@ -59,7 +59,7 @@ export function Overview() {
         <Button type="secondary" leadingIcon="refresh" onClick={() => setUpdating(true)}>Update the numbers</Button>
         <Spinner label="Updating the numbers" loading={updating} resultMessage="The numbers are up to date" />
       </div>
-      <ul className="wa11y-page-cards" style={{ ...full, margin: 0 }}>
+      <ul role="list" className="wa11y-page-cards" style={{ ...full, margin: 0 }}>
         {numbers.map(({ label, value, change, icon }) => (
           <li key={label}>
             <Card>

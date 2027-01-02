@@ -12,7 +12,7 @@ export const Default = meta.story()
 
 export const AllIcons = meta.story({
   render: () => (
-    <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 24, margin: 0, padding: 0, listStyle: 'none' }}>
+    <ul role="list" style={{ display: 'flex', flexWrap: 'wrap', gap: 24, margin: 0, padding: 0, listStyle: 'none' }}>
       {(Object.keys(iconPaths) as IconName[]).map((name) => (
         <li key={name} style={{ display: 'flex', gap: 8 }}>
           <Icon name={name} /> {name}

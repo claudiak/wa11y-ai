@@ -55,7 +55,7 @@ export function Requirements({
         <p id={titleId} className="wa11y-requirements-title">
           {title}
         </p>
-        <ul aria-labelledby={titleId}>
+        <ul role="list" aria-labelledby={titleId}>
           {items.map(({ label, status }) => (
             <li key={label} className="wa11y-requirement" data-status={status}>
               {status === 'not-yet' ? (

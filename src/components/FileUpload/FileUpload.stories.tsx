@@ -95,7 +95,7 @@ export const WithFilesDark = WithFiles.extend({ globals: { theme: 'dark' } })
 export const ReadOnlyFile = meta.story({
   name: 'File, read only',
   render: () => (
-    <ul className="wa11y-file-upload-list">
+    <ul role="list" className="wa11y-file-upload-list">
       <FileItem name="portfolio-2026.pdf" size="60 KB" status="uploaded" onDownload={fn()} />
     </ul>
   ),

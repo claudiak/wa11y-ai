@@ -69,6 +69,7 @@ A component that isn't interactive has no Hover, Focus or Pressed state.
 - Reuse kit components inside, such as Icon Button for Close. Use icons from the Icons page.
 - Colors: Theme or User Profile tokens, never Primitives or hex. Use `text/primary`, `text/secondary`, `surface/*`, `border/control` for the edge of a control, `profile/*` when it follows the user profile, and the status groups for a status.
 - Layout: `spacing/*`, `radius/*`, `target/minimum` (44), `border/default` (1), `border/strong` (2).
+- Lists: in React, a list with no bullets and not inside a `nav` needs `role="list"`. Without it, Safari stops treating it as a list, and VoiceOver may not say how many items there are.
 - Focus: `focus/ring`, `focus/width` (3px) and `focus/offset` (2px). On `surface/brand`, text and the ring are `text/on-brand`. Keep it visible on hover and never cut off.
 - Text: the kit's text styles, 14px or more (a wA11y rule, WCAG has no minimum). No Fraunces inside components.
 - Add a component token only if the value has a meaning of its own, such as `chip/height`. Point it to an existing token and describe it.

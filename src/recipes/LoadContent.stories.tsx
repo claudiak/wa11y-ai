@@ -42,7 +42,7 @@ function PeopleExample() {
   return (
     <div style={areaStyle}>
       <Skeleton type="avatar-listing" count={3} label="Loading people" loading={loading} resultMessage="3 people loaded">
-        <ul style={listStyle}>
+        <ul role="list" style={listStyle}>
           {people.map((person) => (
             <li key={person.name}><AvatarListing {...person} /></li>
           ))}
@@ -74,7 +74,7 @@ function SmallAreaExample() {
       </div>
       <Spinner label="Loading your files" loading={status === 'slow'} resultMessage={status === 'done' ? '2 files loaded' : ''} />
       {status === 'done' && (
-        <ul style={listStyle}>
+        <ul role="list" style={listStyle}>
           <li>Budget 2026</li>
           <li>Holiday plans</li>
         </ul>
@@ -133,7 +133,7 @@ function EmptyExample() {
       {files.length === 0 ? (
         <p style={{ margin: 0 }}>You have no files yet. Files you add will appear here.</p>
       ) : (
-        <ul style={listStyle}>{files.map((file) => <li key={file}>{file}</li>)}</ul>
+        <ul role="list" style={listStyle}>{files.map((file) => <li key={file}>{file}</li>)}</ul>
       )}
       <div>
         <Button onClick={() => setFiles([...files, `File ${files.length + 1}`])}>Add a file</Button>
@@ -169,7 +169,7 @@ function FailedExample() {
   return (
     <div style={areaStyle}>
       <h2 ref={headingRef} tabIndex={-1} className="wa11y-h3" style={{ width: 'fit-content' }}>Your files</h2>
-      <ul style={listStyle}>{files.map((file) => <li key={file}>{file}</li>)}</ul>
+      <ul role="list" style={listStyle}>{files.map((file) => <li key={file}>{file}</li>)}</ul>
       <Spinner label="Loading more files" loading={status === 'loading'} resultMessage={status === 'done' ? '4 files loaded' : ''} />
       <Alert
         open={status === 'failed' || status === 'trying'}

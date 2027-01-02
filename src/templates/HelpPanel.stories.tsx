@@ -120,7 +120,7 @@ function PublishForm() {
     >
       <div ref={fileArea}>
         {hasFile ? (
-          <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+          <ul role="list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
             <FileItem
               name="tomatoes.mp4"
               size="84 MB"

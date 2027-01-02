@@ -14,7 +14,7 @@ export function Footer({ logo, links }: FooterProps) {
   return (
     <footer className="wa11y-footer">
       {logo}
-      <ul>
+      <ul role="list">
         {links.map(({ label, href, onClick }) => (
           <li key={href}>
             <Link type="standalone" href={href} onClick={onClick}>

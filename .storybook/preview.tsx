@@ -46,6 +46,13 @@ const preview = definePreview({
       },
     },
   },
+  // Safari stops treating a list with no bullets as a list, unless it is inside a nav or has
+  // role="list". Then VoiceOver may not say how many items there are.
+  afterEach: ({ canvasElement }) => {
+    const lists = [...canvasElement.querySelectorAll('ul:not([role]), ol:not([role])')]
+    const broken = lists.find((list) => getComputedStyle(list).listStyleType === 'none' && !list.closest('nav'))
+    if (broken) throw new Error(`Add role="list" to this list, for VoiceOver in Safari: ${broken.outerHTML.slice(0, 120)}`)
+  },
   initialGlobals: { theme: 'light', profile: 'public' },
   decorators: [
     (Story, { globals }) => (

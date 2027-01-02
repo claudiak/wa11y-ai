@@ -43,7 +43,7 @@ function People() {
         {loading ? 'Finish loading' : 'Load again'}
       </Button>
       <Skeleton type="avatar-listing" count={2} label="Loading people" loading={loading} resultMessage="2 people loaded">
-        <ul style={{ display: 'grid', gap: 12, margin: 0, padding: 0, listStyle: 'none' }}>
+        <ul role="list" style={{ display: 'grid', gap: 12, margin: 0, padding: 0, listStyle: 'none' }}>
           <li><AvatarListing name="Ada Holm" photo={photos.ada} description="Designer" /></li>
           <li><AvatarListing name="Luna Prado" photo={photos.luna} description="Developer" /></li>
         </ul>

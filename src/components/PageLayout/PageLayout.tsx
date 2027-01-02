@@ -80,7 +80,7 @@ export function PageLayout({
           </div>
           {cards && cardsTitle && <h2>{cardsTitle}</h2>}
           {cards && (
-            <ul className="wa11y-page-cards">
+            <ul role="list" className="wa11y-page-cards">
               {cards.map((card, index) => (
                 <li key={(card as { key?: string } | null)?.key ?? index}>{card}</li>
               ))}

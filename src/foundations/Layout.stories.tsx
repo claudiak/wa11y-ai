@@ -11,7 +11,7 @@ function Layout() {
     <div style={{ display: 'grid', gap: 32 }}>
       <h1>Layout</h1>
       <h2>Spacing</h2>
-      <ul style={{ ...list, display: 'grid', gap: 8 }}>
+      <ul role="list" style={{ ...list, display: 'grid', gap: 8 }}>
         {Object.keys(layout.spacing).map((name) => (
           <li key={name} style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
             <span style={{ width: 96 }}>{`spacing/${name}`}</span>
@@ -20,7 +20,7 @@ function Layout() {
         ))}
       </ul>
       <h2>Corners</h2>
-      <ul style={list}>
+      <ul role="list" style={list}>
         {Object.keys(layout.radius).map((name) => (
           <li key={name}>
             <div style={{ ...box, border: '1px solid var(--wa11y-border-control)', borderRadius: `var(--wa11y-radius-${name})` }} />
@@ -29,7 +29,7 @@ function Layout() {
         ))}
       </ul>
       <h2>Elevation</h2>
-      <ul style={list}>
+      <ul role="list" style={list}>
         {Object.keys(elevation.elevation).map((name) => (
           <li key={name}>
             <div style={{ ...box, borderRadius: 8, boxShadow: `var(--wa11y-elevation-${name})` }} />

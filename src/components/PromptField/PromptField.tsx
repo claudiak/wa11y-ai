@@ -178,7 +178,7 @@ export function PromptField({
           </div>
         </div>
         {files.length > 0 && (
-          <ul className="wa11y-prompt-field-files">
+          <ul role="list" className="wa11y-prompt-field-files">
             {files.map((name, index) => (
               <li key={`${index} ${name}`}>
                 <span>{name}</span>

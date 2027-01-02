@@ -157,7 +157,7 @@ export function FileUpload({
         </div>
       )}
       {Children.count(children) > 0 && (
-        <ul className="wa11y-file-upload-list" aria-labelledby={labelId}>
+        <ul role="list" className="wa11y-file-upload-list" aria-labelledby={labelId}>
           {children}
         </ul>
       )}

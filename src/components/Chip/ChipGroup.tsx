@@ -36,6 +36,7 @@ export function ChipGroup({ label, children, message }: ChipGroupProps) {
         {label}
       </p>
       <ul
+        role="list"
         ref={listRef}
         className="wa11y-chip-group"
         onClickCapture={(event) => {
